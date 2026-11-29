@@ -47,9 +47,30 @@ use crate::knowledge::object_store;
 use crate::knowledge::types::{ChangeOpKind, ChangeSetState, ObjectKind, SourceRef};
 use crate::tools::internal_tools::helpers::{normalize_db_path, resolve_path_multi_vault};
 
-/// Protocol version we implement. Kept identical to the client half so the two
-/// never drift (`mcp_client` sends the same string in its `initialize`).
-const PROTOCOL_VERSION: &str = "2024-11-05";
+use crate::tools::mcp_protocol::{
+    self as proto, ERR_UNSUPPORTED_PROTOCOL_VERSION, LATEST_LEGACY_VERSION, LEGACY_VERSIONS,
+    META_CLIENT_CAPABILITIES, META_PROTOCOL_VERSION, META_SERVER_INFO, MODERN_VERSION,
+    RESULT_COMPLETE,
+};
+
+/// Which lifecycle a single request is using. Decided per request, never
+/// remembered: a 2026-07-28 client may interleave freely, and a legacy client's
+/// requests simply carry no per-request version.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum Era {
+    /// No `_meta` protocol version: handshake-era semantics (2025-11-25 and older).
+    Legacy,
+    /// `_meta` declares 2026-07-28: stateless semantics, `resultType` on results.
+    Modern,
+}
+
+/// How long a client may cache each list result (2026-07-28 `ttlMs`). Tools and
+/// prompts are compiled in, so they only change across app upgrades. Resources
+/// mirror the vault, which changes constantly: 0 tells the client to re-list.
+const TOOLS_TTL_MS: u64 = 3_600_000;
+const PROMPTS_TTL_MS: u64 = 3_600_000;
+const DISCOVER_TTL_MS: u64 = 3_600_000;
+const RESOURCES_TTL_MS: u64 = 0;
 
 // ── JSON-RPC 2.0 error codes (spec §5.1) ──────────────────────────────────
 const PARSE_ERROR: i64 = -32700;
@@ -195,8 +216,18 @@ pub fn handle_message(
         return None;
     }
 
+    let era = match request_era(method, &params) {
+        Ok(era) => era,
+        Err(error) => return Some(failure_with(id, error)),
+    };
+
     let outcome: Result<Value, (i64, String)> = match method {
-        "initialize" => Ok(initialize_result()),
+        // `initialize` is how a handshake-era client opens; a dual-era server
+        // keeps answering it (spec: "MAY implement both behaviors").
+        "initialize" => Ok(initialize_result(&params)),
+        "server/discover" => Ok(discover_result()),
+        // Removed from 2026-07-28 but harmless to keep answering, and legacy
+        // clients still rely on it as a liveness probe.
         "ping" => Ok(json!({})),
         "tools/list" => Ok(tools_list_result()),
         "tools/call" => handle_tools_call(state, rt, &params),
@@ -211,28 +242,154 @@ pub fn handle_message(
     };
 
     Some(match outcome {
-        Ok(result) => success(id, result),
+        Ok(result) => success(id, finish_result(era, method, result)),
         Err((code, message)) => failure(id, code, &message),
     })
 }
 
-// ── initialize ────────────────────────────────────────────────────────────
+/// A JSON-RPC error that carries `data` (the plain [`failure`] has none).
+struct RpcError {
+    code: i64,
+    message: String,
+    data: Option<Value>,
+}
 
-fn initialize_result() -> Value {
+fn failure_with(id: Value, error: RpcError) -> String {
+    let mut body = json!({"code": error.code, "message": error.message});
+    if let Some(data) = error.data {
+        body["data"] = data;
+    }
+    serde_json::to_string(&json!({"jsonrpc": "2.0", "id": id, "error": body}))
+        .unwrap_or_else(|_| r#"{"jsonrpc":"2.0","id":null,"error":{"code":-32603,"message":"serialize failed"}}"#.to_string())
+}
+
+/// Classify one request and validate its per-request metadata.
+///
+/// A request whose `params._meta` declares a protocol version is modern; the
+/// version must be one we serve statelessly and the (required) client
+/// capabilities object must be present. A request without one is legacy, except
+/// `server/discover`, which only exists in the modern era and so must say which
+/// version it speaks.
+fn request_era(method: &str, params: &Value) -> Result<Era, RpcError> {
+    let meta = params.get("_meta");
+    let declared = meta.and_then(|m| m.get(META_PROTOCOL_VERSION));
+
+    let Some(declared) = declared else {
+        if method == "server/discover" {
+            return Err(RpcError {
+                code: INVALID_PARAMS,
+                message: format!("Invalid params: server/discover requires _meta[\"{}\"]", META_PROTOCOL_VERSION),
+                data: None,
+            });
+        }
+        return Ok(Era::Legacy);
+    };
+
+    let version = declared.as_str().unwrap_or_default();
+    if version != MODERN_VERSION {
+        // Includes a handshake-era version sent per request: those revisions
+        // negotiate through `initialize`, not `_meta`.
+        return Err(RpcError {
+            code: ERR_UNSUPPORTED_PROTOCOL_VERSION,
+            message: "Unsupported protocol version".to_string(),
+            data: Some(json!({
+                "supported": proto::supported_versions(),
+                "requested": declared,
+            })),
+        });
+    }
+
+    // Servers MUST NOT infer capabilities from earlier requests, so a modern
+    // request without them is malformed rather than "same as last time".
+    if !meta
+        .and_then(|m| m.get(META_CLIENT_CAPABILITIES))
+        .is_some_and(Value::is_object)
+    {
+        return Err(RpcError {
+            code: INVALID_PARAMS,
+            message: format!("Invalid params: missing _meta[\"{}\"]", META_CLIENT_CAPABILITIES),
+            data: None,
+        });
+    }
+
+    Ok(Era::Modern)
+}
+
+/// Decorate a successful result for its era.
+///
+/// Modern results all carry `resultType`, identify the server in `_meta`, and
+/// list results state how long they may be cached. Legacy results are left
+/// exactly as handshake-era clients expect them.
+fn finish_result(era: Era, method: &str, mut result: Value) -> Value {
+    if era != Era::Modern {
+        return result;
+    }
+    let Some(obj) = result.as_object_mut() else {
+        return result;
+    };
+    obj.entry("resultType").or_insert_with(|| json!(RESULT_COMPLETE));
+
+    let meta = obj.entry("_meta").or_insert_with(|| json!({}));
+    if let Some(meta) = meta.as_object_mut() {
+        meta.entry(META_SERVER_INFO).or_insert_with(proto::implementation_info);
+    }
+
+    // Tools and prompts are the same for every caller. Resources are this
+    // user's notes, so a shared cache must not hold them.
+    let cache = match method {
+        "tools/list" => Some((TOOLS_TTL_MS, "public")),
+        "prompts/list" => Some((PROMPTS_TTL_MS, "public")),
+        "resources/list" => Some((RESOURCES_TTL_MS, "private")),
+        _ => None,
+    };
+    if let Some((ttl, scope)) = cache {
+        obj.entry("ttlMs").or_insert_with(|| json!(ttl));
+        obj.entry("cacheScope").or_insert_with(|| json!(scope));
+    }
+    result
+}
+
+// ── initialize / server/discover ────────────────────────────────────────────
+
+const SERVER_INSTRUCTIONS: &str = "Access to a ZettelAgent knowledge vault. Use `search_notes` for hybrid semantic+keyword search, `read_note` to fetch a note by path, and the `zettel://` resources to browse notes. For writes, use proposal tools (`propose_create_note`, `propose_edit_note`, `propose_relation`) to stage changes for human review in ZettelAgent desktop, and `get_proposal_status` to query review status. Direct silent overwrites are blocked by design.";
+
+fn server_capabilities() -> Value {
+    // Empty objects = "supported, no sub-features". We do not emit
+    // list-changed notifications, so no `listChanged: true`.
     json!({
-        "protocolVersion": PROTOCOL_VERSION,
-        "capabilities": {
-            // Empty objects = "supported, no sub-features". We do not emit
-            // list-changed notifications, so no `listChanged: true`.
-            "tools": {},
-            "resources": {},
-            "prompts": {},
-        },
-        "serverInfo": {
-            "name": "ZettelAgent",
-            "version": env!("CARGO_PKG_VERSION"),
-        },
-        "instructions": "Access to a ZettelAgent knowledge vault. Use `search_notes` for hybrid semantic+keyword search, `read_note` to fetch a note by path, and the `zettel://` resources to browse notes. For writes, use proposal tools (`propose_create_note`, `propose_edit_note`, `propose_relation`) to stage changes for human review in ZettelAgent desktop, and `get_proposal_status` to query review status. Direct silent overwrites are blocked by design.",
+        "tools": {},
+        "resources": {},
+        "prompts": {},
+    })
+}
+
+/// Legacy version negotiation: echo the client's version when we speak it,
+/// otherwise offer our newest handshake-era version and let the client decide.
+fn negotiate_legacy_version(requested: Option<&str>) -> &'static str {
+    requested
+        .and_then(|r| LEGACY_VERSIONS.iter().copied().find(|v| *v == r))
+        .unwrap_or(LATEST_LEGACY_VERSION)
+}
+
+fn initialize_result(params: &Value) -> Value {
+    let requested = params.get("protocolVersion").and_then(|v| v.as_str());
+    json!({
+        "protocolVersion": negotiate_legacy_version(requested),
+        "capabilities": server_capabilities(),
+        "serverInfo": proto::implementation_info(),
+        "instructions": SERVER_INSTRUCTIONS,
+    })
+}
+
+/// `server/discover` (2026-07-28): what `initialize` used to report, in one
+/// stateless call. Identity goes in `_meta`, added by [`finish_result`].
+fn discover_result() -> Value {
+    json!({
+        "supportedVersions": proto::supported_versions(),
+        "capabilities": server_capabilities(),
+        "instructions": SERVER_INSTRUCTIONS,
+        "ttlMs": DISCOVER_TTL_MS,
+        "cacheScope": "public",
     })
 }
 
@@ -252,12 +409,40 @@ fn tools_list_result() -> Value {
                 "name": d.function.name,
                 "description": d.function.description,
                 "inputSchema": d.function.parameters,
+                // Every exposed internal tool is pure retrieval over the local
+                // index (a unit test enforces it), so clients may auto-approve.
+                "annotations": tool_annotations(true),
             })
         })
         .collect();
 
-    tools.extend(proposal_tool_defs());
+    tools.extend(proposal_tool_defs().into_iter().map(|mut t| {
+        let read_only = t["name"] == json!("get_proposal_status");
+        t["annotations"] = tool_annotations(read_only);
+        t
+    }));
+    // Deterministic order (2026-07-28 SHOULD): clients diff and cache this list.
+    tools.sort_by(|a, b| a["name"].as_str().cmp(&b["name"].as_str()));
     json!({ "tools": tools })
+}
+
+/// MCP tool annotations. They are hints, but accurate ones let clients decide
+/// what to auto-approve.
+///
+/// Proposal tools are not read-only (they stage a ChangeSet row), yet they are
+/// **not destructive**: nothing reaches the vault until the user approves it in
+/// the app. None of our tools reach outside the local vault (`openWorldHint`).
+fn tool_annotations(read_only: bool) -> Value {
+    if read_only {
+        json!({ "readOnlyHint": true, "openWorldHint": false })
+    } else {
+        json!({
+            "readOnlyHint": false,
+            "destructiveHint": false,
+            "idempotentHint": false,
+            "openWorldHint": false,
+        })
+    }
 }
 
 fn proposal_tool_defs() -> Vec<Value> {
@@ -1342,7 +1527,8 @@ pub fn mcp_server_client_config(db_path: String) -> Result<String, String> {
 #[tauri::command]
 pub fn mcp_server_capabilities() -> Result<String, String> {
     let payload = json!({
-        "protocolVersion": PROTOCOL_VERSION,
+        "protocolVersion": MODERN_VERSION,
+        "supportedVersions": proto::supported_versions(),
         "readOnly": true,
         "tools": EXPOSED_TOOLS,
         "resources": { "scheme": "zettel://", "mimeType": "text/markdown" },
@@ -1468,13 +1654,156 @@ mod tests {
     fn initialize_advertises_all_three_capabilities() {
         let e = env("init");
         let v = call(&e, r#"{"jsonrpc":"2.0","id":1,"method":"initialize","params":{}}"#);
-        assert_eq!(v["result"]["protocolVersion"], json!(PROTOCOL_VERSION));
+        // No version requested → our newest handshake-era version.
+        assert_eq!(v["result"]["protocolVersion"], json!(LATEST_LEGACY_VERSION));
         for cap in ["tools", "resources", "prompts"] {
             assert!(v["result"]["capabilities"][cap].is_object(), "missing capability {cap}");
         }
         assert_eq!(v["result"]["serverInfo"]["name"], json!("ZettelAgent"));
         // `id` must be echoed verbatim.
         assert_eq!(v["id"], json!(1));
+    }
+
+    // ── protocol eras ─────────────────────────────────────────────────
+
+    /// A 2026-07-28 request: per-request `_meta` instead of a handshake.
+    fn modern(id: i64, method: &str, extra: Value) -> String {
+        let mut params = json!({
+            "_meta": {
+                META_PROTOCOL_VERSION: MODERN_VERSION,
+                META_CLIENT_CAPABILITIES: {},
+                "io.modelcontextprotocol/clientInfo": {"name": "test", "version": "0"},
+            }
+        });
+        if let (Some(p), Some(x)) = (params.as_object_mut(), extra.as_object()) {
+            for (k, v) in x {
+                p.insert(k.clone(), v.clone());
+            }
+        }
+        json!({"jsonrpc": "2.0", "id": id, "method": method, "params": params}).to_string()
+    }
+
+    #[test]
+    fn initialize_echoes_a_supported_legacy_version() {
+        let e = env("initecho");
+        for version in LEGACY_VERSIONS {
+            let req = json!({"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion": version}});
+            let v = call(&e, &req.to_string());
+            assert_eq!(v["result"]["protocolVersion"], json!(version));
+            // Legacy results must stay legacy-shaped.
+            assert!(v["result"].get("resultType").is_none());
+        }
+        // An unknown (e.g. future handshake) version gets our newest legacy one.
+        let v = call(&e, r#"{"jsonrpc":"2.0","id":2,"method":"initialize","params":{"protocolVersion":"2099-01-01"}}"#);
+        assert_eq!(v["result"]["protocolVersion"], json!(LATEST_LEGACY_VERSION));
+    }
+
+    #[test]
+    fn server_discover_reports_versions_capabilities_and_identity() {
+        let e = env("discover");
+        let v = call(&e, &modern(1, "server/discover", json!({})));
+        let r = &v["result"];
+        assert_eq!(r["resultType"], json!("complete"));
+        let versions: Vec<&str> = r["supportedVersions"].as_array().unwrap().iter().map(|s| s.as_str().unwrap()).collect();
+        assert_eq!(versions[0], MODERN_VERSION);
+        assert!(versions.contains(&LATEST_LEGACY_VERSION));
+        for cap in ["tools", "resources", "prompts"] {
+            assert!(r["capabilities"][cap].is_object(), "missing capability {cap}");
+        }
+        assert_eq!(r["_meta"][META_SERVER_INFO]["name"], json!("ZettelAgent"));
+        assert!(r["ttlMs"].is_u64());
+        assert_eq!(r["cacheScope"], json!("public"));
+        assert!(r["instructions"].as_str().unwrap().contains("propose_create_note"));
+    }
+
+    #[test]
+    fn server_discover_without_meta_is_invalid_params() {
+        let e = env("discovernometa");
+        let v = call(&e, r#"{"jsonrpc":"2.0","id":1,"method":"server/discover","params":{}}"#);
+        assert_eq!(err_code(&v), INVALID_PARAMS);
+    }
+
+    #[test]
+    fn unsupported_modern_version_names_what_we_support() {
+        let e = env("badversion");
+        let req = json!({"jsonrpc":"2.0","id":9,"method":"tools/list","params":{"_meta":{
+            META_PROTOCOL_VERSION: "1900-01-01", META_CLIENT_CAPABILITIES: {}
+        }}});
+        let v = call(&e, &req.to_string());
+        assert_eq!(err_code(&v), ERR_UNSUPPORTED_PROTOCOL_VERSION);
+        assert_eq!(v["error"]["data"]["requested"], json!("1900-01-01"));
+        let supported = v["error"]["data"]["supported"].as_array().unwrap();
+        assert!(supported.contains(&json!(MODERN_VERSION)));
+        assert_eq!(v["id"], json!(9));
+    }
+
+    #[test]
+    fn modern_request_without_client_capabilities_is_invalid_params() {
+        let e = env("nocaps");
+        let req = json!({"jsonrpc":"2.0","id":1,"method":"tools/list","params":{"_meta":{
+            META_PROTOCOL_VERSION: MODERN_VERSION
+        }}});
+        assert_eq!(err_code(&call(&e, &req.to_string())), INVALID_PARAMS);
+    }
+
+    #[test]
+    fn modern_results_carry_result_type_and_cache_hints() {
+        let e = env("modernresults");
+
+        let tools = call(&e, &modern(1, "tools/list", json!({})));
+        assert_eq!(tools["result"]["resultType"], json!("complete"));
+        assert_eq!(tools["result"]["cacheScope"], json!("public"));
+        assert!(tools["result"]["ttlMs"].is_u64());
+
+        let resources = call(&e, &modern(2, "resources/list", json!({})));
+        assert_eq!(resources["result"]["resultType"], json!("complete"));
+        // The user's notes must never land in a shared cache.
+        assert_eq!(resources["result"]["cacheScope"], json!("private"));
+        assert_eq!(resources["result"]["ttlMs"], json!(0));
+
+        let prompts = call(&e, &modern(3, "prompts/list", json!({})));
+        assert_eq!(prompts["result"]["resultType"], json!("complete"));
+
+        let called = call(&e, &modern(4, "tools/call", json!({"name": "list_notes", "arguments": {}})));
+        assert_eq!(called["result"]["resultType"], json!("complete"));
+        assert!(called["result"]["content"].is_array());
+
+        // The read-only gate does not depend on the era.
+        let denied = call(&e, &modern(5, "tools/call", json!({"name": "create_note", "arguments": {"path": "x.md", "content": "pwned"}})));
+        assert_eq!(err_code(&denied), INVALID_PARAMS);
+        assert!(!e.vault.join("x.md").exists());
+    }
+
+    #[test]
+    fn legacy_results_have_no_modern_fields() {
+        let e = env("legacyresults");
+        let v = call(&e, r#"{"jsonrpc":"2.0","id":1,"method":"tools/list"}"#);
+        assert!(v["result"].get("resultType").is_none());
+        assert!(v["result"].get("ttlMs").is_none());
+        assert!(v["result"].get("_meta").is_none());
+    }
+
+    #[test]
+    fn tools_carry_accurate_annotations_in_stable_order() {
+        let e = env("annotations");
+        let v = call(&e, r#"{"jsonrpc":"2.0","id":1,"method":"tools/list"}"#);
+        let tools = v["result"]["tools"].as_array().unwrap();
+        let names: Vec<&str> = tools.iter().map(|t| t["name"].as_str().unwrap()).collect();
+        let mut sorted = names.clone();
+        sorted.sort();
+        assert_eq!(names, sorted, "tools/list must be deterministic");
+
+        for t in tools {
+            let name = t["name"].as_str().unwrap();
+            let a = &t["annotations"];
+            assert_eq!(a["openWorldHint"], json!(false), "{name}");
+            let expect_read_only = EXPOSED_TOOLS.contains(&name) || name == "get_proposal_status";
+            assert_eq!(a["readOnlyHint"], json!(expect_read_only), "{name}");
+            if !expect_read_only {
+                // Proposals stage; they never overwrite the vault directly.
+                assert_eq!(a["destructiveHint"], json!(false), "{name}");
+            }
+        }
     }
 
     // ── tools ─────────────────────────────────────────────────────────

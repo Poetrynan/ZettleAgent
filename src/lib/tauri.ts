@@ -1981,7 +1981,10 @@ export async function setTrashRetentionDays(days: number): Promise<void> {
 
 /** Shape of `mcp_server_capabilities()`'s JSON payload. */
 export interface McpServerCapabilities {
+  /** Newest protocol revision served (the stateless 2026-07-28 one). */
   protocolVersion: string;
+  /** Every revision accepted, newest first; older ones via `initialize`. */
+  supportedVersions: string[];
   /** Always `true`. Kept as a field rather than assumed so the UI reflects the
    *  backend instead of a hard-coded claim. */
   readOnly: boolean;

@@ -1,5 +1,6 @@
 pub mod internal_tools;
 pub mod mcp_client;
+pub mod mcp_protocol;
 /// 工具能力元数据。回答"这个工具能碰什么、要不要走 ChangeSet、来源可信吗"，
 /// 风险等级仍然由 `llm::approval` 负责。
 pub mod capability;/// Server half of MCP: exposes this vault to external agents. Lives next to the
