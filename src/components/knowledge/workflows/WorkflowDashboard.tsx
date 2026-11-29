@@ -119,7 +119,7 @@ export const WorkflowDashboard: React.FC<WorkflowDashboardProps> = ({
         </div>
         <button
           type="button"
-          className="wf-btn wf-btn-secondary"
+          className="btn"
           onClick={loadData}
           disabled={busy}
           title={t('knowledge.refresh')}

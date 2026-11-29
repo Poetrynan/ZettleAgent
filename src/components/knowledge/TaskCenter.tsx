@@ -164,7 +164,7 @@ export function TaskCard({
       {filePath ? (
         onOpenSource && (
           <div className="kc-card-actions">
-            <button className="kc-btn-quiet" onClick={() => onOpenSource(filePath)}>
+            <button className="btn btn-ghost" onClick={() => onOpenSource(filePath)}>
               {t('knowledge.task.openSource')}
             </button>
           </div>
@@ -191,7 +191,7 @@ export function TaskCard({
           <p className="kc-muted">{t('knowledge.task.completeWhy')}</p>
           <div className="kc-card-actions">
             <button
-              className="kc-btn kc-btn-primary"
+              className="btn btn-primary"
               disabled={busy || !summary.trim()}
               onClick={() =>
                 void onAct({
@@ -203,7 +203,7 @@ export function TaskCard({
             >
               {t('knowledge.task.save')}
             </button>
-            <button className="kc-btn" onClick={() => setMode(null)}>
+            <button className="btn" onClick={() => setMode(null)}>
               {t('knowledge.task.cancel')}
             </button>
           </div>
@@ -224,7 +224,7 @@ export function TaskCard({
           />
           <div className="kc-card-actions">
             <button
-              className="kc-btn kc-btn-primary"
+              className="btn btn-primary"
               disabled={busy || !until}
               onClick={() => {
                 const ms = localInputToMs(until);
@@ -238,17 +238,17 @@ export function TaskCard({
             >
               {t('knowledge.task.snoozeApply')}
             </button>
-            <button className="kc-btn" onClick={() => snoozeTo(Date.now() + 86_400_000)} disabled={busy}>
+            <button className="btn" onClick={() => snoozeTo(Date.now() + 86_400_000)} disabled={busy}>
               {t('knowledge.task.snoozeTomorrow')}
             </button>
             <button
-              className="kc-btn"
+              className="btn"
               onClick={() => snoozeTo(Date.now() + 7 * 86_400_000)}
               disabled={busy}
             >
               {t('knowledge.task.snoozeNextWeek')}
             </button>
-            <button className="kc-btn" onClick={() => setMode(null)}>
+            <button className="btn" onClick={() => setMode(null)}>
               {t('knowledge.task.cancel')}
             </button>
           </div>
@@ -259,7 +259,7 @@ export function TaskCard({
         <div className="kc-card-actions">
           {item.status === 'proposed' && (
             <button
-              className="kc-btn kc-btn-primary"
+              className="btn btn-primary"
               disabled={busy}
               onClick={() => void onAct({ commitmentId: item.id, action: 'activate' })}
             >
@@ -268,7 +268,7 @@ export function TaskCard({
           )}
           {item.status !== 'done' && (
             <button
-              className="kc-btn"
+              className="btn"
               disabled={busy}
               onClick={() => {
                 setSummary('');
@@ -281,7 +281,7 @@ export function TaskCard({
           )}
           {!closed && (
             <button
-              className="kc-btn"
+              className="btn"
               disabled={busy}
               onClick={() => {
                 setUntil('');
@@ -294,7 +294,7 @@ export function TaskCard({
           )}
           {!closed && (
             <button
-              className="kc-btn kc-btn-danger"
+              className="btn btn-danger-soft"
               disabled={busy}
               title={t('knowledge.task.dismissWhy')}
               onClick={() => void onAct({ commitmentId: item.id, action: 'dismiss' })}
@@ -400,7 +400,7 @@ export function ProactivePolicy({ onSaved }: { onSaved?: () => void }) {
       {problem && <p className="kc-warn" role="alert">{problem}</p>}
       {note && <p className="kc-note" role="status">{note}</p>}
       <div className="kc-card-actions">
-        <button className="kc-btn kc-btn-primary" onClick={() => void save()}>
+        <button className="btn btn-primary" onClick={() => void save()}>
           {t('knowledge.proactive.policySave')}
         </button>
       </div>
@@ -555,7 +555,7 @@ export function TaskCenter({
             onChange={e => setTyped(e.target.value)}
           />
         </label>
-        <button className="kc-btn" disabled={scanning} onClick={() => void scan()}>
+        <button className="btn" disabled={scanning} onClick={() => void scan()}>
           {scanning ? t('knowledge.task.scanning') : t('knowledge.task.scan')}
         </button>
       </div>

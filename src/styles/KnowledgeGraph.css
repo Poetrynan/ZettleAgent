@@ -132,7 +132,7 @@
   top: 12px;
   left: 12px;
   color: var(--kg-text-faint);
-  font-size: 11px;
+  font-size: var(--type-secondary);
   line-height: 1.7;
   pointer-events: none;
   user-select: none;
@@ -150,7 +150,7 @@
 
 .kg-tips-title {
   font-weight: 600;
-  font-size: 10px;
+  font-size: var(--type-caption);
   text-transform: none;
   letter-spacing: 0;
   margin-bottom: 2px;
@@ -162,7 +162,7 @@
 .kg-stats-row {
   display: flex;
   gap: 14px;
-  font-size: 11px;
+  font-size: var(--type-secondary);
   font-weight: 500;
   color: var(--kg-text-subtle);
 }
@@ -223,7 +223,7 @@
 
 .kg-hud-toggle-label {
   font-weight: 600;
-  font-size: 10px;
+  font-size: var(--type-caption);
   color: var(--kg-text-muted);
   text-transform: none;
   letter-spacing: 0;
@@ -278,7 +278,7 @@
 
 .kg-panel-label {
   font-weight: 600;
-  font-size: 10px;
+  font-size: var(--type-caption);
   color: var(--kg-text-muted);
   border-right: 1px solid var(--kg-divider);
   padding-right: 8px;
@@ -311,7 +311,7 @@
 }
 
 .kg-legend-text {
-  font-size: 11px;
+  font-size: var(--type-secondary);
   color: var(--kg-text-subtle);
   font-weight: 500;
 }
@@ -326,7 +326,7 @@
   padding: 2px 6px;
   border-radius: var(--radius-md);
   border: 1px solid transparent;
-  font-size: 11px;
+  font-size: var(--type-secondary);
   font-weight: 500;
   color: var(--kg-text-muted);
   background: transparent;
@@ -389,7 +389,7 @@
 }
 
 .kg-hover-card-title {
-  font-size: 11px;
+  font-size: var(--type-secondary);
   font-weight: 600;
   line-height: 1.25;
   overflow: hidden;
@@ -401,13 +401,13 @@
 
 .kg-hover-card-hub {
   flex-shrink: 0;
-  font-size: 9px;
+  font-size: var(--type-caption);
   line-height: 1;
   color: var(--step-sync-accent);
 }
 
 .kg-hover-card-meta {
-  font-size: 10px;
+  font-size: var(--type-caption);
   line-height: 1.3;
   color: var(--kg-text-muted);
   display: flex;
@@ -438,7 +438,7 @@
 }
 
 .kg-hover-card-rel-chip {
-  font-size: 9px;
+  font-size: var(--type-caption);
   font-weight: 600;
   padding: 1px 5px;
   border-radius: var(--radius-sm);
@@ -526,7 +526,7 @@
 }
 
 .kg-time-date {
-  font-size: 10px;
+  font-size: var(--type-caption);
   color: var(--kg-text-faint);
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
@@ -579,7 +579,7 @@
 }
 
 .kg-time-badge {
-  font-size: 10px;
+  font-size: var(--type-caption);
   font-weight: 600;
   padding: 3px 8px;
   border-radius: var(--radius-md);
@@ -620,38 +620,16 @@
 
 /* ── Fit / Center Button (bottom-right) ──────────────────────────────── */
 
-.kg-fit-btn {
-  position: absolute;
-  bottom: 12px;
-  right: 12px;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-weight: 500;
-  user-select: none;
-  transition: all 0.2s;
-  z-index: 10;
-}
 
-.kg-fit-btn:hover {
-  background: var(--kg-hover) !important;
-  border-color: var(--kg-border-strong) !important;
-}
 
-.kg-fit-btn .kbd {
-  font-size: 10px;
-  color: var(--kg-text-faint);
-  background: var(--kg-badge-inactive-bg);
-  padding: 1px 4px;
-  border-radius: var(--radius-sm);
-  margin-left: 2px;
-}
+
+
+
 
 /* ── Local Graph Controls ────────────────────────────────────────────── */
 
 .kg-depth-label {
-  font-size: 10px;
+  font-size: var(--type-caption);
   font-weight: 600;
   color: var(--kg-text-faint);
   text-transform: none;
@@ -661,7 +639,7 @@
 
 .kg-depth-chip {
   justify-content: center;
-  font-weight: 700;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
 
@@ -669,7 +647,7 @@
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  font-size: 10px;
+  font-size: var(--type-caption);
   font-weight: 600;
   color: var(--accent-primary);
   background: color-mix(in srgb, var(--accent-primary) 8%, transparent);
@@ -700,7 +678,7 @@
   border: 1px solid var(--kg-border);
   box-shadow: var(--kg-shadow-sm);
   cursor: pointer;
-  font-size: 12px;
+  font-size: var(--type-secondary);
   font-weight: 500;
   color: var(--kg-text-subtle);
   user-select: none;
@@ -747,7 +725,7 @@
   gap: 8px;
   padding: 8px 10px;
   border-bottom: 1px solid var(--kg-divider);
-  font-size: 11px;
+  font-size: var(--type-secondary);
   font-weight: 600;
   color: var(--kg-text-muted);
 }
@@ -797,7 +775,7 @@
   padding: 5px 8px;
   border-radius: var(--radius-md);
   cursor: pointer;
-  font-size: 12px;
+  font-size: var(--type-secondary);
   font-weight: 500;
   color: var(--kg-text);
   user-select: none;
@@ -825,24 +803,9 @@
   flex-shrink: 0;
 }
 
-.kg-folder-more-btn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 6px 8px;
-  margin-top: 2px;
-  border-top: 1px solid var(--kg-divider);
-  font-size: 11px;
-  font-weight: 500;
-  color: var(--accent-secondary);
-  cursor: pointer;
-  border-radius: 0 0 6px 6px;
-  transition: background 0.12s;
-}
 
-.kg-folder-more-btn:hover {
-  background: rgba(59, 130, 246, 0.06);
-}
+
+
 
 /* ── Reduced Motion ──────────────────────────────────────────────────── */
 
@@ -865,7 +828,7 @@
 }
 
 .kg-slider-label {
-  font-size: 11px;
+  font-size: var(--type-secondary);
   font-weight: 500;
   color: var(--kg-text-subtle);
   white-space: nowrap;
@@ -930,7 +893,7 @@
   border: 1px solid rgba(13, 124, 94, 0.28);
   border-radius: var(--radius-md);
   color: #0D7C5E;
-  font-size: 11px;
+  font-size: var(--type-secondary);
   font-weight: 600;
   cursor: pointer;
   transition: background 180ms ease, border-color 180ms ease;
@@ -1041,8 +1004,8 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 11px;
-  font-weight: 700;
+  font-size: var(--type-secondary);
+  font-weight: 600;
   color: #0D7C5E;
   text-transform: none;
   letter-spacing: 0;
@@ -1051,7 +1014,7 @@
 .kg-ai-summary-close {
   border: none;
   background: none;
-  font-size: 16px;
+  font-size: var(--type-section);
   color: var(--kg-text-faint);
   cursor: pointer;
   transition: color 0.12s;
@@ -1077,8 +1040,8 @@
 
 .kg-ai-section-label {
   flex-shrink: 0;
-  font-size: 10px;
-  font-weight: 700;
+  font-size: var(--type-caption);
+  font-weight: 600;
   text-transform: none;
   letter-spacing: 0;
   padding: 2px 7px;
@@ -1102,7 +1065,7 @@
 }
 
 .kg-ai-section-text {
-  font-size: 12.5px;
+  font-size: var(--type-secondary);
   color: var(--kg-text);
   line-height: 1.55;
   font-weight: 500;
@@ -1130,7 +1093,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 12px;
+  font-size: var(--type-secondary);
   color: var(--kg-text-muted);
   padding: 8px 0;
 }
@@ -1146,7 +1109,7 @@
 }
 
 .kg-ai-text {
-  font-size: 12.5px;
+  font-size: var(--type-secondary);
   color: var(--kg-text);
   line-height: 1.6;
   margin: 0;
@@ -1206,7 +1169,7 @@
   display: flex;
   align-items: center;
   gap: 5px;
-  font-size: 11px;
+  font-size: var(--type-secondary);
   font-weight: 600;
   color: var(--kg-text);
   background: var(--kg-chip-bg);
@@ -1234,7 +1197,7 @@
 
 .kg-stat-sep {
   opacity: 0.35;
-  font-size: 10px;
+  font-size: var(--type-caption);
   margin: 0 1px;
 }
 
@@ -1257,7 +1220,7 @@
 
 .kg-settings-tab-btn {
   flex: 1;
-  font-size: 11px;
+  font-size: var(--type-secondary);
   font-weight: 500;
   padding: 4px 6px;
   border: none;
@@ -1300,8 +1263,8 @@
 }
 
 .kg-settings-popover-title {
-  font-size: 11px;
-  font-weight: 700;
+  font-size: var(--type-secondary);
+  font-weight: 600;
   color: var(--kg-text-muted);
   text-transform: none;
   letter-spacing: 0;
@@ -1317,7 +1280,7 @@
 }
 
 .kg-settings-section-label {
-  font-size: 10px;
+  font-size: var(--type-caption);
   font-weight: 600;
   color: var(--kg-text-faint);
   text-transform: none;
@@ -1326,7 +1289,7 @@
 
 .kg-settings-chip {
   padding: 3px 8px !important;
-  font-size: 11px !important;
+  font-size: var(--type-secondary) !important;
 }
 
 /* ── Toggle switch (iOS style) ── */
@@ -1401,13 +1364,13 @@
   margin-top: 6px;
 }
 .kg-force-slider-label {
-  font-size: 10px;
+  font-size: var(--type-caption);
   color: var(--kg-text-muted);
   width: 48px;
   flex-shrink: 0;
 }
 .kg-force-slider-val {
-  font-size: 10px;
+  font-size: var(--type-caption);
   color: var(--accent-secondary);
   font-weight: 600;
   width: 32px;
@@ -1420,14 +1383,14 @@
 }
 
 .kg-depth-label-sm {
-  font-size: 10px;
+  font-size: var(--type-caption);
   color: var(--kg-text-faint);
   margin-left: 4px;
 }
 
 .kg-depth-chip-sm {
   padding: 2px !important;
-  font-size: 10px !important;
+  font-size: var(--type-caption) !important;
   min-width: 22px !important;
   height: 18px !important;
   display: flex;
@@ -1448,7 +1411,7 @@
   padding: 1.5px 6px;
   border-radius: var(--radius-md);
   font-weight: 600;
-  font-size: 10px;
+  font-size: var(--type-caption);
   user-select: none;
   transition: all 0.15s ease;
 }
@@ -1480,7 +1443,7 @@
   background: rgba(14, 165, 233, 0.06);
   color: #0284C7;
   font-weight: 600;
-  font-size: 10px;
+  font-size: var(--type-caption);
   white-space: nowrap;
   border: 1px solid rgba(14, 165, 233, 0.1);
   user-select: none;
@@ -1507,7 +1470,7 @@
   border: 1px solid var(--kg-divider);
   background: var(--kg-chip-bg);
   color: var(--kg-text-subtle);
-  font-size: 11px;
+  font-size: var(--type-secondary);
   font-weight: 500;
   cursor: pointer;
   user-select: none;
@@ -1522,7 +1485,7 @@
 }
 
 .kg-cluster-trigger:focus-visible {
-  outline: 2px solid var(--accent-primary, #2563eb);
+  outline: 2px solid var(--focus-color);
   outline-offset: 1px;
 }
 
@@ -1537,7 +1500,7 @@
 
 .kg-cluster-trigger-count {
   flex-shrink: 0;
-  font-size: 10px;
+  font-size: var(--type-caption);
   font-variant-numeric: tabular-nums;
   color: var(--kg-text-muted);
   background: var(--kg-hover);
@@ -1565,7 +1528,7 @@
   align-items: center;
   justify-content: space-between;
   padding: 0 4px 6px;
-  font-size: 10px;
+  font-size: var(--type-caption);
   font-weight: 600;
   letter-spacing: 0;
   text-transform: none;
@@ -1594,7 +1557,7 @@
   border-radius: var(--radius-sm);
   background: transparent;
   color: var(--kg-text-subtle);
-  font-size: 11px;
+  font-size: var(--type-secondary);
   font-weight: 500;
   text-align: left;
   cursor: pointer;
@@ -1607,7 +1570,7 @@
 }
 
 .kg-cluster-option:focus-visible {
-  outline: 2px solid var(--accent-primary, #2563eb);
+  outline: 2px solid var(--focus-color);
   outline-offset: -2px;
 }
 
@@ -1627,7 +1590,7 @@
 
 .kg-cluster-option-count {
   flex-shrink: 0;
-  font-size: 10px;
+  font-size: var(--type-caption);
   font-variant-numeric: tabular-nums;
   color: var(--kg-text-muted);
 }
@@ -1672,7 +1635,7 @@
   background: var(--kg-surface-solid, var(--bg-elevated));
   border: 1px solid var(--kg-border, var(--border));
   box-shadow: var(--kg-shadow-lg, var(--shadow-lg));
-  font-size: 12px;
+  font-size: var(--type-secondary);
   line-height: 1.6;
   color: var(--kg-text-muted, var(--text-secondary));
 }
@@ -1719,7 +1682,7 @@
 
 .kg-help-popover-title {
   font-weight: 600;
-  font-size: 13px;
+  font-size: var(--type-body);
   color: var(--kg-text);
   margin-bottom: 10px;
 }
@@ -1738,7 +1701,7 @@
 
 .kg-help-popover-close {
   margin-top: 10px;
-  font-size: 11px;
+  font-size: var(--type-secondary);
   width: 100%;
   background: var(--kg-chip-bg, var(--bg-secondary));
   color: var(--kg-text, var(--text-primary));
@@ -1763,7 +1726,7 @@
 .kg-context-relation-item {
   padding: 5px 8px;
   border-radius: var(--radius-md);
-  font-size: 12px;
+  font-size: var(--type-secondary);
   color: var(--kg-text);
   cursor: pointer;
   display: flex;
@@ -1781,7 +1744,7 @@
 
 .kg-context-hint {
   padding: 6px 14px;
-  font-size: 11px;
+  font-size: var(--type-secondary);
   color: var(--kg-text-faint);
   line-height: 1.45;
 }
@@ -1800,7 +1763,7 @@
 }
 
 .kg-hub-badge {
-  font-size: 10px;
+  font-size: var(--type-caption);
   color: var(--step-sync-accent);
   background: var(--step-sync-tint);
   border: 1px solid var(--step-sync-border);
@@ -1816,7 +1779,7 @@
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  font-size: 10px;
+  font-size: var(--type-caption);
   color: var(--kg-text-muted);
   margin-top: 4px;
   max-width: 100%;
@@ -1863,12 +1826,23 @@
 }
 
 .kg-context-menu-item:hover {
-  background: var(--accent-primary) !important;
-  color: #fff !important;
+  background: var(--bg-hover) !important;
+  color: var(--text-primary) !important;
+}
+
+/* Unavailable item (e.g. an AI action with no model configured): no hover
+   highlight, so it does not look clickable. */
+.kg-context-menu-item.is-disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.kg-context-menu-item.is-disabled:hover {
+  background: transparent !important;
+  color: inherit !important;
 }
 
 /* HUD buttons: bordered push buttons on the material */
-.kg-fit-btn,
 .kg-folder-picker-btn,
 .kg-ai-explain-btn,
 .kg-settings-trigger,
@@ -1884,7 +1858,6 @@
   cursor: pointer;
 }
 
-.kg-fit-btn:hover,
 .kg-folder-picker-btn:hover,
 .kg-ai-explain-btn:hover,
 .kg-settings-trigger:hover,

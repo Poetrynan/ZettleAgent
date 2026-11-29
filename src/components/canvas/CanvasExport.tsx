@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { activateOnKey } from '../../lib/a11y';
 import { exportCanvas, saveCanvasToFile, type CanvasExportOptions } from '../../lib/tauri';
 import { save } from '@tauri-apps/plugin-dialog';
 import { getLang } from '../../lib/i18n';
@@ -175,10 +176,10 @@ export function CanvasExport({ isOpen, onClose }: CanvasExportProps) {
               <IconCanvas size={18} />
             </div>
             <div>
-              <h2 style={{ margin: 0, fontSize: 'var(--text-md, 15px)', fontWeight: 600, color: 'var(--text-primary)' }}>
+              <h2 style={{ margin: 0, fontSize: 'var(--type-section)', fontWeight: 600, color: 'var(--text-primary)' }}>
                 {isZh ? '导出知识图谱画布' : 'Export Knowledge Canvas'}
               </h2>
-              <div style={{ fontSize: 'var(--text-xs, 12px)', color: 'var(--text-tertiary)', marginTop: 2, fontFamily: 'var(--font-mono, monospace)' }}>
+              <div style={{ fontSize: 'var(--type-secondary)', color: 'var(--text-tertiary)', marginTop: 2, fontFamily: 'var(--font-mono, monospace)' }}>
                 Obsidian JSON Canvas 1.0
               </div>
             </div>
@@ -192,11 +193,15 @@ export function CanvasExport({ isOpen, onClose }: CanvasExportProps) {
           </button>
         </div>
 
-        {/* Content */}
+        {/* Content. A one-column grid, not a flex column: with a max height,
+            flex shrinks items that have `overflow: hidden` (the advanced
+            section) instead of scrolling, which cut its inputs off. Grid rows
+            keep their content height and the area scrolls. */}
         <div style={{
           padding: 'var(--space-5)',
-          display: 'flex',
-          flexDirection: 'column',
+          display: 'grid',
+          gridTemplateColumns: 'minmax(0, 1fr)',
+          alignContent: 'start',
           gap: 'var(--space-4)',
           overflowY: 'auto',
           maxHeight: '72vh',
@@ -204,7 +209,7 @@ export function CanvasExport({ isOpen, onClose }: CanvasExportProps) {
           {/* Layout Selector */}
           <div>
             <div style={{
-              fontSize: 'var(--text-xs, 12px)',
+              fontSize: 'var(--type-secondary)',
               fontWeight: 600,
               color: 'var(--text-secondary)',
               marginBottom: 'var(--space-3)',
@@ -217,7 +222,7 @@ export function CanvasExport({ isOpen, onClose }: CanvasExportProps) {
               {LAYOUTS.map((l) => {
                 const isActive = options.layout === l.id;
                 return (
-                  <div
+                  <div role="button" tabIndex={0} onKeyDown={activateOnKey}
                     key={l.id}
                     onClick={() => setOptions({ ...options, layout: l.id })}
                     style={{
@@ -240,10 +245,10 @@ export function CanvasExport({ isOpen, onClose }: CanvasExportProps) {
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: 8, color: isActive ? 'var(--accent-primary)' : 'var(--text-primary)' }}>
                         <span style={{ display: 'flex' }}>{l.icon}</span>
-                        <span style={{ fontSize: 'var(--text-sm, 13px)', fontWeight: 600 }}>{l.label}</span>
+                        <span style={{ fontSize: 'var(--type-secondary)', fontWeight: 600 }}>{l.label}</span>
                       </div>
                       <span style={{
-                        fontSize: '9px',
+                        fontSize: 'var(--type-caption)',
                         fontFamily: 'var(--font-mono, monospace)',
                         color: 'var(--text-tertiary)',
                         background: 'var(--bg-primary)',
@@ -255,7 +260,7 @@ export function CanvasExport({ isOpen, onClose }: CanvasExportProps) {
                       </span>
                     </div>
                     <div style={{
-                      fontSize: '11px',
+                      fontSize: 'var(--type-secondary)',
                       color: 'var(--text-tertiary)',
                       lineHeight: 1.4,
                       paddingLeft: '24px',
@@ -298,10 +303,10 @@ export function CanvasExport({ isOpen, onClose }: CanvasExportProps) {
                 }}
               >
                 <div>
-                  <div style={{ fontSize: 'var(--text-sm, 13px)', fontWeight: 600, color: 'var(--text-primary)' }}>
+                  <div style={{ fontSize: 'var(--type-secondary)', fontWeight: 600, color: 'var(--text-primary)' }}>
                     {opt.label}
                   </div>
-                  <div style={{ fontSize: '11px', color: 'var(--text-tertiary)', marginTop: 2 }}>
+                  <div style={{ fontSize: 'var(--type-secondary)', color: 'var(--text-tertiary)', marginTop: 2 }}>
                     {opt.desc}
                   </div>
                 </div>
@@ -333,7 +338,7 @@ export function CanvasExport({ isOpen, onClose }: CanvasExportProps) {
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'space-between',
-                fontSize: 'var(--text-xs, 12px)',
+                fontSize: 'var(--type-secondary)',
                 fontWeight: 600,
                 color: 'var(--text-secondary)',
               }}
@@ -346,7 +351,7 @@ export function CanvasExport({ isOpen, onClose }: CanvasExportProps) {
                 display: 'inline-block',
                 transition: 'transform 0.2s ease',
                 transform: showAdvanced ? 'rotate(90deg)' : 'rotate(0deg)',
-                fontSize: '10px',
+                fontSize: 'var(--type-caption)',
                 color: 'var(--text-tertiary)',
               }}>
                 ▶
@@ -369,7 +374,7 @@ export function CanvasExport({ isOpen, onClose }: CanvasExportProps) {
                   { label: isZh ? '最大导出节点数' : 'Max Nodes', value: options.maxNodes, key: 'maxNodes' as const, min: 10, max: 500, step: 10 },
                 ].map((p) => (
                   <div key={p.key}>
-                    <label style={{ fontSize: '11px', fontWeight: 600, color: 'var(--text-tertiary)', marginBottom: 4, display: 'block' }}>
+                    <label style={{ fontSize: 'var(--type-secondary)', fontWeight: 600, color: 'var(--text-tertiary)', marginBottom: 4, display: 'block' }}>
                       {p.label}
                     </label>
                     <input
@@ -382,7 +387,7 @@ export function CanvasExport({ isOpen, onClose }: CanvasExportProps) {
                       step={p.step}
                       style={{
                         width: '100%',
-                        fontSize: '12px',
+                        fontSize: 'var(--type-secondary)',
                         fontFamily: 'var(--font-mono, monospace)',
                         padding: '6px 10px',
                         borderRadius: 'var(--radius-sm, 4px)',
@@ -403,7 +408,7 @@ export function CanvasExport({ isOpen, onClose }: CanvasExportProps) {
               borderRadius: 'var(--radius-md, 6px)',
               background: 'rgba(239, 68, 68, 0.08)',
               border: '1px solid rgba(239, 68, 68, 0.2)',
-              fontSize: '12px',
+              fontSize: 'var(--type-secondary)',
               color: 'var(--danger, #EF4444)',
             }}>
               <strong>{isZh ? '导出失败：' : 'Export failed: '}</strong>{error}
@@ -424,7 +429,7 @@ export function CanvasExport({ isOpen, onClose }: CanvasExportProps) {
           <button
             className="btn btn-sm btn-ghost"
             onClick={onClose}
-            style={{ borderRadius: 'var(--radius-sm, 4px)', fontSize: '13px' }}
+            style={{ borderRadius: 'var(--radius-sm, 4px)', fontSize: 'var(--type-body)' }}
           >
             {isZh ? '取消' : 'Cancel'}
           </button>
@@ -434,7 +439,7 @@ export function CanvasExport({ isOpen, onClose }: CanvasExportProps) {
             disabled={isExporting}
             style={{
               borderRadius: 'var(--radius-sm, 4px)',
-              fontSize: '13px',
+              fontSize: 'var(--type-body)',
               gap: 6,
               padding: '6px 18px',
             }}

@@ -96,38 +96,13 @@
   background: #5A5A5E;
 }
 
-.search-mode-btn {
-  position: relative;
-  z-index: 1;
-  height: 24px;
-  width: 28px;
-  border: none;
-  border-radius: var(--radius-md);
-  background: transparent;
-  color: var(--text-secondary);
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: color var(--duration-fast) ease;
-}
 
-.search-mode-btn:hover:not(.active) {
-  color: var(--text-primary);
-  background: transparent !important;
-}
 
-.search-mode-btn.active {
-  color: var(--text-primary) !important;
-  background: transparent !important;
-  box-shadow: none;
-}
 
-.search-mode-btn:focus,
-.search-mode-btn:focus-visible {
-  outline: none;
-  box-shadow: var(--focus-ring);
-}
+
+
+
+
 
 
 /* ── Context Menu (macOS menu) ───────────────────────────────────── */
@@ -163,17 +138,18 @@
   align-items: center;
 }
 
+/* Quiet hover: a grey row, text keeps its color (no inverted accent block). */
 .ctx-menu-item:hover {
-  background: var(--accent-primary);
-  color: #fff;
+  background: var(--bg-hover);
+  color: var(--text-primary);
 }
 
 .ctx-menu-item:hover svg {
-  color: #fff;
+  color: var(--text-primary);
 }
 
 .ctx-menu-item:active {
-  background: var(--accent-primary-pressed);
+  background: var(--bg-active);
 }
 
 .ctx-menu-item.ctx-menu-danger {
@@ -183,6 +159,23 @@
 .ctx-menu-item.ctx-menu-danger:hover {
   background: var(--danger);
   color: #fff;
+}
+
+/* Shown but unavailable: no highlight on hover or press, so it does not read
+   as clickable. */
+.ctx-menu-item.ctx-menu-disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.ctx-menu-item.ctx-menu-disabled:hover,
+.ctx-menu-item.ctx-menu-disabled:active {
+  background: transparent;
+  color: inherit;
+}
+
+.ctx-menu-item.ctx-menu-disabled:hover svg {
+  color: inherit;
 }
 
 .ctx-menu-separator {
@@ -262,7 +255,7 @@
   background: var(--dash-btn-bg);
   box-shadow: var(--shadow-control);
   color: var(--text-primary);
-  font-size: 12px;
+  font-size: var(--type-secondary);
   font-weight: 500;
   padding: 4px 10px;
   border-radius: var(--radius-md);
@@ -376,7 +369,7 @@
   gap: 6px;
   padding: 10px 12px;
   border-bottom: 1px solid var(--border-subtle, rgba(0,0,0,0.08));
-  font-size: 11px;
+  font-size: var(--type-secondary);
   font-weight: 600;
   text-transform: none;
   letter-spacing: 0;
@@ -388,7 +381,7 @@
 }
 
 .timeline-panel-count {
-  font-size: 10px;
+  font-size: var(--type-caption);
   font-weight: 400;
   color: var(--text-tertiary, #999);
   text-transform: none;
@@ -426,7 +419,7 @@
   gap: 6px;
   padding: 32px 12px;
   color: var(--text-tertiary, #999);
-  font-size: 12px;
+  font-size: var(--type-secondary);
   text-align: center;
 }
 
@@ -436,7 +429,7 @@
 
 .timeline-group-header {
   padding: 6px 12px 2px;
-  font-size: 10px;
+  font-size: var(--type-caption);
   font-weight: 600;
   text-transform: none;
   letter-spacing: 0;
@@ -490,19 +483,19 @@
 }
 
 .timeline-entry-time {
-  font-size: 12px;
+  font-size: var(--type-secondary);
   font-weight: 500;
   color: var(--text-primary, #333);
 }
 
 .timeline-entry-relative {
-  font-size: 10px;
+  font-size: var(--type-caption);
   color: var(--text-tertiary, #999);
 }
 
 .timeline-entry-badge {
   display: inline-block;
-  font-size: 9px;
+  font-size: var(--type-caption);
   font-weight: 600;
   padding: 1px 5px;
   border-radius: var(--radius-sm);
@@ -555,7 +548,7 @@
 }
 
 .diff-editor-title {
-  font-size: 12px;
+  font-size: var(--type-secondary);
   color: var(--text-secondary, #666);
   white-space: nowrap;
   overflow: hidden;
@@ -569,7 +562,7 @@
 }
 
 .diff-stat {
-  font-size: 10px;
+  font-size: var(--type-caption);
   font-weight: 600;
   padding: 2px 6px;
   border-radius: var(--radius-sm);
@@ -617,7 +610,7 @@
 
 .diff-editor-pane-header {
   padding: 4px 12px;
-  font-size: 10px;
+  font-size: var(--type-caption);
   font-weight: 600;
   text-transform: none;
   letter-spacing: 0;
@@ -631,7 +624,7 @@
   flex: 1;
   overflow-y: auto;
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: var(--type-secondary);
   line-height: 1.6;
 }
 
@@ -642,7 +635,7 @@
   gap: 8px;
   padding: 32px;
   color: var(--text-tertiary, #999);
-  font-size: 12px;
+  font-size: var(--type-secondary);
 }
 
 .diff-editor-no-changes {
@@ -660,7 +653,7 @@
   display: flex;
   align-items: flex-start;
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: var(--type-secondary);
   line-height: 1.6;
   white-space: pre-wrap;
   word-break: break-word;
@@ -674,7 +667,7 @@
   text-align: right;
   padding-right: 8px;
   color: var(--text-tertiary, #aaa);
-  font-size: 10px;
+  font-size: var(--type-caption);
   user-select: none;
   flex-shrink: 0;
 }

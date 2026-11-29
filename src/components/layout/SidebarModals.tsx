@@ -170,7 +170,7 @@ export default function SidebarModals({
         title={t('sidebar.deleteConfirmTitle')}
       >
         <div className="modal-content">
-          <p style={{ color: 'var(--text-secondary)', fontSize: 'var(--text-base)' }}>
+          <p style={{ color: 'var(--text-secondary)', fontSize: 'var(--type-body)' }}>
             {/* Files go to `<vault>/.zettelagent/trash/` (file_commands::delete_file), so the
                 warning must not claim they are gone forever. Folder deletion still is. */}
             {t(deleteConfirm?.is_dir ? 'sidebar.deleteConfirmMsg' : 'sidebar.deleteFileConfirmMsg')
@@ -201,17 +201,17 @@ export default function SidebarModals({
               <line x1="12" y1="17" x2="12.01" y2="17"/>
             </svg>
             <div>
-              <p style={{ color: 'var(--text-primary)', fontSize: 'var(--text-base)', fontWeight: 500, marginBottom: '8px' }}>
+              <p style={{ color: 'var(--text-primary)', fontSize: 'var(--type-body)', fontWeight: 500, marginBottom: '8px' }}>
                 {lang === 'zh' ? '确定要删除日记文件夹吗？' : 'Are you sure you want to delete the daily notes folder?'}
               </p>
-              <p style={{ color: 'var(--text-secondary)', fontSize: 'var(--text-sm)', lineHeight: 1.6 }}>
+              <p style={{ color: 'var(--text-secondary)', fontSize: 'var(--type-secondary)', lineHeight: 1.6 }}>
                 {lang === 'zh'
                   ? '此操作将永久删除日记文件夹及其中的所有日记文件。此操作不可恢复。'
                   : 'This will permanently delete the daily notes folder and all notes within it. This action cannot be undone.'}
               </p>
             </div>
           </div>
-          <div style={{ background: 'var(--bg-tertiary)', padding: '12px', borderRadius: '8px', fontSize: 'var(--text-sm)', color: 'var(--text-secondary)' }}>
+          <div style={{ background: 'var(--bg-tertiary)', padding: '12px', borderRadius: '8px', fontSize: 'var(--type-secondary)', color: 'var(--text-secondary)' }}>
             <strong style={{ color: 'var(--text-primary)' }}>{lang === 'zh' ? '提示：' : 'Tip: '}</strong>
             {lang === 'zh'
               ? '所有日记都存储在此文件夹中。删除后，您可以在桌面重新创建日记文件夹。'
@@ -242,19 +242,19 @@ export default function SidebarModals({
               <line x1="12" y1="17" x2="12.01" y2="17"/>
             </svg>
             <div>
-              <p style={{ color: 'var(--text-primary)', fontSize: 'var(--text-base)', fontWeight: 500, marginBottom: '8px' }}>
+              <p style={{ color: 'var(--text-primary)', fontSize: 'var(--type-body)', fontWeight: 500, marginBottom: '8px' }}>
                 {lang === 'zh'
                   ? `确定要将「${removeVaultConfirm?.name || ''}」从工作区移除吗？`
                   : `Remove "${removeVaultConfirm?.name || ''}" from workspace?`}
               </p>
-              <p style={{ color: 'var(--text-secondary)', fontSize: 'var(--text-sm)', lineHeight: 1.6 }}>
+              <p style={{ color: 'var(--text-secondary)', fontSize: 'var(--type-secondary)', lineHeight: 1.6 }}>
                 {lang === 'zh'
                   ? '此操作只会将该文件夹从软件工作区中移除，不会删除原文件夹中的任何文件。您可以随时重新添加该文件夹。'
                   : 'This will only remove the folder from the workspace. No files in the original folder will be deleted. You can re-add this folder at any time.'}
               </p>
             </div>
           </div>
-          <div style={{ background: 'var(--bg-tertiary)', padding: '12px', borderRadius: '8px', fontSize: 'var(--text-sm)', color: 'var(--text-secondary)' }}>
+          <div style={{ background: 'var(--bg-tertiary)', padding: '12px', borderRadius: '8px', fontSize: 'var(--type-secondary)', color: 'var(--text-secondary)' }}>
             <strong style={{ color: 'var(--text-primary)' }}>{lang === 'zh' ? '提示：' : 'Tip: '}</strong>
             {lang === 'zh'
               ? '原文件夹及其中的所有文件将保持不变。'
@@ -285,19 +285,19 @@ export default function SidebarModals({
               <line x1="12" y1="17" x2="12.01" y2="17"/>
             </svg>
             <div>
-              <p style={{ color: 'var(--text-primary)', fontSize: 'var(--text-base)', fontWeight: 500, marginBottom: '8px' }}>
+              <p style={{ color: 'var(--text-primary)', fontSize: 'var(--type-body)', fontWeight: 500, marginBottom: '8px' }}>
                 {lang === 'zh'
                   ? `确定要清空「${clearDirectoryConfirm?.node.name || ''}」下的 ${clearDirectoryConfirm?.fileCount || 0} 篇笔记吗？`
                   : `Clear ${clearDirectoryConfirm?.fileCount || 0} notes under "${clearDirectoryConfirm?.node.name || ''}"?`}
               </p>
-              <p style={{ color: 'var(--text-secondary)', fontSize: 'var(--text-sm)', lineHeight: 1.6 }}>
+              <p style={{ color: 'var(--text-secondary)', fontSize: 'var(--type-secondary)', lineHeight: 1.6 }}>
                 {lang === 'zh'
                   ? '这将从文件系统和数据库中删除这些笔记，且不可恢复。'
                   : 'This will delete them from filesystem and database, and cannot be undone.'}
               </p>
             </div>
           </div>
-          <div style={{ background: 'var(--bg-tertiary)', padding: '12px', borderRadius: '8px', fontSize: 'var(--text-sm)', color: 'var(--text-secondary)' }}>
+          <div style={{ background: 'var(--bg-tertiary)', padding: '12px', borderRadius: '8px', fontSize: 'var(--type-secondary)', color: 'var(--text-secondary)' }}>
             <strong style={{ color: 'var(--text-primary)' }}>{lang === 'zh' ? '警告：' : 'Warning: '}</strong>
             {lang === 'zh'
               ? '此操作不可撤销，所有笔记将被永久删除。'

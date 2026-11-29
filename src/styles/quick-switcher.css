@@ -58,7 +58,7 @@
   border-bottom: 0.5px solid var(--hairline);
   background: transparent !important;
   box-shadow: none !important;
-  font-size: 20px;
+  font-size: var(--type-title);
   font-weight: 300;
   color: var(--text-primary);
   outline: none;
@@ -113,7 +113,7 @@
    clearly distinct from the grey mouse hover. */
 .quick-switcher-item.selected {
   background: var(--accent-primary);
-  color: #fff;
+  color: var(--text-on-accent);
 }
 
 .quick-switcher-item.selected .quick-switcher-item-path,
@@ -150,7 +150,7 @@
   gap: var(--space-4);
   padding: 8px 18px;
   border-top: 0.5px solid var(--hairline);
-  font-size: 11px;
+  font-size: var(--type-secondary);
   color: var(--text-tertiary);
 }
 
@@ -160,7 +160,7 @@
   border-radius: var(--radius-md);
   padding: 1px 5px;
   font-family: inherit;
-  font-size: 11px;
+  font-size: var(--type-secondary);
   margin-right: 4px;
   color: var(--text-secondary);
 }

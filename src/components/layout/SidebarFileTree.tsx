@@ -1,4 +1,5 @@
 import React, { useMemo } from 'react';
+import { activateOnKey } from '../../lib/a11y';
 import { useApp } from '../../contexts/AppContext';
 import { DirTreeNode, openFileExternal } from '../../lib/tauri';
 import { t } from '../../lib/i18n';
@@ -249,7 +250,7 @@ export function SidebarFileTree(props: FileTreeProps) {
                     style={{
                       height: '20px',
                       padding: '1px 4px',
-                      fontSize: '11px',
+                      fontSize: 'var(--type-secondary)',
                       lineHeight: '1',
                       flex: 1,
                       minWidth: '0',
@@ -289,7 +290,7 @@ export function SidebarFileTree(props: FileTreeProps) {
     const isFileActive = (selectedPath?.replace(/\\/g, '/') === node.path.replace(/\\/g, '/')) || (state.currentFile === node.path);
 
     return (
-      <div
+      <div role="button" tabIndex={0} onKeyDown={activateOnKey}
         key={node.path}
         className={`tree-item ${isFileActive ? 'active' : ''}`}
 
@@ -342,7 +343,7 @@ export function SidebarFileTree(props: FileTreeProps) {
   return (
     <div className="sidebar-file-tree">
       {loading && trees.length === 0 ? (
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 'var(--space-8)', color: 'var(--text-tertiary)', fontSize: 'var(--text-sm)', gap: 'var(--space-2)' }}>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 'var(--space-8)', color: 'var(--text-tertiary)', fontSize: 'var(--type-secondary)', gap: 'var(--space-2)' }}>
           <span className="spinner" />
           <span>{t('sidebar.syncing')}</span>
         </div>
@@ -482,7 +483,7 @@ export function SidebarFileTree(props: FileTreeProps) {
                           style={{
                             height: '20px',
                             padding: '1px 4px',
-                            fontSize: '11px',
+                            fontSize: 'var(--type-secondary)',
                             lineHeight: '1',
                             flex: 1,
                             minWidth: '0',
@@ -547,7 +548,7 @@ export function SidebarFileTree(props: FileTreeProps) {
                   style={{
                     height: '22px',
                     padding: '2px 6px',
-                    fontSize: '11px',
+                    fontSize: 'var(--type-secondary)',
                     lineHeight: '1',
                     flex: 1,
                     minWidth: '0',

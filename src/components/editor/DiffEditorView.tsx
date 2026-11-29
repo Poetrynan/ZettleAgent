@@ -159,7 +159,7 @@ export function DiffEditorView({ filePath, snapshotTimestamp, snapshotId, curren
           <button
             className={`btn btn-sm ${showChangesOnly ? 'btn-primary' : 'btn-secondary'}`}
             onClick={() => setShowChangesOnly(!showChangesOnly)}
-            style={{ gap: '4px', fontSize: '11px' }}
+            style={{ gap: '4px', fontSize: 'var(--type-secondary)' }}
           >
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <path d="M22 3H2l8 9.46V19l4 2v-8.54L22 3z" />

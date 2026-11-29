@@ -1,4 +1,5 @@
 import { useMemo, useCallback, useState } from 'react';
+import { activateOnKey } from '../../lib/a11y';
 
 interface HeadingItem {
   level: number;     // 1-6
@@ -115,7 +116,7 @@ export function OutlinePanel({ content, lang }: OutlinePanelProps) {
       </div>
       {!collapsed && (<div className="outline-list">
         {headings.map((h, i) => (
-          <div
+          <div role="button" tabIndex={0} onKeyDown={activateOnKey}
             key={i}
             className={`outline-item outline-level-${h.level}`}
             onClick={() => handleClick(i, h.text)}

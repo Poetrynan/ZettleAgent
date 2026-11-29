@@ -284,14 +284,14 @@ export function OnboardingWizard({ onComplete }: OnboardingWizardProps) {
         {step !== 0 && (
         <div className="onboarding-nav">
             <>
-              <button className="onboarding-btn onboarding-btn-ghost" onClick={goBack}>
+              <button className="btn btn-ghost" onClick={goBack}>
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="15 18 9 12 15 6" /></svg>
                 {t('onboarding.back')}
               </button>
               <div style={{ flex: 1 }} />
               {step === 1 && (
                 <button
-                  className="onboarding-btn onboarding-btn-ghost"
+                  className="btn btn-ghost"
                   onClick={handleSkipLlm}
                   style={{ color: showSkipWarn ? 'var(--danger)' : undefined }}
                 >
@@ -299,17 +299,17 @@ export function OnboardingWizard({ onComplete }: OnboardingWizardProps) {
                 </button>
               )}
               {step === 2 && (
-                <button className="onboarding-btn onboarding-btn-ghost" onClick={goNext}>
+                <button className="btn btn-ghost" onClick={goNext}>
                   {t('onboarding.skip')}
                 </button>
               )}
               {step < 3 ? (
-                <button className="onboarding-btn onboarding-btn-primary" onClick={goNext}>
+                <button className="btn btn-primary" onClick={goNext}>
                   {t('onboarding.next')}
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="9 18 15 12 9 6" /></svg>
                 </button>
               ) : (
-                <button className="onboarding-btn onboarding-btn-primary" onClick={handleFinish}>
+                <button className="btn btn-primary" onClick={handleFinish}>
                   {t('onboarding.finish')}
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
                 </button>
@@ -373,7 +373,7 @@ function WelcomePage({ onStart, isZh }: { onStart: () => void; isZh: boolean }) 
       <div className="onboarding-welcome-bottom">
         <button
           type="button"
-          className="onboarding-btn onboarding-btn-primary onboarding-btn-lg"
+          className="btn btn-primary btn-lg"
           onClick={onStart}
           aria-describedby="onboarding-welcome-hint"
         >
@@ -449,7 +449,7 @@ function LlmPage(props: LlmPageProps) {
         <div className="onboarding-provider-info">
           <span>{isZh ? currentProvider.descriptionZh : currentProvider.description}</span>
           {currentProvider.keyUrl && (
-            <a href={currentProvider.keyUrl} target="_blank" rel="noopener noreferrer" className="onboarding-btn onboarding-btn-sm onboarding-btn-primary" style={{ textDecoration: 'none' }}>
+            <a href={currentProvider.keyUrl} target="_blank" rel="noopener noreferrer" className="btn btn-sm btn-primary" style={{ textDecoration: 'none' }}>
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 11-7.778 7.778 5.5 5.5 0 010-7.778zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
               {isZh ? '获取 Key' : 'Get Key'}
             </a>

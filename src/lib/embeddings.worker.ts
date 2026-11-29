@@ -38,10 +38,58 @@ function progressCallback(data: any) {
   }
 }
 
+/**
+ * Marker the UI maps to "local model files are missing" (see userErrors.ts).
+ * Without this check a missing model surfaces as `Unexpected token '<',
+ * "<!DOCTYPE"... is not valid JSON`: a dev server answers a missing file with
+ * its index.html, and transformers.js tries to parse that as config.json.
+ */
+export const MODEL_FILES_MISSING = 'MODEL_FILES_MISSING';
+
+/** Whether the bundled model's config.json is actually there (and is JSON). */
+async function localModelPresent(): Promise<boolean> {
+  const base = String(env.localModelPath || '/models/').replace(/\/?$/, '/');
+  try {
+    const res = await fetch(`${base}${LOCAL_EMBED_MODEL_ID}/config.json`, { cache: 'no-store' });
+    if (!res.ok) return false;
+    const text = await res.text();
+    if (text.trimStart().startsWith('<')) return false;
+    JSON.parse(text);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function loadRemote() {
+  env.allowRemoteModels = true;
+  return withTimeout(
+    pipeline('feature-extraction', LOCAL_EMBED_MODEL_ID, {
+      device: 'wasm',
+      dtype: LOCAL_EMBED_DTYPE,
+      progress_callback: progressCallback,
+    }),
+    300000,
+    'Remote WASM model loading',
+  );
+}
+
 async function getExtractor() {
   if (extractorFailed) {
     extractorPromise = null;
     extractorFailed = false;
+  }
+
+  if (!extractorPromise && !(await localModelPresent())) {
+    // No bundled files: skip the two local attempts (each would fail only after
+    // parsing an HTML page) and go straight to the cached/remote copy. If that
+    // fails too, say what is actually wrong.
+    console.warn(`Bundled embedding model ${LOCAL_EMBED_MODEL_ID} not found; trying remote`);
+    extractorPromise = loadRemote().catch((err) => {
+      console.error('Embedding model unavailable (no local files, remote failed):', err);
+      extractorFailed = true;
+      throw new Error(`${MODEL_FILES_MISSING}: ${LOCAL_EMBED_MODEL_ID}`);
+    });
   }
 
   if (!extractorPromise) {
@@ -68,16 +116,7 @@ async function getExtractor() {
       );
     }).catch((err) => {
       console.warn('Local model loading failed, trying remote with cache:', err);
-      env.allowRemoteModels = true;
-      return withTimeout(
-        pipeline('feature-extraction', LOCAL_EMBED_MODEL_ID, {
-          device: 'wasm',
-          dtype: LOCAL_EMBED_DTYPE,
-          progress_callback: progressCallback,
-        }),
-        300000,
-        'Remote WASM model loading',
-      );
+      return loadRemote();
     }).catch((err) => {
       console.error('All embedding backends failed:', err);
       extractorFailed = true;

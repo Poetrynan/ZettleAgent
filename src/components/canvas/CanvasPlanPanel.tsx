@@ -10,6 +10,7 @@
  *
  * 视觉上完全复用画布已有的 `smart-canvas-*` / `canvas-smart-*` 类，不引入新样式。
  */
+import { activateOnKey } from '../../lib/a11y';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   CANVAS_PLAN_STAGES,
@@ -29,6 +30,7 @@ import {
   stageCanvasPlan,
   verifyCanvasPlan,
 } from '../../lib/canvasPlan';
+import { describeError } from '../../lib/userErrors';
 
 interface CanvasPlanPanelProps {
   isOpen: boolean;
@@ -52,6 +54,9 @@ interface CanvasPlanPanelProps {
  * 共享 i18n 文件由别处占着，而周围的画布组件本来就用 `isZh ? 'zh' : 'en'` 的字面量写
  * 法。跟着它们走，不在一个组件里混两套 i18n 机制。
  */
+/** 目标类型，按界面上的显示顺序 / goal types, in display order. */
+const GOAL_TYPES: CanvasGoal['goalType'][] = ['explain', 'compare', 'trace', 'cluster'];
+
 const T = {
   title: ['Canvas Plan', 'Canvas Plan'],
   goal: ['目标', 'Goal'],
@@ -131,7 +136,7 @@ export function CanvasPlanPanel({
             setStage('preview_ready');
           }
         })
-        .catch((e) => setError(String(e)))
+        .catch((e) => setError(describeError(e)))
         .finally(() => setBusy(false));
     }
   }, [initialPlanId, isOpen]);
@@ -185,7 +190,7 @@ export function CanvasPlanPanel({
       setSelected(new Set(defaultSelection(built.proposals)));
       setStage('preview_ready');
     } catch (e) {
-      setError(String(e));
+      setError(describeError(e));
       setStage('idle');
     }
     setBusy(false);
@@ -207,7 +212,7 @@ export function CanvasPlanPanel({
       setOutcome(result);
       setStage(result.state as CanvasPlanStage);
     } catch (e) {
-      setError(String(e));
+      setError(describeError(e));
     }
     setBusy(false);
   }, [plan, selected, vaultPath, vaultPaths]);
@@ -224,7 +229,7 @@ export function CanvasPlanPanel({
       // 只有后端说真写进去了才让画布重新读盘。
       if (result.applied > 0) onCommitted();
     } catch (e) {
-      setError(String(e));
+      setError(describeError(e));
       setStage('failed' as CanvasPlanStage);
     }
     setBusy(false);
@@ -238,7 +243,7 @@ export function CanvasPlanPanel({
     try {
       setVerification(await verifyCanvasPlan(plan.id));
     } catch (e) {
-      setError(String(e));
+      setError(describeError(e));
     }
     setBusy(false);
   }, [plan]);
@@ -253,7 +258,7 @@ export function CanvasPlanPanel({
       setStage(result.state as CanvasPlanStage);
       if (result.state === 'rolled_back') onCommitted();
     } catch (e) {
-      setError(String(e));
+      setError(describeError(e));
     }
     setBusy(false);
   }, [onCommitted, plan]);
@@ -282,19 +287,39 @@ export function CanvasPlanPanel({
 
       {/* 目标 */}
       <div className="smart-canvas-search">
-        <div className="smart-canvas-search-inner">
-          <select
-            className="smart-canvas-input"
-            aria-label={t('goal')}
-            value={goalType}
-            onChange={(e) => setGoalType(e.target.value as CanvasGoal['goalType'])}
-            disabled={busy}
-          >
-            <option value="explain">{t('explain')}</option>
-            <option value="compare">{t('compare')}</option>
-            <option value="trace">{t('trace')}</option>
-            <option value="cluster">{t('cluster')}</option>
-          </select>
+        {/* 分段选择而非原生 <select>：原生下拉列表由系统绘制，样式无法跟随主题；
+            四个选项也足够少，全部摊开一次点选更快。 */}
+        <div
+          className="smart-canvas-segmented"
+          role="radiogroup"
+          aria-label={t('goal')}
+          onKeyDown={(e) => {
+            if (busy) return;
+            const i = GOAL_TYPES.indexOf(goalType);
+            const step = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1
+              : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 0;
+            if (!step) return;
+            e.preventDefault();
+            const next = GOAL_TYPES[(i + step + GOAL_TYPES.length) % GOAL_TYPES.length];
+            setGoalType(next);
+            (e.currentTarget.querySelector(`[data-goal="${next}"]`) as HTMLElement | null)?.focus();
+          }}
+        >
+          {GOAL_TYPES.map((g) => (
+            <button
+              key={g}
+              type="button"
+              role="radio"
+              data-goal={g}
+              aria-checked={goalType === g}
+              tabIndex={goalType === g ? 0 : -1}
+              className={`smart-canvas-segment${goalType === g ? ' active' : ''}`}
+              onClick={() => setGoalType(g)}
+              disabled={busy}
+            >
+              {t(g)}
+            </button>
+          ))}
         </div>
         <button
           className="smart-canvas-search-btn"
@@ -338,7 +363,7 @@ export function CanvasPlanPanel({
         ) : (
           <div className="smart-canvas-results-list">
             {canvasNodePaths.slice(0, 12).map((path) => (
-              <div
+              <div role="button" tabIndex={0} onKeyDown={activateOnKey}
                 key={path}
                 className={`smart-canvas-result-card ${anchors.includes(path) ? 'selected' : ''}`}
                 onClick={() => toggleAnchor(path)}
@@ -432,7 +457,7 @@ export function CanvasPlanPanel({
               const score = Math.round(p.confidence * 100);
               const label = OPERATION_LABEL[p.operation] ?? [p.operation, p.operation];
               return (
-                <div
+                <div role="button" tabIndex={0} onKeyDown={activateOnKey}
                   key={p.id}
                   className={`smart-canvas-result-card ${isSelected ? 'selected' : ''}`}
                   onClick={() => toggleProposal(p.id)}

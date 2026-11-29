@@ -211,7 +211,7 @@
 }
 
 .search-panel-hint-sub {
-  font-size: 11px !important;
+  font-size: var(--type-secondary) !important;
   color: var(--text-tertiary);
   opacity: 0.7;
 }
@@ -219,7 +219,7 @@
 /* Stats bar */
 .search-panel-stats {
   padding: 6px 18px 4px;
-  font-size: 11px;
+  font-size: var(--type-secondary);
   font-weight: 500;
   color: var(--text-tertiary);
   border-bottom: 1px solid var(--border-subtle);
@@ -282,7 +282,7 @@
 }
 
 .search-group-count {
-  font-size: 10px;
+  font-size: var(--type-caption);
   font-weight: 600;
   color: var(--text-tertiary);
   background: var(--bg-tertiary);
@@ -318,7 +318,7 @@
 
 .search-match-snippet {
   flex: 1;
-  font-size: 12px;
+  font-size: var(--type-secondary);
   line-height: 1.5;
   color: var(--text-secondary);
   overflow: hidden;
@@ -337,7 +337,7 @@
 
 .search-match-score {
   flex-shrink: 0;
-  font-size: 10px;
+  font-size: var(--type-caption);
   font-weight: 600;
   color: var(--accent-secondary);
   background: var(--accent-secondary-bg);
@@ -354,7 +354,7 @@
   gap: var(--space-5);
   padding: 8px 18px;
   border-top: 1px solid var(--border-subtle);
-  font-size: 11px;
+  font-size: var(--type-secondary);
   color: var(--text-tertiary);
 }
 
@@ -364,7 +364,7 @@
   border-radius: var(--radius-md);
   padding: 1px 5px;
   font-family: inherit;
-  font-size: 10px;
+  font-size: var(--type-caption);
   margin-right: 4px;
   color: var(--text-secondary);
 }

@@ -25,7 +25,7 @@ export function Toast() {
         background,
         border,
         color,
-        fontSize: 'var(--text-sm)',
+        fontSize: 'var(--type-secondary)',
         boxShadow: 'var(--shadow-md)',
         display: 'flex',
         alignItems: 'center',

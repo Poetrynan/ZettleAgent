@@ -1,10 +1,13 @@
 import { useEffect, useRef, useCallback, useState } from 'react';
+import { activateOnKey } from '../../lib/a11y';
 import { Crepe, CrepeFeature } from '@milkdown/crepe';
 import { Milkdown, MilkdownProvider, useEditor } from '@milkdown/react';
 import { replaceAll, getMarkdown } from '@milkdown/kit/utils';
 import { editorViewCtx } from '@milkdown/kit/core';
 import { useApp } from '../../contexts/AppContext';
 import { saveImageToVault, listMarkdownFiles, chatWithLlm } from '../../lib/tauri';
+import { isLlmConfigured } from '../../lib/backgroundOrganize';
+import { friendlyLlmError } from '../../lib/llmErrors';
 import { getWikilinkPlugins } from './milkdown-wikilink';
 import { generatedBlockPlugin } from './generatedBlockDecorations';
 // Mermaid is imported on first diagram render — see mermaidLoader.ts for why the
@@ -696,6 +699,18 @@ function MilkdownInner({ value, onChange }: MilkdownEditorProps) {
     }
   }, [value, get]);
 
+  const aiLabel = (action: string): string => {
+    const zh = state.lang === 'zh';
+    const labels: Record<string, [string, string]> = {
+      rewrite: ['改写', 'Rewrite'],
+      summarize: ['总结', 'Summarize'],
+      translate: ['翻译', 'Translate'],
+      expand: ['扩写', 'Expand'],
+    };
+    const pair = labels[action];
+    return pair ? (zh ? pair[0] : pair[1]) : action;
+  };
+
   // AI action handler
   const handleAiAction = useCallback(async (action: string) => {
     if (!selectionToolbar.text) return;
@@ -738,22 +753,25 @@ function MilkdownInner({ value, onChange }: MilkdownEditorProps) {
         valueRef.current = newMarkdown;
         onChange(newMarkdown);
 
-        showToast(`AI ${action} applied`, 'success');
+        showToast(state.lang === 'zh' ? `已应用 AI ${aiLabel(action)}` : `AI ${aiLabel(action)} applied`, 'success');
       }
     } catch (e) {
-      showToast(`AI ${action} failed: ${e}`, 'error');
+      showToast(friendlyLlmError(e, `editor ${action}`), 'error');
     } finally {
       setAiProcessing(null);
       setSelectionToolbar(prev => ({ ...prev, visible: false }));
     }
-  }, [selectionToolbar.text, state.llmConfig, get, onChange, showToast]);
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- aiLabel only reads state.lang
+  }, [selectionToolbar.text, state.llmConfig, state.lang, get, onChange, showToast]);
 
   return (
     <>
       <Milkdown />
 
-      {/* Selection AI Toolbar */}
-      {selectionToolbar.visible && (
+      {/* Selection AI Toolbar. Every action here is an LLM call, so without a
+          configured model the toolbar is not shown at all: it would pop up on
+          each selection with four buttons that can only fail. */}
+      {selectionToolbar.visible && isLlmConfigured(state.llmConfig) && (
         <div
           className="selection-ai-toolbar"
           style={{
@@ -766,37 +784,37 @@ function MilkdownInner({ value, onChange }: MilkdownEditorProps) {
             className="selection-ai-btn"
             disabled={!!aiProcessing}
             onClick={() => handleAiAction('rewrite')}
-            title="Rewrite"
+            title={aiLabel('rewrite')}
           >
             <IconRewrite size={14} />
-            <span>{aiProcessing === 'rewrite' ? '...' : 'Rewrite'}</span>
+            <span>{aiProcessing === 'rewrite' ? '...' : aiLabel('rewrite')}</span>
           </button>
           <button
             className="selection-ai-btn"
             disabled={!!aiProcessing}
             onClick={() => handleAiAction('summarize')}
-            title="Summarize"
+            title={aiLabel('summarize')}
           >
             <IconSummarize size={14} />
-            <span>{aiProcessing === 'summarize' ? '...' : 'Summarize'}</span>
+            <span>{aiProcessing === 'summarize' ? '...' : aiLabel('summarize')}</span>
           </button>
           <button
             className="selection-ai-btn"
             disabled={!!aiProcessing}
             onClick={() => handleAiAction('translate')}
-            title="Translate"
+            title={aiLabel('translate')}
           >
             <IconTranslate size={14} />
-            <span>{aiProcessing === 'translate' ? '...' : 'Translate'}</span>
+            <span>{aiProcessing === 'translate' ? '...' : aiLabel('translate')}</span>
           </button>
           <button
             className="selection-ai-btn"
             disabled={!!aiProcessing}
             onClick={() => handleAiAction('expand')}
-            title="Expand"
+            title={aiLabel('expand')}
           >
             <IconExpand size={14} />
-            <span>{aiProcessing === 'expand' ? '...' : 'Expand'}</span>
+            <span>{aiProcessing === 'expand' ? '...' : aiLabel('expand')}</span>
           </button>
         </div>
       )}
@@ -824,7 +842,7 @@ function MilkdownInner({ value, onChange }: MilkdownEditorProps) {
           onMouseDown={(e) => e.preventDefault()}
         >
           {wlAutocomplete.filteredTitles.map((title, i) => (
-            <div
+            <div role="link" tabIndex={0} onKeyDown={activateOnKey}
               key={title}
               className="wl-autocomplete-item"
               data-selected={i === wlAutocomplete.selectedIndex ? 'true' : undefined}

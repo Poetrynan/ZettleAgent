@@ -182,7 +182,7 @@ export function EmbeddingConfigSection({ isZh }: { isZh: boolean }) {
     background: active ? 'var(--bg-primary)' : 'transparent',
     color: active ? 'var(--text-primary)' : 'var(--text-tertiary)',
     fontWeight: active ? 600 : 400,
-    fontSize: 'var(--text-sm)',
+    fontSize: 'var(--type-secondary)',
     cursor: 'pointer',
     transition: 'all 0.2s',
     boxShadow: active ? '0 1px 3px rgba(0,0,0,0.1)' : 'none',
@@ -219,10 +219,10 @@ export function EmbeddingConfigSection({ isZh }: { isZh: boolean }) {
                   <IconBrain size={16} />
                 </span>
                 <div>
-                  <div style={{ fontSize: 'var(--text-sm)', fontWeight: 600, color: 'var(--text-primary)' }}>
+                  <div style={{ fontSize: 'var(--type-secondary)', fontWeight: 600, color: 'var(--text-primary)' }}>
                     {isZh ? '硬件自动检测' : 'Hardware Auto-Detection'}
                   </div>
-                  <div style={{ fontSize: 'var(--text-xs)', color: 'var(--text-tertiary)' }}>
+                  <div style={{ fontSize: 'var(--type-secondary)', color: 'var(--text-tertiary)' }}>
                     {isZh ? '自动检测 GPU 并推荐最优配置' : 'Auto-detect GPU and recommend optimal settings'}
                   </div>
                 </div>
@@ -250,7 +250,7 @@ export function EmbeddingConfigSection({ isZh }: { isZh: boolean }) {
               }}>
                 {/* GPU name + WebGPU badge */}
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--space-2)' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 'var(--text-xs)', color: 'var(--text-secondary)', overflow: 'hidden', minWidth: 0 }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 'var(--type-secondary)', color: 'var(--text-secondary)', overflow: 'hidden', minWidth: 0 }}>
                     <span style={{ flexShrink: 0, display: 'inline-flex' }}><IconDatabase size={12} /></span>
                     <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                       {hwProfile.bestGpu?.name || (isZh ? '未检测到 GPU' : 'No GPU detected')}
@@ -259,7 +259,7 @@ export function EmbeddingConfigSection({ isZh }: { isZh: boolean }) {
                   {/* WebGPU compatibility badge */}
                   {hwProfile.bestGpu && (
                     <span style={{
-                      fontSize: '10px', fontWeight: 600, flexShrink: 0,
+                      fontSize: 'var(--type-caption)', fontWeight: 600, flexShrink: 0,
                       padding: '2px 8px', borderRadius: 'var(--radius-full)',
                       background: hwProfile.bestGpu.is_webgpu_compatible
                         ? 'color-mix(in srgb, var(--success, #22c55e) 12%, transparent)'
@@ -278,7 +278,7 @@ export function EmbeddingConfigSection({ isZh }: { isZh: boolean }) {
                   )}
                 </div>
                 {/* GPU details row */}
-                <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-3)', fontSize: 'var(--text-xs)', color: 'var(--text-tertiary)', flexWrap: 'wrap' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-3)', fontSize: 'var(--type-secondary)', color: 'var(--text-tertiary)', flexWrap: 'wrap' }}>
                   <span>{getGpuSummary(hwProfile, isZh)}</span>
                   {hwProfile.deviceMemoryGB > 0 && (
                     <span>· {isZh ? '内存' : 'RAM'}: ~{hwProfile.deviceMemoryGB} {isZh ? 'GB' : 'GB'}</span>
@@ -305,19 +305,19 @@ export function EmbeddingConfigSection({ isZh }: { isZh: boolean }) {
                   : 'color-mix(in srgb, var(--warning, #F59E0B) 20%, transparent)'}`,
               }}>
                 <div style={{ flex: 1, minWidth: 0 }}>
-                  <div style={{ fontSize: 'var(--text-xs)', fontWeight: 600, color: 'var(--text-primary)', marginBottom: 2 }}>
+                  <div style={{ fontSize: 'var(--type-secondary)', fontWeight: 600, color: 'var(--text-primary)', marginBottom: 2 }}>
                     {isZh ? '推荐配置' : 'Recommended'}: {hwRecommend.backend.toUpperCase()} · batch {hwRecommend.batchSize}
                   </div>
-                  <div style={{ fontSize: '11px', color: 'var(--text-tertiary)', lineHeight: 1.4 }}>
+                  <div style={{ fontSize: 'var(--type-secondary)', color: 'var(--text-tertiary)', lineHeight: 1.4 }}>
                     {hwRecommend.reason[isZh ? 'zh' : 'en']}
                   </div>
                 </div>
                 <button
                   className="btn btn-sm"
                   style={{
-                    fontSize: 'var(--text-xs)', fontWeight: 600,
+                    fontSize: 'var(--type-secondary)', fontWeight: 600,
                     padding: '4px 12px', flexShrink: 0, marginLeft: 'var(--space-3)',
-                    background: 'var(--accent-primary)', color: '#fff', border: 'none',
+                    background: 'var(--accent-primary)', color: 'var(--text-on-accent)', border: 'none',
                     borderRadius: 'var(--radius-sm)', cursor: 'pointer',
                   }}
                   onClick={() => {
@@ -364,10 +364,10 @@ export function EmbeddingConfigSection({ isZh }: { isZh: boolean }) {
               <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-2)' }}>
                 <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: 28, height: 28, borderRadius: 'var(--radius-md)', background: 'color-mix(in srgb, var(--success) 12%, transparent)', color: 'var(--success)', flexShrink: 0 }}><IconBrain size={16} /></span>
                 <div>
-                  <div style={{ fontSize: 'var(--text-sm)', fontWeight: 600, color: 'var(--text-primary)' }}>
+                  <div style={{ fontSize: 'var(--type-secondary)', fontWeight: 600, color: 'var(--text-primary)' }}>
                     {LOCAL_EMBED_MODEL_ID} (q8)
                   </div>
-                  <div style={{ fontSize: 'var(--text-xs)', color: 'var(--text-tertiary)' }}>
+                  <div style={{ fontSize: 'var(--type-secondary)', color: 'var(--text-tertiary)' }}>
                     {isZh
                       ? '中英双语 · 768 维 · 8192 Token 窗口 · WebAssembly/WebGPU 离线推理'
                       : 'Chinese–English bilingual · 768-dim · 8192 token window · WebAssembly/WebGPU offline inference'}
@@ -375,7 +375,7 @@ export function EmbeddingConfigSection({ isZh }: { isZh: boolean }) {
                 </div>
               </div>
               <div style={{
-                fontSize: 'var(--text-xs)',
+                fontSize: 'var(--type-secondary)',
                 color: 'var(--success, #22c55e)',
                 display: 'flex',
                 alignItems: 'center',
@@ -406,10 +406,10 @@ export function EmbeddingConfigSection({ isZh }: { isZh: boolean }) {
                   background: 'var(--accent-tint)', color: 'var(--accent-primary)', flexShrink: 0,
                 }}><IconPlug size={14} /></span>
                 <div>
-                  <div style={{ fontSize: 'var(--text-sm)', fontWeight: 600, color: 'var(--text-primary)' }}>
+                  <div style={{ fontSize: 'var(--type-secondary)', fontWeight: 600, color: 'var(--text-primary)' }}>
                     {isZh ? '外部 Embedding API' : 'External Embedding API'}
                   </div>
-                  <div style={{ fontSize: 'var(--text-xs)', color: 'var(--text-tertiary)' }}>
+                  <div style={{ fontSize: 'var(--type-secondary)', color: 'var(--text-tertiary)' }}>
                     {isZh
                       ? '需联网调用，复用模型配置中的 API Key'
                       : 'Requires network. Reuses the API Key from model settings.'}
@@ -419,7 +419,7 @@ export function EmbeddingConfigSection({ isZh }: { isZh: boolean }) {
 
               {/* API Endpoint */}
               <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-                <label style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)', fontWeight: 500, letterSpacing: '0.02em' }}>
+                <label style={{ fontSize: 'var(--type-secondary)', color: 'var(--text-secondary)', fontWeight: 500, letterSpacing: '0.02em' }}>
                   API Endpoint
                 </label>
                 <input
@@ -428,7 +428,7 @@ export function EmbeddingConfigSection({ isZh }: { isZh: boolean }) {
                   onChange={e => setCustomApiUrl(e.target.value)}
                   placeholder="https://api.openai.com/v1/embeddings"
                   style={{
-                    fontSize: 'var(--text-sm)',
+                    fontSize: 'var(--type-secondary)',
                     fontFamily: 'var(--font-mono)',
                     background: 'var(--bg-primary)',
                     border: '1px solid var(--border)',
@@ -442,7 +442,7 @@ export function EmbeddingConfigSection({ isZh }: { isZh: boolean }) {
               {/* Model + Dimensions row */}
               <div style={{ display: 'flex', gap: 'var(--space-3)' }}>
                 <div style={{ flex: 2, display: 'flex', flexDirection: 'column', gap: '6px' }}>
-                  <label style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)', fontWeight: 500, letterSpacing: '0.02em' }}>
+                  <label style={{ fontSize: 'var(--type-secondary)', color: 'var(--text-secondary)', fontWeight: 500, letterSpacing: '0.02em' }}>
                     {isZh ? '模型名称' : 'Model Name'}
                   </label>
                   <input
@@ -451,7 +451,7 @@ export function EmbeddingConfigSection({ isZh }: { isZh: boolean }) {
                     onChange={e => setCustomModel(e.target.value)}
                     placeholder={isZh ? '填写返回 768 维向量的模型 ID' : 'Model ID that returns 768-dimensional vectors'}
                     style={{
-                      fontSize: 'var(--text-sm)',
+                      fontSize: 'var(--type-secondary)',
                       background: 'var(--bg-primary)',
                       border: '1px solid var(--border)',
                       borderRadius: 'var(--radius-sm)',
@@ -461,7 +461,7 @@ export function EmbeddingConfigSection({ isZh }: { isZh: boolean }) {
                   />
                 </div>
                 <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: '6px' }}>
-                  <label style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)', fontWeight: 500, letterSpacing: '0.02em' }}>
+                  <label style={{ fontSize: 'var(--type-secondary)', color: 'var(--text-secondary)', fontWeight: 500, letterSpacing: '0.02em' }}>
                     {isZh ? '向量维度' : 'Dimensions'}
                   </label>
                   <input
@@ -473,7 +473,7 @@ export function EmbeddingConfigSection({ isZh }: { isZh: boolean }) {
                     title={isZh ? '此版本索引只支持 768 维' : 'This index supports 768-dimensional vectors'}
                     placeholder="768"
                     style={{
-                      fontSize: 'var(--text-sm)',
+                      fontSize: 'var(--type-secondary)',
                       fontFamily: 'var(--font-mono)',
                       background: 'var(--bg-primary)',
                       border: '1px solid var(--border)',
@@ -506,7 +506,7 @@ export function EmbeddingConfigSection({ isZh }: { isZh: boolean }) {
                   <IconDatabase size={16} />
                   <span>{isZh ? '向量索引' : 'Vector Index'}</span>
                 </div>
-                <span style={{ fontSize: 'var(--text-xs)', color: 'var(--text-tertiary)', fontFamily: 'var(--font-mono)' }}>
+                <span style={{ fontSize: 'var(--type-secondary)', color: 'var(--text-tertiary)', fontFamily: 'var(--font-mono)' }}>
                   {stats.indexed_chunks} / {stats.total_chunks} ({progressPercent}%)
                 </span>
               </div>
@@ -528,13 +528,13 @@ export function EmbeddingConfigSection({ isZh }: { isZh: boolean }) {
                 }} />
               </div>
               {!stats.has_index && (
-                <div style={{ fontSize: 'var(--text-xs)', color: 'var(--warning)', display: 'flex', alignItems: 'center', gap: 6 }}>
+                <div style={{ fontSize: 'var(--type-secondary)', color: 'var(--warning)', display: 'flex', alignItems: 'center', gap: 6 }}>
                   <IconWarning size={14} />
                   {isZh ? '索引尚未构建，请点击下方按钮生成' : 'Index not built yet. Click the button below to generate.'}
                 </div>
               )}
               {((stats.failed_chunks ?? 0) > 0 || (stats.retrying_chunks ?? 0) > 0) && (
-                <div style={{ fontSize: 'var(--text-xs)', color: 'var(--warning)', display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
+                <div style={{ fontSize: 'var(--type-secondary)', color: 'var(--warning)', display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
                   <IconWarning size={14} />
                   <span>
                     {isZh
@@ -552,7 +552,7 @@ export function EmbeddingConfigSection({ isZh }: { isZh: boolean }) {
                 </div>
               )}
               {(stats.ignored_chunks ?? 0) > 0 && (
-                <div style={{ fontSize: 'var(--text-xs)', color: 'var(--text-tertiary)' }}>
+                <div style={{ fontSize: 'var(--type-secondary)', color: 'var(--text-tertiary)' }}>
                   {isZh
                     ? `${stats.ignored_chunks} 个分块不建索引（.zettelignore 或无文字内容）`
                     : `${stats.ignored_chunks} chunks not indexed (.zettelignore or no text)`}
@@ -579,7 +579,7 @@ export function EmbeddingConfigSection({ isZh }: { isZh: boolean }) {
           {/* Build result */}
           {buildResult && (
             <div style={{
-              fontSize: 'var(--text-xs)',
+              fontSize: 'var(--type-secondary)',
               color: buildResult.includes('Build failed') || buildResult.includes('构建失败') ? 'var(--danger)' : 'var(--success, #22c55e)',
               padding: 'var(--space-2) var(--space-3)',
               background: (buildResult.includes('Build failed') || buildResult.includes('构建失败')) ? 'rgba(239,68,68,0.06)' : 'rgba(34,197,94,0.06)',
@@ -599,7 +599,7 @@ export function EmbeddingConfigSection({ isZh }: { isZh: boolean }) {
               alignItems: 'center',
               justifyContent: 'space-between',
               gap: 'var(--space-3)',
-              fontSize: 'var(--text-xs)',
+              fontSize: 'var(--type-secondary)',
               marginTop: 'var(--space-2)',
             }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-2)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', maxWidth: '80%' }}>
@@ -610,7 +610,7 @@ export function EmbeddingConfigSection({ isZh }: { isZh: boolean }) {
               </div>
               <button
                 className="btn btn-xs btn-secondary"
-                style={{ color: 'var(--danger)', flexShrink: 0, padding: '2px 8px', fontSize: '10px' }}
+                style={{ color: 'var(--danger)', flexShrink: 0, padding: '2px 8px', fontSize: 'var(--type-caption)' }}
                 onClick={() => {
                   cancelRef.current = true;
                   setBuildStage(isZh ? '正在中止任务...' : 'Cancelling task...');

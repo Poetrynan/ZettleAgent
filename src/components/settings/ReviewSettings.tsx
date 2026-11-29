@@ -79,7 +79,7 @@ export function ReviewSettingsSection() {
       <h2 style={sectionTitle}>
         <IconBrain size={18} /> {t('settings.review.title')}
       </h2>
-      <div style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)', marginBottom: 'var(--space-4)', lineHeight: 1.6 }}>
+      <div style={{ fontSize: 'var(--type-secondary)', color: 'var(--text-secondary)', marginBottom: 'var(--space-4)', lineHeight: 1.6 }}>
         {t('settings.review.desc')}
       </div>
 
@@ -91,10 +91,10 @@ export function ReviewSettingsSection() {
         border: '1px solid var(--border)',
         borderRadius: 'var(--radius-sm, 2px)',
       }}>
-        <div style={{ fontSize: 'var(--text-sm)', fontWeight: 700, color: 'var(--text-primary)' }}>
+        <div style={{ fontSize: 'var(--type-secondary)', fontWeight: 600, color: 'var(--text-primary)' }}>
           {t('settings.review.desiredRetention')}
         </div>
-        <div style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)', margin: '2px 0 10px', lineHeight: 1.5 }}>
+        <div style={{ fontSize: 'var(--type-secondary)', color: 'var(--text-secondary)', margin: '2px 0 10px', lineHeight: 1.5 }}>
           {t('settings.review.desiredRetentionDesc')}
         </div>
         <div style={{ display: 'flex', gap: 'var(--space-2)', flexWrap: 'wrap' }}>
@@ -173,10 +173,10 @@ export function ReviewSettingsSection() {
         }}
       >
         <span>
-          <span style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 'var(--text-sm)', fontWeight: 700, color: 'var(--text-primary)' }}>
+          <span style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 'var(--type-secondary)', fontWeight: 600, color: 'var(--text-primary)' }}>
             <IconSliders size={14} /> {t('settings.review.enableFuzz')}
           </span>
-          <span style={{ display: 'block', fontSize: 'var(--text-xs)', color: 'var(--text-secondary)', marginTop: 2, lineHeight: 1.5 }}>
+          <span style={{ display: 'block', fontSize: 'var(--type-secondary)', color: 'var(--text-secondary)', marginTop: 2, lineHeight: 1.5 }}>
             {t('settings.review.enableFuzzDesc')}
           </span>
         </span>
@@ -186,12 +186,12 @@ export function ReviewSettingsSection() {
       </div>
 
       {savedFlash && (
-        <div style={{ fontSize: 'var(--text-xs)', color: 'var(--success, #10B981)', fontWeight: 600, marginTop: 'var(--space-2)' }}>
+        <div style={{ fontSize: 'var(--type-secondary)', color: 'var(--success, #10B981)', fontWeight: 600, marginTop: 'var(--space-2)' }}>
           {t('settings.review.saved')}
         </div>
       )}
       {error && (
-        <div data-testid="fsrs-error" style={{ fontSize: 'var(--text-xs)', color: 'var(--danger, #EF4444)', fontWeight: 600, marginTop: 'var(--space-2)' }}>
+        <div data-testid="fsrs-error" style={{ fontSize: 'var(--type-secondary)', color: 'var(--danger, #EF4444)', fontWeight: 600, marginTop: 'var(--space-2)' }}>
           {error}
         </div>
       )}
@@ -240,8 +240,8 @@ function KnobRow({
       borderRadius: 'var(--radius-sm, 2px)',
     }}>
       <div style={{ flex: 1, minWidth: 0 }}>
-        <label htmlFor={testId} style={{ display: 'block', fontSize: 'var(--text-sm)', fontWeight: 700, color: 'var(--text-primary)' }}>{label}</label>
-        <span style={{ display: 'block', fontSize: 'var(--text-xs)', color: 'var(--text-secondary)', marginTop: 2, lineHeight: 1.5 }}>
+        <label htmlFor={testId} style={{ display: 'block', fontSize: 'var(--type-secondary)', fontWeight: 600, color: 'var(--text-primary)' }}>{label}</label>
+        <span style={{ display: 'block', fontSize: 'var(--type-secondary)', color: 'var(--text-secondary)', marginTop: 2, lineHeight: 1.5 }}>
           {description}
         </span>
         <span style={{ display: 'block', fontSize: 10, color: 'var(--text-tertiary)', fontFamily: 'var(--font-mono, monospace)', marginTop: 4 }}>
@@ -265,7 +265,7 @@ function KnobRow({
           flexShrink: 0,
           textAlign: 'right',
           fontFamily: 'var(--font-mono, monospace)',
-          fontSize: '13px',
+          fontSize: 'var(--type-body)',
           fontWeight: 600,
           borderRadius: 'var(--radius-sm, 2px)',
           background: 'var(--bg-elevated, #FFFFFF)',
@@ -300,8 +300,8 @@ function ReviewStatsCard({ stats }: { stats: ReviewStats }) {
       boxShadow: 'var(--shadow-sm)',
     }}>
       <div style={{
-        fontSize: 'var(--text-sm)',
-        fontWeight: 700,
+        fontSize: 'var(--type-secondary)',
+        fontWeight: 600,
         color: 'var(--text-primary)',
         display: 'flex',
         alignItems: 'center',
@@ -312,7 +312,7 @@ function ReviewStatsCard({ stats }: { stats: ReviewStats }) {
           <IconChart size={15} /> {t('review.stats.title')}
         </div>
         <span style={{
-          fontSize: '11px',
+          fontSize: 'var(--type-secondary)',
           fontFamily: 'var(--font-mono, monospace)',
           color: 'var(--accent, #3B82F6)',
           background: 'var(--bg-secondary)',
@@ -338,10 +338,10 @@ function ReviewStatsCard({ stats }: { stats: ReviewStats }) {
             border: '1px solid var(--border)',
             borderRadius: 'var(--radius-sm, 2px)',
           }}>
-            <div style={{ fontSize: '18px', fontWeight: 700, fontFamily: 'var(--font-mono, monospace)', color: 'var(--text-primary)' }}>
+            <div style={{ fontSize: 'var(--type-title)', fontWeight: 600, fontFamily: 'var(--font-mono, monospace)', color: 'var(--text-primary)' }}>
               {value}
             </div>
-            <div style={{ fontSize: '10.5px', color: 'var(--text-secondary)', marginTop: 2 }}>{label}</div>
+            <div style={{ fontSize: 'var(--type-caption)', color: 'var(--text-secondary)', marginTop: 2 }}>{label}</div>
           </div>
         ))}
       </div>
@@ -354,7 +354,7 @@ function ReviewStatsCard({ stats }: { stats: ReviewStats }) {
         borderRadius: 'var(--radius-sm, 2px)',
         marginBottom: 'var(--space-4)',
       }}>
-        <div data-testid="review-retention" style={{ fontSize: '12px', fontWeight: 700, color: 'var(--text-primary)' }}>
+        <div data-testid="review-retention" style={{ fontSize: 'var(--type-secondary)', fontWeight: 600, color: 'var(--text-primary)' }}>
           {t('review.stats.retention')}:{' '}
           <span style={{ color: stats.retentionRate !== null ? 'var(--accent, #3B82F6)' : 'inherit', fontFamily: 'var(--font-mono, monospace)' }}>
             {stats.retentionRate === null
@@ -362,7 +362,7 @@ function ReviewStatsCard({ stats }: { stats: ReviewStats }) {
               : `${(stats.retentionRate * 100).toFixed(1)}%`}
           </span>
         </div>
-        <div style={{ fontSize: '11px', color: 'var(--text-secondary)', marginTop: 3, lineHeight: 1.45 }}>
+        <div style={{ fontSize: 'var(--type-secondary)', color: 'var(--text-secondary)', marginTop: 3, lineHeight: 1.45 }}>
           {t('review.stats.retentionDesc')}
         </div>
       </div>
@@ -374,7 +374,7 @@ function ReviewStatsCard({ stats }: { stats: ReviewStats }) {
         border: '1px solid var(--border)',
         borderRadius: 'var(--radius-sm, 2px)',
       }}>
-        <div style={{ fontSize: '11.5px', fontWeight: 700, color: 'var(--text-primary)', marginBottom: 12 }}>
+        <div style={{ fontSize: 'var(--type-secondary)', fontWeight: 600, color: 'var(--text-primary)', marginBottom: 12 }}>
           {t('review.stats.forecast')}
         </div>
         <div
@@ -390,7 +390,7 @@ function ReviewStatsCard({ stats }: { stats: ReviewStats }) {
         >
           {stats.forecast.map(day => (
             <div key={day.dayOffset} style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', height: '100%', justifyContent: 'flex-end' }}>
-              <div style={{ fontSize: '10px', color: day.dayOffset === 0 ? 'var(--accent, #3B82F6)' : 'var(--text-secondary)', fontFamily: 'var(--font-mono, monospace)', fontWeight: 600, marginBottom: 4 }}>
+              <div style={{ fontSize: 'var(--type-caption)', color: day.dayOffset === 0 ? 'var(--accent, #3B82F6)' : 'var(--text-secondary)', fontFamily: 'var(--font-mono, monospace)', fontWeight: 600, marginBottom: 4 }}>
                 {day.count}
               </div>
               <div
@@ -409,7 +409,7 @@ function ReviewStatsCard({ stats }: { stats: ReviewStats }) {
         </div>
         <div style={{ display: 'flex', gap: 8, marginTop: 6 }}>
           {stats.forecast.map(day => (
-            <div key={day.dayOffset} style={{ flex: 1, textAlign: 'center', fontSize: '10px', color: day.dayOffset === 0 ? 'var(--accent, #3B82F6)' : 'var(--text-tertiary)', fontWeight: day.dayOffset === 0 ? 700 : 500 }}>
+            <div key={day.dayOffset} style={{ flex: 1, textAlign: 'center', fontSize: 'var(--type-caption)', color: day.dayOffset === 0 ? 'var(--accent, #3B82F6)' : 'var(--text-tertiary)', fontWeight: day.dayOffset === 0 ? 700 : 500 }}>
               {day.dayOffset === 0 ? t('review.stats.forecastToday') : tf('review.stats.forecastDay', day.dayOffset)}
             </div>
           ))}

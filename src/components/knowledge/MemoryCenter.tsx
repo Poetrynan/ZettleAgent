@@ -243,7 +243,7 @@ function MemoryFileSyncRow({
         <div className="kc-sync-card-desc">{t('knowledge.memory.syncHint')}</div>
       </div>
       <div className="kc-sync-card-action">
-        <button className="kc-btn" disabled={busy} onClick={() => void run()}>
+        <button className="btn" disabled={busy} onClick={() => void run()}>
           {busy ? t('knowledge.memory.syncing') : t('knowledge.memory.syncFile')}
         </button>
         {note && <span className="kc-sync-card-status">{note}</span>}
@@ -326,7 +326,7 @@ function MemoryCard({
           <div className="kc-muted">{t('knowledge.memory.editHint')}</div>
           <div className="kc-item-actions">
             <button
-              className="kc-btn kc-btn-primary"
+              className="btn btn-primary"
               disabled={acting || !draft.trim()}
               onClick={() =>
                 void act(async () => {
@@ -338,7 +338,7 @@ function MemoryCard({
               {t('knowledge.memory.save')}
             </button>
             <button
-              className="kc-btn"
+              className="btn"
               disabled={acting}
               onClick={() => {
                 setDraft(item.claim);
@@ -362,33 +362,33 @@ function MemoryCard({
           {pending && (
             <>
               <button
-                className="kc-btn kc-btn-primary"
+                className="btn btn-primary"
                 disabled={acting}
                 onClick={() => void act(() => confirmMemory(item.id, vaultPath ?? undefined))}
               >
                 {t('knowledge.action.confirm')}
               </button>
-              <button className="kc-btn" disabled={acting} onClick={() => void act(() => rejectMemory(item.id))}>
+              <button className="btn" disabled={acting} onClick={() => void act(() => rejectMemory(item.id))}>
                 {t('knowledge.action.reject')}
               </button>
             </>
           )}
           {(pending || live) && (
-            <button className="kc-btn" disabled={acting} onClick={() => setEditing(true)}>
+            <button className="btn" disabled={acting} onClick={() => setEditing(true)}>
               {t('knowledge.memory.edit')}
             </button>
           )}
           {live && (
-            <button className="kc-btn kc-btn-danger" disabled={acting} onClick={() => void act(() => forgetMemory(item.id))}>
+            <button className="btn btn-danger-soft" disabled={acting} onClick={() => void act(() => forgetMemory(item.id))}>
               {t('knowledge.action.forget')}
             </button>
           )}
           {undoable && (
-            <button className="kc-btn" disabled={acting} onClick={() => void act(() => restoreMemory(item.id))}>
+            <button className="btn" disabled={acting} onClick={() => void act(() => restoreMemory(item.id))}>
               {t('knowledge.memory.restore')}
             </button>
           )}
-          <button className="kc-btn kc-btn-quiet" onClick={() => void openDetail()}>
+          <button className="btn btn-ghost" onClick={() => void openDetail()}>
             {t('knowledge.memory.details')}
           </button>
         </div>

@@ -84,7 +84,7 @@ export const WorkflowCard: React.FC<WorkflowCardProps> = ({
       <div className="wf-card-actions">
         <button
           type="button"
-          className="wf-btn wf-btn-secondary"
+          className="btn"
           disabled={busy}
           onClick={() => onDryRun(config)}
         >
@@ -92,7 +92,7 @@ export const WorkflowCard: React.FC<WorkflowCardProps> = ({
         </button>
         <button
           type="button"
-          className="wf-btn wf-btn-primary"
+          className="btn btn-primary"
           disabled={busy || !config.enabled}
           onClick={() => onRunNow(config)}
         >

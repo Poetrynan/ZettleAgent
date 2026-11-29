@@ -50,6 +50,23 @@
   outline: none;
 }
 
+/* Fields drawn by a WRAPPER — the wrapper has the border and a :focus-within
+   ring, and holds an icon, the bare control and maybe a button. The control
+   inside must not draw a second ring, which the rule above would otherwise
+   add to any input that only clears its own border and background.
+   Add a wrapper here when it gets a :focus-within ring of its own. Still zero
+   specificity: a component that styles its inner control explicitly wins. */
+:where(
+  .overview-search-wrap,
+  .smart-canvas-search-inner,
+  .web-node-url-row,
+  .chat-input-container,
+  .settings-search-field,
+  .settings-number-input-wrapper
+) :where(input, textarea):focus-visible {
+  box-shadow: none;
+}
+
 :where(input, textarea)::placeholder {
   color: var(--text-tertiary);
 }
@@ -262,7 +279,7 @@
   margin: 0 0 6px;
   font-family: var(--font-display);
   font-size: var(--text-base);
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.35;
   color: var(--text-primary);
 }

@@ -31,15 +31,23 @@ vi.mock('../../editor/MarkdownRenderer', () => ({
   MarkdownRenderer: ({ content }: { content: string }) => <div>{content}</div>,
 }));
 
-const { showToast } = vi.hoisted(() => ({ showToast: vi.fn() }));
+// Deep diagnosis is an agent run and needs a model, so the default fixture has
+// one; `llm.config` is swapped per test to cover the "no model" state.
+const CONFIGURED = { apiUrl: 'http://localhost:11434/v1/chat/completions', apiKey: '', model: 'm', providerId: 'custom' };
+const UNCONFIGURED = { apiUrl: '', apiKey: '', model: '', providerId: 'custom' };
+const { showToast, setView, llm } = vi.hoisted(() => ({
+  showToast: vi.fn(),
+  setView: vi.fn(),
+  llm: { config: {} as Record<string, string> },
+}));
 vi.mock('../../../contexts/AppContext', () => ({
   useApp: () => ({
     state: {
       vaultPath: '/vault', vaultPaths: ['/vault'], lang: 'en', methodology: 'zettelkasten',
-      llmConfig: { apiUrl: '', apiKey: '', model: 'm', providerId: 'custom' },
+      llmConfig: llm.config,
     },
     setCurrentFile: vi.fn(),
-    setView: vi.fn(),
+    setView,
     showToast,
   }),
 }));
@@ -61,6 +69,7 @@ import { zh } from '../../../lib/i18n/zh';
 
 beforeEach(() => {
   vi.clearAllMocks();
+  llm.config = CONFIGURED;
   setLang('en');
   localStorage.setItem('zettel:dash-gaps-expanded', 'true');
   // jsdom 没有 scrollIntoView，而日志面板挂载时就会调它。
@@ -155,6 +164,30 @@ async function openFixTab() {
   fireEvent.click(screen.getByRole('button', { name: /Deep diagnosis/ }));
   fireEvent.click(await screen.findByRole('tab', { name: 'Fix' }));
 }
+
+describe('KnowledgeGapAnalysis — without a model', () => {
+  it('disables deep diagnosis and says why, instead of flashing a loading screen', async () => {
+    llm.config = UNCONFIGURED;
+    render(<KnowledgeGapAnalysis />);
+
+    const deep = screen.getByRole('button', { name: /Deep diagnosis/ });
+    expect(deep).toBeDisabled();
+    expect(deep).toHaveAttribute('title', en['common.needsModel']);
+    expect(screen.getByTestId('gap-needs-model')).toHaveTextContent(en['common.needsModel']);
+
+    // A disabled button ignores clicks: no run starts, no graph is fetched.
+    fireEvent.click(deep);
+    expect(getKnowledgeGraph).not.toHaveBeenCalled();
+    expect(screen.queryByText(/Executing deep diagnosis/)).not.toBeInTheDocument();
+
+    // The hint links to the settings page.
+    fireEvent.click(screen.getByRole('button', { name: 'Set up' }));
+    expect(setView).toHaveBeenCalledWith('settings');
+
+    // Quick diagnosis does not need a model.
+    expect(screen.getByRole('button', { name: /Quick/ })).toBeEnabled();
+  });
+});
 
 describe('KnowledgeGapAnalysis — the fix loop', () => {
   it('leaves low-confidence proposals unchecked when opening an existing plan', async () => {

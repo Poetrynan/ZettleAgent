@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect, useCallback } from 'react';
+import { activateOnKey } from '../../lib/a11y';
 import { Handle, Position, NodeResizer, useReactFlow } from '@xyflow/react';
 import { t } from '../../lib/i18n';
 
@@ -101,7 +102,7 @@ export function WebNode({ id, data, selected }: any) {
             placeholder={hostname || 'Title'}
           />
         ) : (
-          <span
+          <span role="button" tabIndex={0} onKeyDown={activateOnKey}
             className="web-node-title web-node-title-editable zc-card-title nodrag"
             title={displayUrl}
             onClick={(e) => { e.stopPropagation(); setIsRenamingTitle(true); }}

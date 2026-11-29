@@ -115,13 +115,13 @@ export function ModelDownloadModal() {
           </div>
           <div style={{ flex: 1, minWidth: 0 }}>
             <div style={{
-              fontSize: '14px', fontWeight: 700, color: 'var(--text-primary)',
+              fontSize: 'var(--type-body)', fontWeight: 600, color: 'var(--text-primary)',
               lineHeight: 1.3,
             }}>
               {isZh ? '下载嵌入模型' : 'Downloading Embedding Model'}
             </div>
             <div style={{
-              fontSize: '11px', color: 'var(--text-secondary)', marginTop: 2,
+              fontSize: 'var(--type-secondary)', color: 'var(--text-secondary)', marginTop: 2,
             }}>
               {isZh
                 ? '首次使用需下载模型（约 131MB），完成后永久离线可用'
@@ -132,7 +132,7 @@ export function ModelDownloadModal() {
 
         {/* File name */}
         <div style={{
-          fontSize: '10.5px',
+          fontSize: 'var(--type-caption)',
           fontFamily: 'var(--font-mono, monospace)',
           color: 'var(--text-secondary)',
           background: 'var(--bg-secondary)',
@@ -153,12 +153,12 @@ export function ModelDownloadModal() {
             marginBottom: 'var(--space-2)',
           }}>
             <span style={{
-              fontSize: '11px', color: 'var(--text-tertiary)',
+              fontSize: 'var(--type-secondary)', color: 'var(--text-tertiary)',
             }}>
               {loadedMB} / {totalMB} MB
             </span>
             <span style={{
-              fontSize: '16px', fontWeight: 700,
+              fontSize: 'var(--type-section)', fontWeight: 600,
               fontFamily: 'var(--font-mono, monospace)',
               color: 'var(--accent, #3B82F6)',
             }}>
@@ -185,7 +185,7 @@ export function ModelDownloadModal() {
 
         {/* Footer hint */}
         <div style={{
-          fontSize: '11px', color: 'var(--text-tertiary)',
+          fontSize: 'var(--type-secondary)', color: 'var(--text-tertiary)',
           textAlign: 'center', lineHeight: 1.5,
         }}>
           {isZh

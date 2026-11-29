@@ -206,10 +206,10 @@ export function QuickActionsHelp({ isOpen, onClose }: QuickActionsHelpProps) {
               <IconSearch size={18} />
             </div>
             <div>
-              <h2 id="dashboard-help-title" style={{ margin: 0, fontSize: 'var(--text-md, 15px)', fontWeight: 600, color: 'var(--text-primary)' }}>
+              <h2 id="dashboard-help-title" style={{ margin: 0, fontSize: 'var(--type-section)', fontWeight: 600, color: 'var(--text-primary)' }}>
                 {isZh ? '使用你的工作台' : 'Using your workspace'}
               </h2>
-              <p style={{ margin: '2px 0 0 0', fontSize: 'var(--text-xs, 12px)', color: 'var(--text-tertiary)' }}>
+              <p style={{ margin: '2px 0 0 0', fontSize: 'var(--type-secondary)', color: 'var(--text-tertiary)' }}>
                 {isZh
                   ? '从日常笔记到知识库维护，按需要选择操作。'
                   : 'Choose the tools you need, from everyday notes to vault maintenance.'}
@@ -253,7 +253,7 @@ export function QuickActionsHelp({ isOpen, onClose }: QuickActionsHelpProps) {
                 borderBottom: activeTab === tab.id ? '2px solid var(--accent-primary)' : '2px solid transparent',
                 color: activeTab === tab.id ? 'var(--text-primary)' : 'var(--text-secondary)',
                 fontWeight: activeTab === tab.id ? 600 : 500,
-                fontSize: 'var(--text-sm, 13px)',
+                fontSize: 'var(--type-secondary)',
                 cursor: 'pointer',
                 display: 'flex',
                 alignItems: 'center',
@@ -308,12 +308,12 @@ export function QuickActionsHelp({ isOpen, onClose }: QuickActionsHelpProps) {
                       }}>
                         {act.icon}
                       </div>
-                      <span style={{ fontSize: 'var(--text-sm, 14px)', fontWeight: 600, color: 'var(--text-primary)' }}>
+                      <span style={{ fontSize: 'var(--type-body)', fontWeight: 600, color: 'var(--text-primary)' }}>
                         {act.title}
                       </span>
                     </div>
                     <span style={{
-                      fontSize: '11px',
+                      fontSize: 'var(--type-secondary)',
                       fontFamily: 'var(--font-mono, monospace)',
                       color: 'var(--text-tertiary)',
                       background: 'var(--bg-primary)',
@@ -326,7 +326,7 @@ export function QuickActionsHelp({ isOpen, onClose }: QuickActionsHelpProps) {
                   </div>
 
                   {/* Description */}
-                  <p style={{ margin: 0, fontSize: 'var(--text-xs, 12px)', color: 'var(--text-secondary)', lineHeight: 1.6 }}>
+                  <p style={{ margin: 0, fontSize: 'var(--type-secondary)', color: 'var(--text-secondary)', lineHeight: 1.6 }}>
                     {act.desc}
                   </p>
 
@@ -341,8 +341,8 @@ export function QuickActionsHelp({ isOpen, onClose }: QuickActionsHelpProps) {
                     border: '1px solid var(--border-subtle, var(--border))',
                   }}>
                     {act.details.map((d, idx) => (
-                      <div key={idx} style={{ display: 'flex', alignItems: 'flex-start', gap: 6, fontSize: '12px', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
-                        <span style={{ color: 'var(--accent-primary)', fontSize: '10px', marginTop: 2 }}>•</span>
+                      <div key={idx} style={{ display: 'flex', alignItems: 'flex-start', gap: 6, fontSize: 'var(--type-secondary)', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
+                        <span style={{ color: 'var(--accent-primary)', fontSize: 'var(--type-caption)', marginTop: 2 }}>•</span>
                         <span>{d}</span>
                       </div>
                     ))}
@@ -359,7 +359,7 @@ export function QuickActionsHelp({ isOpen, onClose }: QuickActionsHelpProps) {
                       background: 'var(--bg-primary)',
                       borderRadius: 'var(--radius-sm, 4px)',
                       border: '1px solid var(--border-subtle, var(--border))',
-                      fontSize: '11px',
+                      fontSize: 'var(--type-secondary)',
                     }}>
                       <span style={{ color: 'var(--text-tertiary)', fontWeight: 600, textTransform: 'none', marginRight: 6 }}>FTS5</span>
                       <span style={{ color: 'var(--text-primary)' }}>{act.ftsStatus}</span>
@@ -369,7 +369,7 @@ export function QuickActionsHelp({ isOpen, onClose }: QuickActionsHelpProps) {
                       background: 'var(--bg-primary)',
                       borderRadius: 'var(--radius-sm, 4px)',
                       border: '1px solid var(--border-subtle, var(--border))',
-                      fontSize: '11px',
+                      fontSize: 'var(--type-secondary)',
                     }}>
                       <span style={{ color: 'var(--text-tertiary)', fontWeight: 600, textTransform: 'none', marginRight: 6 }}>Vector</span>
                       <span style={{ color: 'var(--text-primary)' }}>{act.embStatus}</span>
@@ -378,7 +378,7 @@ export function QuickActionsHelp({ isOpen, onClose }: QuickActionsHelpProps) {
 
                   {/* Tip */}
                   <div style={{
-                    fontSize: '12px',
+                    fontSize: 'var(--type-secondary)',
                     color: 'var(--text-secondary)',
                     lineHeight: 1.5,
                     borderLeft: '2px solid var(--accent-primary)',
@@ -394,7 +394,7 @@ export function QuickActionsHelp({ isOpen, onClose }: QuickActionsHelpProps) {
           {/* TAB 2: SEARCH MATRIX */}
           {activeTab === 'matrix' && (
             <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-4)' }}>
-              <p style={{ margin: 0, fontSize: 'var(--text-xs, 12px)', color: 'var(--text-secondary)', lineHeight: 1.6 }}>
+              <p style={{ margin: 0, fontSize: 'var(--type-secondary)', color: 'var(--text-secondary)', lineHeight: 1.6 }}>
                 {isZh
                   ? 'ZettelAgent 采用分层检索融合架构（Multi-Tier Retrieval & Ranking），结合 SQLite 本地倒排索引、稠密向量与神经重排模型，保障 100% 离线隐私与极速检索。'
                   : 'ZettelAgent utilizes a multi-tier retrieval architecture combining SQLite FTS5, dense embeddings, and cross-encoder reranking for 100% offline privacy and low-latency.'}
@@ -406,7 +406,7 @@ export function QuickActionsHelp({ isOpen, onClose }: QuickActionsHelpProps) {
                 overflow: 'hidden',
                 background: 'var(--bg-secondary)',
               }}>
-                <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '12px', textAlign: 'left' }}>
+                <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 'var(--type-secondary)', textAlign: 'left' }}>
                   <thead>
                     <tr style={{ background: 'var(--bg-primary)', borderBottom: '1px solid var(--border)' }}>
                       <th style={{ padding: '8px 12px', fontWeight: 600, color: 'var(--text-primary)' }}>{isZh ? '检索模式' : 'Mode'}</th>
@@ -420,13 +420,13 @@ export function QuickActionsHelp({ isOpen, onClose }: QuickActionsHelpProps) {
                       <tr key={i} style={{ borderBottom: i < MATRIX.length - 1 ? '1px solid var(--border-subtle, var(--border))' : 'none' }}>
                         <td style={{ padding: '10px 12px', verticalAlign: 'top', fontWeight: 600, color: 'var(--text-primary)', whiteSpace: 'nowrap' }}>
                           <div>{m.name}</div>
-                          <div style={{ fontSize: '10px', color: 'var(--text-tertiary)', fontFamily: 'var(--font-mono, monospace)', marginTop: 2 }}>{m.status}</div>
+                          <div style={{ fontSize: 'var(--type-caption)', color: 'var(--text-tertiary)', fontFamily: 'var(--font-mono, monospace)', marginTop: 2 }}>{m.status}</div>
                         </td>
                         <td style={{ padding: '10px 12px', verticalAlign: 'top', color: 'var(--text-secondary)' }}>
                           <div style={{ fontWeight: 500, color: 'var(--text-primary)' }}>{m.engine}</div>
-                          <div style={{ fontSize: '11px', color: 'var(--text-tertiary)', marginTop: 2 }}>{m.mechanism}</div>
+                          <div style={{ fontSize: 'var(--type-secondary)', color: 'var(--text-tertiary)', marginTop: 2 }}>{m.mechanism}</div>
                         </td>
-                        <td style={{ padding: '10px 12px', verticalAlign: 'top', color: 'var(--text-secondary)', fontSize: '11px', whiteSpace: 'nowrap' }}>
+                        <td style={{ padding: '10px 12px', verticalAlign: 'top', color: 'var(--text-secondary)', fontSize: 'var(--type-secondary)', whiteSpace: 'nowrap' }}>
                           {m.cost}
                         </td>
                         <td style={{ padding: '10px 12px', verticalAlign: 'top', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
@@ -447,7 +447,7 @@ export function QuickActionsHelp({ isOpen, onClose }: QuickActionsHelpProps) {
                 display: 'flex',
                 alignItems: 'center',
                 gap: 'var(--space-3)',
-                fontSize: '12px',
+                fontSize: 'var(--type-secondary)',
                 color: 'var(--text-secondary)',
               }}>
                 <IconCheck size={16} />
@@ -463,7 +463,7 @@ export function QuickActionsHelp({ isOpen, onClose }: QuickActionsHelpProps) {
           {/* TAB 3: WORKFLOW */}
           {activeTab === 'workflow' && (
             <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-4)' }}>
-              <p style={{ margin: 0, fontSize: 'var(--text-xs, 12px)', color: 'var(--text-secondary)', lineHeight: 1.6 }}>
+              <p style={{ margin: 0, fontSize: 'var(--type-secondary)', color: 'var(--text-secondary)', lineHeight: 1.6 }}>
                 {isZh
                   ? '为了让卡片盒笔记法（Zettelkasten）与 AI 代理发挥最大潜能，推荐遵循以下 4 步闭环工作流：'
                   : 'To maximize the synergy between Zettelkasten and AI Agents, follow this recommended 4-step workflow:'}
@@ -513,9 +513,9 @@ export function QuickActionsHelp({ isOpen, onClose }: QuickActionsHelpProps) {
                     }}
                   >
                     <span style={{
-                      fontSize: '13px',
+                      fontSize: 'var(--type-body)',
                       fontFamily: 'var(--font-mono, monospace)',
-                      fontWeight: 700,
+                      fontWeight: 600,
                       color: 'var(--accent-primary)',
                       background: 'var(--bg-primary)',
                       padding: '2px 6px',
@@ -526,10 +526,10 @@ export function QuickActionsHelp({ isOpen, onClose }: QuickActionsHelpProps) {
                       {st.step}
                     </span>
                     <div>
-                      <div style={{ fontSize: 'var(--text-sm, 13px)', fontWeight: 600, color: 'var(--text-primary)' }}>
+                      <div style={{ fontSize: 'var(--type-secondary)', fontWeight: 600, color: 'var(--text-primary)' }}>
                         {st.title}
                       </div>
-                      <div style={{ fontSize: 'var(--text-xs, 12px)', color: 'var(--text-secondary)', marginTop: 2, lineHeight: 1.5 }}>
+                      <div style={{ fontSize: 'var(--type-secondary)', color: 'var(--text-secondary)', marginTop: 2, lineHeight: 1.5 }}>
                         {st.desc}
                       </div>
                     </div>

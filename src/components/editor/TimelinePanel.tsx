@@ -113,7 +113,7 @@ export function TimelinePanel({ filePath, currentContent, onSelectSnapshot, sele
               <polyline points="12 6 12 12 16 14" />
             </svg>
             <span>{lang === 'zh' ? '暂无历史记录' : 'No history yet'}</span>
-            <span style={{ fontSize: '10px', opacity: 0.6 }}>
+            <span style={{ fontSize: 'var(--type-caption)', opacity: 0.6 }}>
               {lang === 'zh' ? '编辑笔记后会自动保存版本' : 'Versions are saved automatically as you edit'}
             </span>
           </div>

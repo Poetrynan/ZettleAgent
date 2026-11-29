@@ -194,36 +194,36 @@ export function CoreMemorySection() {
 
       {expanded && (
         <div>
-          <p style={{ color: 'var(--text-secondary)', fontSize: 'var(--text-sm)', marginBottom: 'var(--space-4)' }}>
+          <p style={{ color: 'var(--text-secondary)', fontSize: 'var(--type-secondary)', marginBottom: 'var(--space-4)' }}>
             {t('coreMemory.desc')}
           </p>
 
           {memory?.lastUpdated && (
-            <p style={{ color: 'var(--text-muted)', fontSize: 'var(--text-xs)', marginBottom: 'var(--space-4)' }}>
+            <p style={{ color: 'var(--text-muted)', fontSize: 'var(--type-secondary)', marginBottom: 'var(--space-4)' }}>
               {tf('coreMemory.lastUpdated', memory.lastUpdated)}
             </p>
           )}
 
           {loading ? (
-            <p style={{ color: 'var(--text-muted)', fontSize: 'var(--text-sm)' }}>加载中...</p>
+            <p style={{ color: 'var(--text-muted)', fontSize: 'var(--type-secondary)' }}>加载中...</p>
           ) : (
             <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-4)' }}>
               {memory?.sections.map(section => (
                 <div key={section.name} style={{ border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-md)', padding: 'var(--space-3)' }}>
-                  <h4 style={{ fontSize: 'var(--text-sm)', fontWeight: 600, marginBottom: 'var(--space-2)', color: 'var(--text-primary)' }}>
+                  <h4 style={{ fontSize: 'var(--type-secondary)', fontWeight: 600, marginBottom: 'var(--space-2)', color: 'var(--text-primary)' }}>
                     {getSectionLabel(section.name)}
                   </h4>
 
                   {section.items.length === 0 ? (
-                    <p style={{ color: 'var(--text-muted)', fontSize: 'var(--text-xs)' }}>{t('coreMemory.noItems')}</p>
+                    <p style={{ color: 'var(--text-muted)', fontSize: 'var(--type-secondary)' }}>{t('coreMemory.noItems')}</p>
                   ) : (
                     <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: 'var(--space-1)' }}>
                       {section.items.map((item, index) => (
-                        <li key={index} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--space-2)', fontSize: 'var(--text-sm)', color: 'var(--text-primary)' }}>
+                        <li key={index} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--space-2)', fontSize: 'var(--type-secondary)', color: 'var(--text-primary)' }}>
                           <span>• {item}</span>
                           <button
                             onClick={() => handleDeleteItem(section.name, index)}
-                            style={{ padding: '2px 6px', fontSize: '10px', color: 'var(--danger)', background: 'transparent', border: 'none', cursor: 'pointer' }}
+                            style={{ padding: '2px 6px', fontSize: 'var(--type-caption)', color: 'var(--danger)', background: 'transparent', border: 'none', cursor: 'pointer' }}
                           >
                             {t('coreMemory.delete')}
                           </button>
@@ -239,7 +239,7 @@ export function CoreMemorySection() {
                         value={newItem}
                         onChange={(e) => setNewItem(e.target.value)}
                         placeholder={t('coreMemory.addPlaceholder')}
-                        style={{ flex: 1, padding: '4px 8px', border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-sm)', fontSize: 'var(--text-sm)' }}
+                        style={{ flex: 1, padding: '4px 8px', border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-sm)', fontSize: 'var(--type-secondary)' }}
                         onKeyDown={(e) => e.key === 'Enter' && handleAddItem(section.name)}
                         autoFocus
                       />
@@ -261,7 +261,7 @@ export function CoreMemorySection() {
                     <button
                       onClick={() => setEditingSection(section.name)}
                       className="btn btn-secondary btn-sm"
-                      style={{ marginTop: 'var(--space-2)', fontSize: 'var(--text-xs)' }}
+                      style={{ marginTop: 'var(--space-2)', fontSize: 'var(--type-secondary)' }}
                     >
                       + {t('coreMemory.addItem')}
                     </button>

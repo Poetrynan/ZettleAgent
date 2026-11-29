@@ -2,118 +2,134 @@
  * Theme tokens — single source of truth for colors & surface tints.
  * JS (theme.ts) only sets data-theme on <html>.
  *
- * Design language: macOS (Apple Human Interface Guidelines).
- * - Content first: plain white (light) / near-black (dark) content layer,
- *   a quieter grey sidebar/window material around it.
- * - One accent: system blue. Semantic system colors (green / orange / red)
- *   appear only where they carry meaning (success, caution, destructive).
- * - Separators are hairlines, shadows are soft and short.
+ * Design language: quiet and monochrome (in the spirit of Codex).
+ * - Content first: a plain white (light) / near-black (dark) page, a slightly
+ *   tinted neutral sidebar/window material around it. No bluish greys.
+ * - The primary action is near-black on light, near-white on dark. Color is
+ *   kept for meaning only: links and keyboard focus are blue; success /
+ *   caution / destructive keep their system hues.
+ * - Surfaces are flat: no shadow on cards, hairline separators. Only things
+ *   that float above the page (popovers, menus, sheets) cast a shadow.
  *
- * Compatibility: every legacy token name is kept and re-pointed at the
- * macOS palette, so existing component CSS keeps working unchanged.
- * The legacy "archive" names (vermilion / cobalt / moss / ochre) map onto
- * system red / blue / green / orange.
+ * Text on a primary-colored fill uses --text-on-accent (white on the dark
+ * light-mode accent, near-black on the light dark-mode accent) — never a
+ * hard-coded #fff.
+ *
+ * Compatibility: every legacy token name is kept and re-pointed, so existing
+ * component CSS keeps working unchanged. The legacy "archive" names
+ * (vermilion / cobalt / moss / ochre) map onto the accent / success / warning.
+ *
+ * Shadows that mean "none" are `0 0 #0000`, not `none`: several rules combine
+ * tokens (`var(--shadow-control), var(--focus-ring)`), and `none, …` is invalid.
  *
  * Cascade: use :root[data-theme="dark"] (higher specificity than bare :root)
  * so late :root rules in index.css cannot clobber dark mode.
  */
 
-/* ── Light (Aqua) ───────────────────────────────────────────────── */
+/* ── Light ──────────────────────────────────────────────────────── */
 :root,
 :root[data-theme="light"] {
-  /* System colors */
-  --sys-blue: #007AFF;
-  --sys-green: #28A745;
-  --sys-orange: #E8890C;
-  --sys-red: #FF3B30;
-  --sys-purple: #AF52DE;
-  --sys-teal: #30B0C7;
-  --sys-gray: #8E8E93;
+  /* System colors (semantic use only) */
+  --sys-blue: #2563EB;
+  --sys-green: #16A34A;
+  --sys-orange: #D97706;
+  --sys-red: #DC2626;
+  --sys-purple: #7C3AED;
+  --sys-teal: #0D9488;
+  --sys-gray: #8A8A8A;
 
   /* Surfaces.
      primary   = content layer (editor, dashboard, lists)
      secondary = window / sidebar material, grouped-form background
      tertiary  = wells, inset fills, segmented-control tracks
-     elevated  = cards, popovers, sheets sitting above content */
+     elevated  = popovers, sheets and the few cards that stay */
   --bg-primary: #FFFFFF;
-  --bg-secondary: #F5F5F7;
-  --bg-tertiary: #EBEBEE;
+  --bg-secondary: #F9F9F9;
+  --bg-tertiary: #F2F2F2;
   --bg-elevated: #FFFFFF;
-  --bg-glass: rgba(250, 250, 252, 0.78);
-  --bg-hover: rgba(0, 0, 0, 0.045);
-  --bg-active: rgba(0, 0, 0, 0.085);
+  --bg-glass: rgba(255, 255, 255, 0.86);
+  --bg-hover: rgba(0, 0, 0, 0.04);
+  --bg-active: rgba(0, 0, 0, 0.07);
 
   /* Vibrancy materials (used with backdrop-filter) */
-  --material-sidebar: rgba(240, 240, 243, 0.86);
-  --material-toolbar: rgba(255, 255, 255, 0.8);
-  --material-popover: rgba(252, 252, 253, 0.86);
-  --material-sheet: rgba(250, 250, 252, 0.94);
-  --material-blur: saturate(180%) blur(24px);
+  --material-sidebar: rgba(249, 249, 249, 0.94);
+  --material-toolbar: rgba(255, 255, 255, 0.88);
+  --material-popover: rgba(255, 255, 255, 0.97);
+  --material-sheet: rgba(255, 255, 255, 0.98);
+  --material-blur: saturate(140%) blur(20px);
 
   /* Labels */
-  --text-primary: #1D1D1F;
-  --text-secondary: #5C5C61;   /* 6.6:1 on white */
-  --text-tertiary: #6E6E73;    /* 5.1:1 on white, 4.7:1 on #F5F5F7 (WCAG AA) */
-  --text-quaternary: #B8B8BD;
+  --text-primary: #0D0D0D;
+  --text-secondary: #5D5D5D;   /* 6.6:1 on white */
+  --text-tertiary: #6B6B6B;    /* 5.3:1 on white, 5.0:1 on #F9F9F9 (WCAG AA) */
+  --text-quaternary: #B4B4B4;
   --text-inverse: #FFFFFF;
+  --text-on-accent: #FFFFFF;
 
-  /* The one accent */
-  --accent-primary: #007AFF;
-  --accent-primary-hover: #0068DA;
-  --accent-primary-pressed: #0058B8;
-  --accent-tint: rgba(0, 122, 255, 0.1);
-  --accent-tint-strong: rgba(0, 122, 255, 0.16);
-  --accent-secondary: #007AFF;
-  --accent-gradient: linear-gradient(180deg, #1A88FF, #007AFF);
-  --accent-glow: 0 0 0 3px rgba(0, 122, 255, 0.25);
-  --selection-fill: #0A6CFF;          /* selected sidebar / list row (focused) */
-  --selection-fill-muted: rgba(0, 0, 0, 0.08); /* selected row, window inactive */
+  /* The primary action: near-black. */
+  --accent-primary: #0D0D0D;
+  --accent-primary-hover: #2B2B2B;
+  --accent-primary-pressed: #000000;
+  --accent-tint: rgba(0, 0, 0, 0.05);
+  --accent-tint-strong: rgba(0, 0, 0, 0.08);
+  --accent-secondary: #0D0D0D;
+  --accent-gradient: linear-gradient(180deg, #0D0D0D, #0D0D0D);
+  --accent-glow: 0 0 0 3px rgba(0, 0, 0, 0.1);
+  --selection-fill: rgba(0, 0, 0, 0.07);
+  --selection-fill-muted: rgba(0, 0, 0, 0.05);
 
-  --success: #1F9D45;
-  --success-bg: rgba(40, 167, 69, 0.1);
-  --success-border: rgba(40, 167, 69, 0.28);
-  --warning: #C26A00;
-  --warning-bg: rgba(232, 137, 12, 0.1);
-  --warning-border: rgba(232, 137, 12, 0.3);
-  --danger: #E5281C;
-  --danger-bg: rgba(255, 59, 48, 0.08);
-  --danger-border: rgba(255, 59, 48, 0.3);
-  --info: #007AFF;
-  --info-bg: rgba(0, 122, 255, 0.08);
-  --info-border: rgba(0, 122, 255, 0.26);
+  /* Links and keyboard focus keep a blue: they must be recognisable. */
+  --link-color: #2563EB;
+  --link-hover: #1D4ED8;
+  --focus-color: rgba(37, 99, 235, 0.55);
 
-  --canvas-accent: #007AFF;
-  --canvas-accent-bg: rgba(0, 122, 255, 0.1);
-  --canvas-accent-border: rgba(0, 122, 255, 0.3);
-  --canvas-accent-subtle: rgba(0, 122, 255, 0.05);
-  --canvas-accent-muted: rgba(0, 122, 255, 0.14);
+  --success: #16803C;
+  --success-bg: rgba(22, 163, 74, 0.08);
+  --success-border: rgba(22, 163, 74, 0.24);
+  --warning: #B45309;
+  --warning-bg: rgba(217, 119, 6, 0.08);
+  --warning-border: rgba(217, 119, 6, 0.26);
+  --danger: #DC2626;
+  --danger-bg: rgba(220, 38, 38, 0.07);
+  --danger-border: rgba(220, 38, 38, 0.26);
+  --info: #2563EB;
+  --info-bg: rgba(37, 99, 235, 0.07);
+  --info-border: rgba(37, 99, 235, 0.22);
 
-  --accent-secondary-bg: rgba(0, 122, 255, 0.1);
-  --accent-secondary-border: rgba(0, 122, 255, 0.26);
+  /* Canvas selection stays blue: it marks objects on a drawing surface. */
+  --canvas-accent: #2563EB;
+  --canvas-accent-bg: rgba(37, 99, 235, 0.08);
+  --canvas-accent-border: rgba(37, 99, 235, 0.28);
+  --canvas-accent-subtle: rgba(37, 99, 235, 0.04);
+  --canvas-accent-muted: rgba(37, 99, 235, 0.12);
 
-  --overlay-bg: rgba(0, 0, 0, 0.22);
+  --accent-secondary-bg: rgba(0, 0, 0, 0.05);
+  --accent-secondary-border: rgba(0, 0, 0, 0.18);
+
+  --overlay-bg: rgba(0, 0, 0, 0.18);
 
   /* Separators */
-  --border: #DCDCE0;
-  --border-subtle: #EAEAED;
+  --border: #E5E5E5;
+  --border-subtle: #EFEFEF;
   /* 悬停时用的那一档描边 / the hover step of the rule scale.
      必须定义：`var(--border-strong)` 没有 fallback，未定义时整条 border-color 声明
      在计算值阶段失效，回落到 currentColor —— 也就是正文的近黑色。全库有 30 多处
      hover 用它，缺这一行的表现就是"悬停边框突然变黑"。 */
-  --border-strong: #C4C4C9;
-  --border-focus: rgba(0, 122, 255, 0.55);
-  --hairline: rgba(0, 0, 0, 0.1);
+  --border-strong: #D1D1D1;
+  --border-focus: rgba(37, 99, 235, 0.5);
+  --hairline: rgba(0, 0, 0, 0.08);
 
-  --shadow-sm: 0 0.5px 1px rgba(0, 0, 0, 0.08), 0 0 0 0.5px rgba(0, 0, 0, 0.04);
-  --shadow-md: 0 2px 8px rgba(0, 0, 0, 0.08), 0 0 0 0.5px rgba(0, 0, 0, 0.06);
-  --shadow-lg: 0 12px 36px rgba(0, 0, 0, 0.16), 0 0 0 0.5px rgba(0, 0, 0, 0.1);
-  --shadow-glow: 0 0 0 3px rgba(0, 122, 255, 0.18);
-  --shadow-control: 0 0.5px 1px rgba(0, 0, 0, 0.12), 0 0 0 0.5px rgba(0, 0, 0, 0.08);
-  --focus-ring: 0 0 0 3px rgba(0, 122, 255, 0.3);
+  /* Flat surfaces: cards cast nothing; only floating layers have a shadow. */
+  --shadow-sm: 0 0 #0000;
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.06), 0 0 0 1px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.12), 0 0 0 1px rgba(0, 0, 0, 0.06);
+  --shadow-glow: 0 0 0 3px rgba(37, 99, 235, 0.16);
+  --shadow-control: 0 0 0 1px #E5E5E5;
+  --focus-ring: 0 0 0 3px rgba(37, 99, 235, 0.22);
 
   --slider-thumb-bg: #FFFFFF;
-  --slider-thumb-border: rgba(0, 0, 0, 0.12);
-  --slider-thumb-shadow: 0 1px 3px rgba(0, 0, 0, 0.2), 0 0 0 0.5px rgba(0, 0, 0, 0.1);
+  --slider-thumb-border: rgba(0, 0, 0, 0.14);
+  --slider-thumb-shadow: 0 1px 2px rgba(0, 0, 0, 0.14), 0 0 0 1px rgba(0, 0, 0, 0.08);
 
   --dash-welcome-tint-start: transparent;
   --dash-welcome-tint-end: transparent;
@@ -122,20 +138,21 @@
 
   --dash-glass-tint-start: transparent;
   --dash-glass-tint-end: transparent;
-  --dash-glass-border: var(--border-subtle);
-  --dash-glass-border-hover: var(--border);
-  --dash-glass-surface: var(--bg-secondary);
-  --dash-glass-surface-hover: var(--bg-tertiary);
-  --dash-glass-surface-border: var(--border-subtle);
-  --dash-glass-surface-border-hover: var(--border);
+  --dash-glass-border: var(--border);
+  --dash-glass-border-hover: var(--border-strong);
+  --dash-glass-surface: var(--bg-primary);
+  --dash-glass-surface-hover: var(--bg-secondary);
+  --dash-glass-surface-border: var(--border);
+  --dash-glass-surface-border-hover: var(--border-strong);
   --dash-glass-tag-bg: var(--bg-tertiary);
   --dash-glass-tag-border: transparent;
 
-  --dash-btn-bg: var(--bg-elevated);
+  /* Secondary buttons: white with a hairline, grey on hover. */
+  --dash-btn-bg: #FFFFFF;
   --dash-btn-border: transparent;
   --dash-btn-inset: var(--shadow-control);
-  --dash-btn-hover: #F5F5F7;
-  --dash-btn-active: var(--bg-tertiary);
+  --dash-btn-hover: #F5F5F5;
+  --dash-btn-active: #EDEDED;
 
   --dash-progress-track: rgba(0, 0, 0, 0.07);
   --dash-progress-inset: none;
@@ -143,31 +160,31 @@
   --dash-scheduler-tint-b: transparent;
   --dash-icon-well: var(--bg-tertiary);
 
-  /* Pipeline steps — monochrome cards, color only on the step glyph. */
-  --step-sync-tint: rgba(40, 167, 69, 0.1);
+  /* Pipeline steps — monochrome; the step glyph alone carries meaning. */
+  --step-sync-tint: rgba(0, 0, 0, 0.04);
   --step-sync-border: var(--border-subtle);
-  --step-sync-accent: var(--success);
+  --step-sync-accent: var(--text-secondary);
   --step-sync-btn: var(--accent-primary);
 
-  --step-index-tint: rgba(0, 122, 255, 0.1);
+  --step-index-tint: rgba(0, 0, 0, 0.04);
   --step-index-border: var(--border-subtle);
-  --step-index-accent: var(--accent-primary);
+  --step-index-accent: var(--text-secondary);
   --step-index-btn: var(--accent-primary);
 
-  --step-organize-tint-a: rgba(175, 82, 222, 0.1);
+  --step-organize-tint-a: rgba(0, 0, 0, 0.04);
   --step-organize-tint-b: transparent;
   --step-organize-border: var(--border-subtle);
-  --step-organize-accent: var(--sys-purple);
+  --step-organize-accent: var(--text-secondary);
   --step-organize-btn: var(--accent-primary);
 
-  --step-export-tint: rgba(0, 0, 0, 0.05);
+  --step-export-tint: rgba(0, 0, 0, 0.04);
   --step-export-border: var(--border-subtle);
   --step-export-accent: var(--text-secondary);
   --step-export-btn: var(--accent-primary);
 
-  --step-health-tint: rgba(232, 137, 12, 0.1);
+  --step-health-tint: rgba(0, 0, 0, 0.04);
   --step-health-border: var(--border-subtle);
-  --step-health-accent: var(--warning);
+  --step-health-accent: var(--text-secondary);
   --step-health-btn: var(--accent-primary);
 
   --gap-tint-a: transparent;
@@ -184,15 +201,15 @@
   --severity-warning-border: var(--border-subtle);
   --severity-warning-surface: var(--bg-elevated);
 
-  --severity-info: var(--accent-primary);
-  --severity-info-bg: var(--info-bg);
+  --severity-info: var(--text-secondary);
+  --severity-info-bg: var(--bg-tertiary);
   --severity-info-border: var(--border-subtle);
   --severity-info-surface: var(--bg-elevated);
 
   --insight-chip-bg: var(--bg-tertiary);
   --insight-chip-border: transparent;
 
-  /* ── Legacy semantic layer (archive names → system colors) ── */
+  /* ── Legacy semantic layer (archive names → current roles) ── */
   --paper: var(--bg-primary);
   --paper-raised: var(--bg-secondary);
   --paper-inset: var(--bg-tertiary);
@@ -204,8 +221,8 @@
   --rule-strong: var(--border-strong);
   --rule-faint: var(--border-subtle);
 
-  /* Vermilion was the old "focus / selected / human decision" hue; on macOS
-     that role belongs to the one accent. Destructive states use --danger. */
+  /* Vermilion was the old "focus / selected / human decision" hue; that role
+     belongs to the primary accent now. Destructive states use --danger. */
   --vermilion: var(--accent-primary);
   --vermilion-strong: var(--accent-primary-hover);
   --vermilion-tint: var(--accent-tint);
@@ -214,7 +231,7 @@
   --brand-red: #C8432B;
   --cobalt: var(--accent-primary);
   --cobalt-tint: var(--accent-tint);
-  --cobalt-line: rgba(0, 122, 255, 0.3);
+  --cobalt-line: rgba(0, 0, 0, 0.18);
   --moss: var(--success);
   --moss-tint: var(--success-bg);
   --moss-line: var(--success-border);
@@ -223,161 +240,166 @@
   --ochre-line: var(--warning-border);
 
   /* Status badges: visible state words beat colour-only signals */
-  --stamp-pending-fg: #B35A00;
-  --stamp-pending-bg: rgba(232, 137, 12, 0.12);
+  --stamp-pending-fg: #A15C07;
+  --stamp-pending-bg: rgba(217, 119, 6, 0.09);
   --stamp-pending-line: transparent;
-  --stamp-approved-fg: #1A7F3A;
-  --stamp-approved-bg: rgba(40, 167, 69, 0.12);
+  --stamp-approved-fg: #15803D;
+  --stamp-approved-bg: rgba(22, 163, 74, 0.09);
   --stamp-approved-line: transparent;
-  --stamp-rejected-fg: #C7261C;
-  --stamp-rejected-bg: rgba(255, 59, 48, 0.1);
+  --stamp-rejected-fg: #B91C1C;
+  --stamp-rejected-bg: rgba(220, 38, 38, 0.08);
   --stamp-rejected-line: transparent;
   --stamp-local-fg: var(--text-secondary);
   --stamp-local-bg: rgba(0, 0, 0, 0.05);
   --stamp-local-line: transparent;
-  --stamp-source-fg: #0062CC;
-  --stamp-source-bg: rgba(0, 122, 255, 0.1);
+  --stamp-source-fg: var(--text-secondary);
+  --stamp-source-bg: rgba(0, 0, 0, 0.05);
   --stamp-source-line: transparent;
-
-  --link-hover: var(--accent-primary-hover);
 
   /* Aliases for names components use but nothing used to define (their
      hard-coded fallbacks were leaking through). */
   --accent: var(--accent-primary);
   --accent-hover: var(--accent-primary-hover);
   --accent-bg: var(--accent-tint);
-  --accent-border: rgba(0, 122, 255, 0.3);
+  --accent-border: rgba(0, 0, 0, 0.18);
   --text-muted: var(--text-tertiary);
   --border-medium: var(--border);
   --border-secondary: var(--border-subtle);
   --bg-surface-hover: var(--bg-hover);
   --shadow-xl: var(--shadow-lg);
   --font-ui: var(--font-sans);
-  --text-2xs: 0.625rem;
-  --text-xxs: 0.625rem;
+  /* Below-caption sizes are retired: 11px is the floor. */
+  --text-2xs: var(--text-xs);
+  --text-xxs: var(--text-xs);
   --text-md: 0.875rem;
 }
 
-/* ── Dark (Dark Aqua) ──────────────────────────────────────────── */
+/* ── Dark ───────────────────────────────────────────────────────── */
 :root[data-theme="dark"],
 :root.dark-theme {
-  --sys-blue: #0A84FF;
-  --sys-green: #32D74B;
-  --sys-orange: #FF9F0A;
-  --sys-red: #FF453A;
-  --sys-purple: #BF5AF2;
-  --sys-teal: #40C8E0;
-  --sys-gray: #98989D;
+  --sys-blue: #6EA8FE;
+  --sys-green: #4ADE80;
+  --sys-orange: #FBBF24;
+  --sys-red: #F87171;
+  --sys-purple: #A78BFA;
+  --sys-teal: #2DD4BF;
+  --sys-gray: #8F8F8F;
 
-  --bg-primary: #1E1E1E;
-  --bg-secondary: #262628;
-  --bg-tertiary: #313134;
-  --bg-elevated: #2A2A2C;
-  --bg-glass: rgba(40, 40, 42, 0.78);
-  --bg-hover: rgba(255, 255, 255, 0.065);
-  --bg-active: rgba(255, 255, 255, 0.11);
+  --bg-primary: #181818;
+  --bg-secondary: #1F1F1F;
+  --bg-tertiary: #2A2A2A;
+  --bg-elevated: #212121;
+  --bg-glass: rgba(33, 33, 33, 0.88);
+  --bg-hover: rgba(255, 255, 255, 0.06);
+  --bg-active: rgba(255, 255, 255, 0.1);
 
-  --material-sidebar: rgba(42, 42, 44, 0.86);
-  --material-toolbar: rgba(30, 30, 30, 0.8);
-  --material-popover: rgba(44, 44, 46, 0.86);
-  --material-sheet: rgba(40, 40, 42, 0.95);
+  --material-sidebar: rgba(31, 31, 31, 0.94);
+  --material-toolbar: rgba(24, 24, 24, 0.88);
+  --material-popover: rgba(36, 36, 36, 0.97);
+  --material-sheet: rgba(33, 33, 33, 0.98);
 
-  --text-primary: #F5F5F7;
-  --text-secondary: #A1A1A6;
-  --text-tertiary: #8E8E93;    /* 5.0:1 on #1E1E1E */
-  --text-quaternary: #56565B;
+  --text-primary: #ECECEC;
+  --text-secondary: #A3A3A3;
+  --text-tertiary: #8F8F8F;    /* 5.4:1 on #181818 */
+  --text-quaternary: #575757;
   --text-inverse: #FFFFFF;
+  --text-on-accent: #0D0D0D;
 
-  --accent-primary: #0A84FF;
-  --accent-primary-hover: #3395FF;
-  --accent-primary-pressed: #0070E0;
-  --accent-tint: rgba(10, 132, 255, 0.16);
-  --accent-tint-strong: rgba(10, 132, 255, 0.24);
-  --accent-secondary: #0A84FF;
-  --accent-gradient: linear-gradient(180deg, #2190FF, #0A84FF);
-  --accent-glow: 0 0 0 3px rgba(10, 132, 255, 0.35);
-  --selection-fill: #0A5FD0;
-  --selection-fill-muted: rgba(255, 255, 255, 0.1);
+  /* The primary action: near-white. */
+  --accent-primary: #ECECEC;
+  --accent-primary-hover: #FFFFFF;
+  --accent-primary-pressed: #D4D4D4;
+  --accent-tint: rgba(255, 255, 255, 0.08);
+  --accent-tint-strong: rgba(255, 255, 255, 0.12);
+  --accent-secondary: #ECECEC;
+  --accent-gradient: linear-gradient(180deg, #ECECEC, #ECECEC);
+  --accent-glow: 0 0 0 3px rgba(255, 255, 255, 0.12);
+  --selection-fill: rgba(255, 255, 255, 0.1);
+  --selection-fill-muted: rgba(255, 255, 255, 0.07);
 
-  --success: #32D74B;
-  --success-bg: rgba(50, 215, 75, 0.13);
-  --success-border: rgba(50, 215, 75, 0.32);
-  --warning: #FF9F0A;
-  --warning-bg: rgba(255, 159, 10, 0.13);
-  --warning-border: rgba(255, 159, 10, 0.34);
-  --danger: #FF453A;
-  --danger-bg: rgba(255, 69, 58, 0.14);
-  --danger-border: rgba(255, 69, 58, 0.38);
-  --info: #0A84FF;
-  --info-bg: rgba(10, 132, 255, 0.14);
-  --info-border: rgba(10, 132, 255, 0.36);
+  --link-color: #6EA8FE;
+  --link-hover: #9EC5FE;
+  --focus-color: rgba(110, 168, 254, 0.6);
 
-  --canvas-accent: #0A84FF;
-  --canvas-accent-bg: rgba(10, 132, 255, 0.16);
-  --canvas-accent-border: rgba(10, 132, 255, 0.38);
-  --canvas-accent-subtle: rgba(10, 132, 255, 0.08);
-  --canvas-accent-muted: rgba(10, 132, 255, 0.2);
+  --success: #4ADE80;
+  --success-bg: rgba(74, 222, 128, 0.1);
+  --success-border: rgba(74, 222, 128, 0.28);
+  --warning: #FBBF24;
+  --warning-bg: rgba(251, 191, 36, 0.1);
+  --warning-border: rgba(251, 191, 36, 0.3);
+  --danger: #F87171;
+  --danger-bg: rgba(248, 113, 113, 0.1);
+  --danger-border: rgba(248, 113, 113, 0.32);
+  --info: #6EA8FE;
+  --info-bg: rgba(110, 168, 254, 0.1);
+  --info-border: rgba(110, 168, 254, 0.3);
 
-  --accent-secondary-bg: rgba(10, 132, 255, 0.16);
-  --accent-secondary-border: rgba(10, 132, 255, 0.36);
+  --canvas-accent: #6EA8FE;
+  --canvas-accent-bg: rgba(110, 168, 254, 0.12);
+  --canvas-accent-border: rgba(110, 168, 254, 0.36);
+  --canvas-accent-subtle: rgba(110, 168, 254, 0.06);
+  --canvas-accent-muted: rgba(110, 168, 254, 0.16);
 
-  --overlay-bg: rgba(0, 0, 0, 0.45);
+  --accent-secondary-bg: rgba(255, 255, 255, 0.07);
+  --accent-secondary-border: rgba(255, 255, 255, 0.2);
 
-  --border: #3A3A3D;
-  --border-subtle: #2F2F32;
+  --overlay-bg: rgba(0, 0, 0, 0.5);
+
+  --border: #2E2E2E;
+  --border-subtle: #262626;
   /* 深色下"更强"是更亮，不是更黑。见浅色主题里那段说明。 */
-  --border-strong: #55555A;
-  --border-focus: rgba(10, 132, 255, 0.65);
-  --hairline: rgba(255, 255, 255, 0.1);
+  --border-strong: #3D3D3D;
+  --border-focus: rgba(110, 168, 254, 0.6);
+  --hairline: rgba(255, 255, 255, 0.08);
 
-  --shadow-sm: 0 0.5px 1px rgba(0, 0, 0, 0.4), 0 0 0 0.5px rgba(255, 255, 255, 0.06);
-  --shadow-md: 0 2px 10px rgba(0, 0, 0, 0.4), 0 0 0 0.5px rgba(255, 255, 255, 0.08);
-  --shadow-lg: 0 14px 40px rgba(0, 0, 0, 0.55), 0 0 0 0.5px rgba(255, 255, 255, 0.1);
-  --shadow-glow: 0 0 0 3px rgba(10, 132, 255, 0.25);
-  --shadow-control: 0 0.5px 1px rgba(0, 0, 0, 0.35), inset 0 0.5px 0 rgba(255, 255, 255, 0.1);
-  --focus-ring: 0 0 0 3px rgba(10, 132, 255, 0.45);
+  --shadow-sm: 0 0 #0000;
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.06);
+  --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  --shadow-glow: 0 0 0 3px rgba(110, 168, 254, 0.22);
+  --shadow-control: 0 0 0 1px #2E2E2E;
+  --focus-ring: 0 0 0 3px rgba(110, 168, 254, 0.35);
 
-  --slider-thumb-bg: #DADADF;
+  --slider-thumb-bg: #DADADA;
   --slider-thumb-border: rgba(0, 0, 0, 0.3);
   --slider-thumb-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
 
   --dash-welcome-border: var(--border-subtle);
-  --dash-glass-border: var(--border-subtle);
-  --dash-glass-border-hover: var(--border);
-  --dash-glass-surface: var(--bg-secondary);
-  --dash-glass-surface-hover: var(--bg-tertiary);
-  --dash-glass-surface-border: var(--border-subtle);
-  --dash-glass-surface-border-hover: var(--border);
+  --dash-glass-border: var(--border);
+  --dash-glass-border-hover: var(--border-strong);
+  --dash-glass-surface: var(--bg-primary);
+  --dash-glass-surface-hover: var(--bg-secondary);
+  --dash-glass-surface-border: var(--border);
+  --dash-glass-surface-border-hover: var(--border-strong);
   --dash-glass-tag-bg: var(--bg-tertiary);
 
-  --dash-btn-bg: #3A3A3D;
+  --dash-btn-bg: #212121;
   --dash-btn-inset: var(--shadow-control);
-  --dash-btn-hover: #444448;
-  --dash-btn-active: #4C4C50;
+  --dash-btn-hover: #2A2A2A;
+  --dash-btn-active: #333333;
 
   --dash-progress-track: rgba(255, 255, 255, 0.1);
   --dash-icon-well: var(--bg-tertiary);
 
-  --step-sync-tint: rgba(50, 215, 75, 0.14);
-  --step-index-tint: rgba(10, 132, 255, 0.16);
-  --step-organize-tint-a: rgba(191, 90, 242, 0.16);
-  --step-export-tint: rgba(255, 255, 255, 0.07);
-  --step-health-tint: rgba(255, 159, 10, 0.14);
+  --step-sync-tint: rgba(255, 255, 255, 0.05);
+  --step-index-tint: rgba(255, 255, 255, 0.05);
+  --step-organize-tint-a: rgba(255, 255, 255, 0.05);
+  --step-export-tint: rgba(255, 255, 255, 0.05);
+  --step-health-tint: rgba(255, 255, 255, 0.05);
 
   --insight-chip-bg: var(--bg-tertiary);
 
-  --cobalt-line: rgba(10, 132, 255, 0.4);
-  --accent-border: rgba(10, 132, 255, 0.4);
+  --cobalt-line: rgba(255, 255, 255, 0.2);
+  --accent-border: rgba(255, 255, 255, 0.2);
   --brand-red: #F0705A;
 
-  --stamp-pending-fg: #FFB340;
-  --stamp-pending-bg: rgba(255, 159, 10, 0.16);
-  --stamp-approved-fg: #4CD964;
-  --stamp-approved-bg: rgba(50, 215, 75, 0.15);
-  --stamp-rejected-fg: #FF6961;
-  --stamp-rejected-bg: rgba(255, 69, 58, 0.16);
+  --stamp-pending-fg: #FCD34D;
+  --stamp-pending-bg: rgba(251, 191, 36, 0.12);
+  --stamp-approved-fg: #86EFAC;
+  --stamp-approved-bg: rgba(74, 222, 128, 0.12);
+  --stamp-rejected-fg: #FCA5A5;
+  --stamp-rejected-bg: rgba(248, 113, 113, 0.12);
   --stamp-local-fg: var(--text-secondary);
   --stamp-local-bg: rgba(255, 255, 255, 0.07);
-  --stamp-source-fg: #64B0FF;
-  --stamp-source-bg: rgba(10, 132, 255, 0.16);
+  --stamp-source-fg: var(--text-secondary);
+  --stamp-source-bg: rgba(255, 255, 255, 0.07);
 }

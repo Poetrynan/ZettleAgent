@@ -106,11 +106,11 @@ export function LintModal({ isOpen, onClose }: LintModalProps) {
             <span style={{ display: 'flex', color: totalIssues > 0 ? 'var(--warning)' : 'var(--success)' }}>
               <IconWarning size={20} />
             </span>
-            <h2 id="dashboard-lint-title" style={{ margin: 0, fontSize: 'var(--text-xl)', fontWeight: 600 }}>
+            <h2 id="dashboard-lint-title" style={{ margin: 0, fontSize: 'var(--type-section)', fontWeight: 600 }}>
               {t('lint.modalTitle')}
             </h2>
             {totalIssues > 0 && (
-              <span className="badge badge-danger" style={{ fontSize: 'var(--text-xs)' }}>
+              <span className="badge badge-danger" style={{ fontSize: 'var(--type-secondary)' }}>
                 {t('lint.issueCount').replace('{n}', String(totalIssues))}
               </span>
             )}
@@ -154,7 +154,7 @@ export function LintModal({ isOpen, onClose }: LintModalProps) {
                 display: 'flex',
                 alignItems: 'center',
                 gap: 'var(--space-2)',
-                fontSize: 'var(--text-sm)'
+                fontSize: 'var(--type-secondary)'
               }}
             >
               <IconLink size={16} />
@@ -164,7 +164,7 @@ export function LintModal({ isOpen, onClose }: LintModalProps) {
                 color: activeTab === 'broken' ? '#fff' : 'var(--text-secondary)',
                 borderRadius: '10px',
                 padding: '2px 6px',
-                fontSize: 'var(--text-xs)',
+                fontSize: 'var(--type-secondary)',
                 fontWeight: 600
               }}>
                 {brokenCount}
@@ -184,7 +184,7 @@ export function LintModal({ isOpen, onClose }: LintModalProps) {
                 display: 'flex',
                 alignItems: 'center',
                 gap: 'var(--space-2)',
-                fontSize: 'var(--text-sm)'
+                fontSize: 'var(--type-secondary)'
               }}
             >
               <IconNote size={16} />
@@ -194,7 +194,7 @@ export function LintModal({ isOpen, onClose }: LintModalProps) {
                 color: activeTab === 'orphans' ? '#fff' : 'var(--text-secondary)',
                 borderRadius: '10px',
                 padding: '2px 6px',
-                fontSize: 'var(--text-xs)',
+                fontSize: 'var(--type-secondary)',
                 fontWeight: 600
               }}>
                 {orphanCount}
@@ -214,7 +214,7 @@ export function LintModal({ isOpen, onClose }: LintModalProps) {
                 display: 'flex',
                 alignItems: 'center',
                 gap: 'var(--space-2)',
-                fontSize: 'var(--text-sm)'
+                fontSize: 'var(--type-secondary)'
               }}
             >
               <IconRobot size={16} />
@@ -224,7 +224,7 @@ export function LintModal({ isOpen, onClose }: LintModalProps) {
                 color: activeTab === 'missing' ? '#fff' : 'var(--text-secondary)',
                 borderRadius: '10px',
                 padding: '2px 6px',
-                fontSize: 'var(--text-xs)',
+                fontSize: 'var(--type-secondary)',
                 fontWeight: 600
               }}>
                 {missingCount}
@@ -244,7 +244,7 @@ export function LintModal({ isOpen, onClose }: LintModalProps) {
                 display: 'flex',
                 alignItems: 'center',
                 gap: 'var(--space-2)',
-                fontSize: 'var(--text-sm)'
+                fontSize: 'var(--type-secondary)'
               }}
             >
               <svg width={16} height={16} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -257,7 +257,7 @@ export function LintModal({ isOpen, onClose }: LintModalProps) {
                 color: activeTab === 'graph' ? '#fff' : 'var(--text-secondary)',
                 borderRadius: '10px',
                 padding: '2px 6px',
-                fontSize: 'var(--text-xs)',
+                fontSize: 'var(--type-secondary)',
                 fontWeight: 600
               }}>
                 {graphIssues > 0 ? graphIssues : '✓'}
@@ -277,7 +277,7 @@ export function LintModal({ isOpen, onClose }: LintModalProps) {
                 display: 'flex',
                 alignItems: 'center',
                 gap: 'var(--space-2)',
-                fontSize: 'var(--text-sm)'
+                fontSize: 'var(--type-secondary)'
               }}
             >
               <svg width={16} height={16} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -290,7 +290,7 @@ export function LintModal({ isOpen, onClose }: LintModalProps) {
                 color: activeTab === 'semantic' ? '#fff' : 'var(--text-secondary)',
                 borderRadius: '10px',
                 padding: '2px 6px',
-                fontSize: 'var(--text-xs)',
+                fontSize: 'var(--type-secondary)',
                 fontWeight: 600
               }}>
                 {semanticCount > 0 ? semanticCount : '✓'}
@@ -303,14 +303,14 @@ export function LintModal({ isOpen, onClose }: LintModalProps) {
             {loading ? (
               <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: 'var(--space-12)', gap: 'var(--space-3)' }}>
                 <span className="spinner" style={{ width: '32px', height: '32px', borderTopColor: 'var(--accent-primary)' }} />
-                <p style={{ color: 'var(--text-secondary)', fontSize: 'var(--text-sm)' }}>{t('lint.running')}</p>
+                <p style={{ color: 'var(--text-secondary)', fontSize: 'var(--type-secondary)' }}>{t('lint.running')}</p>
               </div>
             ) : (
               <>
                 {/* ── Broken Links Tab ── */}
                 {activeTab === 'broken' && (
                   <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-4)' }}>
-                    <p style={{ color: 'var(--text-secondary)', fontSize: 'var(--text-sm)', margin: 0 }}>
+                    <p style={{ color: 'var(--text-secondary)', fontSize: 'var(--type-secondary)', margin: 0 }}>
                       {t('lint.brokenLinksDesc')}
                     </p>
 
@@ -348,17 +348,17 @@ export function LintModal({ isOpen, onClose }: LintModalProps) {
                                     color: 'var(--accent-primary)',
                                     fontWeight: 600,
                                     cursor: 'pointer',
-                                    fontSize: 'var(--text-md)',
+                                    fontSize: 'var(--type-body)',
                                     textAlign: 'left'
                                   }}
                                 >
                                   {item.file_path.split(/[\\/]/).pop()?.replace('.md', '') || 'Note'}
                                 </button>
-                                <div style={{ fontSize: 'var(--text-xs)', color: 'var(--text-tertiary)', wordBreak: 'break-all' }}>
+                                <div style={{ fontSize: 'var(--type-secondary)', color: 'var(--text-tertiary)', wordBreak: 'break-all' }}>
                                   {item.file_path}
                                 </div>
                               </div>
-                              <span className="badge badge-danger" style={{ fontSize: 'var(--text-xs)' }}>
+                              <span className="badge badge-danger" style={{ fontSize: 'var(--type-secondary)' }}>
                                 {t('lint.linkTo')
                                   .replace('{target}', item.target_title)
                                   .replace('{line}', String(item.line_number))}
@@ -372,7 +372,7 @@ export function LintModal({ isOpen, onClose }: LintModalProps) {
                               padding: 'var(--space-2) var(--space-3)',
                               borderRadius: 'var(--radius-sm)',
                               fontFamily: 'monospace',
-                              fontSize: 'var(--text-sm)',
+                              fontSize: 'var(--type-secondary)',
                               overflowX: 'auto',
                               color: 'var(--text-primary)'
                             }}>
@@ -389,7 +389,7 @@ export function LintModal({ isOpen, onClose }: LintModalProps) {
                               borderTop: '1px dashed var(--border-subtle)',
                               paddingTop: 'var(--space-3)'
                             }}>
-                              <span style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)', marginRight: 'auto' }}>
+                              <span style={{ fontSize: 'var(--type-secondary)', color: 'var(--text-secondary)', marginRight: 'auto' }}>
                                 {t('lint.autoFix')}:
                               </span>
 
@@ -447,7 +447,7 @@ export function LintModal({ isOpen, onClose }: LintModalProps) {
                 {/* ── Orphans Tab ── */}
                 {activeTab === 'orphans' && (
                   <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-4)' }}>
-                    <p style={{ color: 'var(--text-secondary)', fontSize: 'var(--text-sm)', margin: 0 }}>
+                    <p style={{ color: 'var(--text-secondary)', fontSize: 'var(--type-secondary)', margin: 0 }}>
                       {t('lint.orphansDesc')}
                     </p>
 
@@ -473,10 +473,10 @@ export function LintModal({ isOpen, onClose }: LintModalProps) {
                             }}
                           >
                             <div>
-                              <div style={{ fontWeight: 600, color: 'var(--text-primary)', fontSize: 'var(--text-md)' }}>
+                              <div style={{ fontWeight: 600, color: 'var(--text-primary)', fontSize: 'var(--type-body)' }}>
                                 {item.title}
                               </div>
-                              <div style={{ fontSize: 'var(--text-xs)', color: 'var(--text-tertiary)', wordBreak: 'break-all', marginTop: '4px' }}>
+                              <div style={{ fontSize: 'var(--type-secondary)', color: 'var(--text-tertiary)', wordBreak: 'break-all', marginTop: '4px' }}>
                                 {item.file_path}
                               </div>
                             </div>
@@ -498,7 +498,7 @@ export function LintModal({ isOpen, onClose }: LintModalProps) {
                 {/* ── Missing Metadata Tab ── */}
                 {activeTab === 'missing' && (
                   <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-4)' }}>
-                    <p style={{ color: 'var(--text-secondary)', fontSize: 'var(--text-sm)', margin: 0 }}>
+                    <p style={{ color: 'var(--text-secondary)', fontSize: 'var(--type-secondary)', margin: 0 }}>
                       {t('lint.missingMetaDesc')}
                     </p>
 
@@ -524,10 +524,10 @@ export function LintModal({ isOpen, onClose }: LintModalProps) {
                             }}
                           >
                             <div>
-                              <div style={{ fontWeight: 600, color: 'var(--text-primary)', fontSize: 'var(--text-md)' }}>
+                              <div style={{ fontWeight: 600, color: 'var(--text-primary)', fontSize: 'var(--type-body)' }}>
                                 {item.title}
                               </div>
-                              <div style={{ fontSize: 'var(--text-xs)', color: 'var(--text-tertiary)', wordBreak: 'break-all', marginTop: '4px' }}>
+                              <div style={{ fontSize: 'var(--type-secondary)', color: 'var(--text-tertiary)', wordBreak: 'break-all', marginTop: '4px' }}>
                                 {item.file_path}
                               </div>
                             </div>
@@ -551,7 +551,7 @@ export function LintModal({ isOpen, onClose }: LintModalProps) {
                 {/* ── Graph Health Tab ── */}
                 {activeTab === 'graph' && gh && (
                   <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-4)' }}>
-                    <p style={{ color: 'var(--text-secondary)', fontSize: 'var(--text-sm)', margin: 0 }}>
+                    <p style={{ color: 'var(--text-secondary)', fontSize: 'var(--type-secondary)', margin: 0 }}>
                       {navigator.language.startsWith('zh')
                         ? '知识图谱的结构健康指标：连通性、Hub 过载、单向关系、Embedding 覆盖率。'
                         : 'Structural health metrics: connectivity, hub overload, unidirectional relations, embedding coverage.'}
@@ -590,10 +590,10 @@ export function LintModal({ isOpen, onClose }: LintModalProps) {
                           padding: 'var(--space-4)',
                           textAlign: 'center'
                         }}>
-                          <div style={{ fontSize: 'var(--text-2xl)', fontWeight: 700, color: stat.color }}>
+                          <div style={{ fontSize: 'var(--type-title)', fontWeight: 600, color: stat.color }}>
                             {stat.value}
                           </div>
-                          <div style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)', marginTop: '2px' }}>
+                          <div style={{ fontSize: 'var(--type-secondary)', color: 'var(--text-secondary)', marginTop: '2px' }}>
                             {stat.label}
                           </div>
                         </div>
@@ -611,7 +611,7 @@ export function LintModal({ isOpen, onClose }: LintModalProps) {
                         border: '1px solid rgba(245, 158, 11, 0.2)',
                         borderRadius: 'var(--radius-lg)',
                         color: 'var(--warning)',
-                        fontSize: 'var(--text-sm)'
+                        fontSize: 'var(--type-secondary)'
                       }}>
                         <IconWarning size={16} />
                         <span>
@@ -625,7 +625,7 @@ export function LintModal({ isOpen, onClose }: LintModalProps) {
                     {/* Hub Overload */}
                     {gh.hub_overload.length > 0 && (
                       <div>
-                        <h4 style={{ margin: '0 0 var(--space-3) 0', fontSize: 'var(--text-md)', fontWeight: 600, color: 'var(--text-primary)' }}>
+                        <h4 style={{ margin: '0 0 var(--space-3) 0', fontSize: 'var(--type-body)', fontWeight: 600, color: 'var(--text-primary)' }}>
                           {navigator.language.startsWith('zh') ? `Hub 过载 (${gh.hub_overload.length})` : `Hub Overload (${gh.hub_overload.length})`}
                         </h4>
                         <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-2)' }}>
@@ -641,11 +641,11 @@ export function LintModal({ isOpen, onClose }: LintModalProps) {
                             }}>
                               <button
                                 onClick={() => handleOpenNote(hub.file_path)}
-                                style={{ border: 'none', background: 'none', padding: 0, color: 'var(--accent-primary)', fontWeight: 600, cursor: 'pointer', textAlign: 'left', fontSize: 'var(--text-sm)' }}
+                                style={{ border: 'none', background: 'none', padding: 0, color: 'var(--accent-primary)', fontWeight: 600, cursor: 'pointer', textAlign: 'left', fontSize: 'var(--type-secondary)' }}
                               >
                                 {hub.title}
                               </button>
-                              <span className="badge badge-danger" style={{ fontSize: 'var(--text-xs)' }}>
+                              <span className="badge badge-danger" style={{ fontSize: 'var(--type-secondary)' }}>
                                 {hub.degree} {navigator.language.startsWith('zh') ? '条边' : 'edges'}
                               </span>
                             </div>
@@ -657,7 +657,7 @@ export function LintModal({ isOpen, onClose }: LintModalProps) {
                     {/* Unidirectional Relations */}
                     {gh.unidirectional_relations.length > 0 && (
                       <div>
-                        <h4 style={{ margin: '0 0 var(--space-3) 0', fontSize: 'var(--text-md)', fontWeight: 600, color: 'var(--text-primary)' }}>
+                        <h4 style={{ margin: '0 0 var(--space-3) 0', fontSize: 'var(--type-body)', fontWeight: 600, color: 'var(--text-primary)' }}>
                           {navigator.language.startsWith('zh')
                             ? `单向关系 (${gh.unidirectional_relations.length})`
                             : `Unidirectional (${gh.unidirectional_relations.length})`}
@@ -672,13 +672,13 @@ export function LintModal({ isOpen, onClose }: LintModalProps) {
                               background: 'var(--bg-secondary)',
                               border: '1px solid var(--border)',
                               borderRadius: 'var(--radius-md)',
-                              fontSize: 'var(--text-sm)',
+                              fontSize: 'var(--type-secondary)',
                               flexWrap: 'wrap'
                             }}>
                               <span style={{ color: 'var(--text-primary)', fontWeight: 500, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', maxWidth: '35%' }}>
                                 {rel.source.split(/[\\/]/).pop()?.replace('.md', '')}
                               </span>
-                              <span style={{ color: 'var(--accent-primary)', fontSize: 'var(--text-xs)', fontWeight: 600 }}>→ {rel.relation_type}</span>
+                              <span style={{ color: 'var(--accent-primary)', fontSize: 'var(--type-secondary)', fontWeight: 600 }}>→ {rel.relation_type}</span>
                               <span style={{ color: 'var(--text-primary)', fontWeight: 500, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', maxWidth: '35%' }}>
                                 {rel.target.split(/[\\/]/).pop()?.replace('.md', '')}
                               </span>
@@ -701,7 +701,7 @@ export function LintModal({ isOpen, onClose }: LintModalProps) {
                 {/* ── Semantic Analysis Tab ── */}
                 {activeTab === 'semantic' && (
                   <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-4)' }}>
-                    <p style={{ color: 'var(--text-secondary)', fontSize: 'var(--text-sm)', margin: 0 }}>
+                    <p style={{ color: 'var(--text-secondary)', fontSize: 'var(--type-secondary)', margin: 0 }}>
                       {navigator.language.startsWith('zh')
                         ? '基于 Embedding 语义相似度分析：检测疑似重复笔记和隐藏关联。需先构建向量索引。'
                         : 'Embedding-based semantic analysis: detect near-duplicate notes and hidden connections. Requires vector index.'}
@@ -716,10 +716,10 @@ export function LintModal({ isOpen, onClose }: LintModalProps) {
                         }}>
                           <IconCheck size={28} />
                         </div>
-                        <div style={{ fontSize: 'var(--text-sm)', color: 'var(--text-secondary)' }}>
+                        <div style={{ fontSize: 'var(--type-secondary)', color: 'var(--text-secondary)' }}>
                           {navigator.language.startsWith('zh') ? '未发现语义异常' : 'No semantic issues found'}
                         </div>
-                        <div style={{ fontSize: 'var(--text-xs)', color: 'var(--text-tertiary)' }}>
+                        <div style={{ fontSize: 'var(--type-secondary)', color: 'var(--text-tertiary)' }}>
                           {navigator.language.startsWith('zh')
                             ? '如果尚未构建向量索引，请先在 Dashboard 中运行「构建向量索引」'
                             : 'If vector index is not built, run "Build Vector Index" in Dashboard first'}
@@ -730,11 +730,11 @@ export function LintModal({ isOpen, onClose }: LintModalProps) {
                         {/* Near Duplicates */}
                         {dupCount > 0 && (
                           <div>
-                            <h4 style={{ margin: '0 0 var(--space-3) 0', fontSize: 'var(--text-md)', fontWeight: 600, color: 'var(--text-primary)', display: 'flex', alignItems: 'center', gap: 'var(--space-2)' }}>
+                            <h4 style={{ margin: '0 0 var(--space-3) 0', fontSize: 'var(--type-body)', fontWeight: 600, color: 'var(--text-primary)', display: 'flex', alignItems: 'center', gap: 'var(--space-2)' }}>
                               <span style={{ color: 'var(--danger)', display: 'inline-flex' }} aria-hidden="true"><IconWarning size={13} /></span>
                               {navigator.language.startsWith('zh') ? `疑似重复 (${dupCount})` : `Near Duplicates (${dupCount})`}
                             </h4>
-                            <p style={{ fontSize: 'var(--text-xs)', color: 'var(--text-tertiary)', margin: '0 0 var(--space-3) 0' }}>
+                            <p style={{ fontSize: 'var(--type-secondary)', color: 'var(--text-tertiary)', margin: '0 0 var(--space-3) 0' }}>
                               {navigator.language.startsWith('zh')
                                 ? '这些笔记对的语义相似度 ≥ 92%，可能包含重复内容，建议检查是否需要合并。'
                                 : 'These note pairs have ≥ 92% semantic similarity and may contain duplicate content.'}
@@ -751,19 +751,19 @@ export function LintModal({ isOpen, onClose }: LintModalProps) {
                                 }}>
                                   <button
                                     onClick={() => handleOpenNote(item.file_path_a)}
-                                    style={{ border: 'none', background: 'none', padding: 0, color: 'var(--accent-primary)', fontWeight: 600, cursor: 'pointer', fontSize: 'var(--text-sm)', textAlign: 'left' }}
+                                    style={{ border: 'none', background: 'none', padding: 0, color: 'var(--accent-primary)', fontWeight: 600, cursor: 'pointer', fontSize: 'var(--type-secondary)', textAlign: 'left' }}
                                   >
                                     {item.title_a}
                                   </button>
                                   <span style={{
-                                    fontSize: 'var(--text-xs)', fontWeight: 700, color: 'var(--danger)',
+                                    fontSize: 'var(--type-secondary)', fontWeight: 600, color: 'var(--danger)',
                                     background: 'color-mix(in srgb, var(--danger) 12%, transparent)', padding: '2px 8px', borderRadius: '10px'
                                   }}>
                                     {Math.round(item.similarity * 100)}%
                                   </span>
                                   <button
                                     onClick={() => handleOpenNote(item.file_path_b)}
-                                    style={{ border: 'none', background: 'none', padding: 0, color: 'var(--accent-primary)', fontWeight: 600, cursor: 'pointer', fontSize: 'var(--text-sm)', textAlign: 'left' }}
+                                    style={{ border: 'none', background: 'none', padding: 0, color: 'var(--accent-primary)', fontWeight: 600, cursor: 'pointer', fontSize: 'var(--type-secondary)', textAlign: 'left' }}
                                   >
                                     {item.title_b}
                                   </button>
@@ -776,11 +776,11 @@ export function LintModal({ isOpen, onClose }: LintModalProps) {
                         {/* Hidden Connections */}
                         {hiddenCount > 0 && (
                           <div>
-                            <h4 style={{ margin: '0 0 var(--space-3) 0', fontSize: 'var(--text-md)', fontWeight: 600, color: 'var(--text-primary)', display: 'flex', alignItems: 'center', gap: 'var(--space-2)' }}>
+                            <h4 style={{ margin: '0 0 var(--space-3) 0', fontSize: 'var(--type-body)', fontWeight: 600, color: 'var(--text-primary)', display: 'flex', alignItems: 'center', gap: 'var(--space-2)' }}>
                               <span style={{ color: 'var(--sys-teal)', display: 'inline-flex' }} aria-hidden="true"><IconLink size={13} /></span>
                               {navigator.language.startsWith('zh') ? `隐藏关联 (${hiddenCount})` : `Hidden Connections (${hiddenCount})`}
                             </h4>
-                            <p style={{ fontSize: 'var(--text-xs)', color: 'var(--text-tertiary)', margin: '0 0 var(--space-3) 0' }}>
+                            <p style={{ fontSize: 'var(--type-secondary)', color: 'var(--text-tertiary)', margin: '0 0 var(--space-3) 0' }}>
                               {navigator.language.startsWith('zh')
                                 ? '这些笔记语义相似度 ≥ 75%，但没有任何 Wikilink 或关系连接。建议添加链接加强知识网络。'
                                 : 'These notes have ≥ 75% semantic similarity but no wikilinks or relations. Consider adding links.'}
@@ -797,19 +797,19 @@ export function LintModal({ isOpen, onClose }: LintModalProps) {
                                 }}>
                                   <button
                                     onClick={() => handleOpenNote(item.file_path_a)}
-                                    style={{ border: 'none', background: 'none', padding: 0, color: 'var(--accent-primary)', fontWeight: 600, cursor: 'pointer', fontSize: 'var(--text-sm)', textAlign: 'left' }}
+                                    style={{ border: 'none', background: 'none', padding: 0, color: 'var(--accent-primary)', fontWeight: 600, cursor: 'pointer', fontSize: 'var(--type-secondary)', textAlign: 'left' }}
                                   >
                                     {item.title_a}
                                   </button>
                                   <span style={{
-                                    fontSize: 'var(--text-xs)', fontWeight: 700, color: 'var(--sys-teal)',
+                                    fontSize: 'var(--type-secondary)', fontWeight: 600, color: 'var(--sys-teal)',
                                     background: 'color-mix(in srgb, var(--sys-teal) 12%, transparent)', padding: '2px 8px', borderRadius: '10px'
                                   }}>
                                     {Math.round(item.similarity * 100)}%
                                   </span>
                                   <button
                                     onClick={() => handleOpenNote(item.file_path_b)}
-                                    style={{ border: 'none', background: 'none', padding: 0, color: 'var(--accent-primary)', fontWeight: 600, cursor: 'pointer', fontSize: 'var(--text-sm)', textAlign: 'left' }}
+                                    style={{ border: 'none', background: 'none', padding: 0, color: 'var(--accent-primary)', fontWeight: 600, cursor: 'pointer', fontSize: 'var(--type-secondary)', textAlign: 'left' }}
                                   >
                                     {item.title_b}
                                   </button>

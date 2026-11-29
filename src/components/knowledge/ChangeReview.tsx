@@ -274,10 +274,10 @@ function ChangeSetActions({
   if (pending) {
     return (
       <div className="kc-card-actions">
-        <button className="kc-btn" disabled={acting || conflicted} onClick={onApprove}>
+        <button className="btn" disabled={acting || conflicted} onClick={onApprove}>
           {t('knowledge.action.approve')}
         </button>
-        <button className="kc-btn kc-btn-danger" disabled={acting} onClick={onReject}>
+        <button className="btn btn-danger-soft" disabled={acting} onClick={onReject}>
           {t('knowledge.action.reject')}
         </button>
         {conflicted && <p className="kc-warn">{t('knowledge.change.conflictBlocksApproval')}</p>}
@@ -299,20 +299,20 @@ function ChangeSetActions({
   return (
     <div className="kc-card-actions">
       {!confirmUndo && (
-        <button className="kc-btn" onClick={() => setConfirmUndo(true)}>
+        <button className="btn" onClick={() => setConfirmUndo(true)}>
           {t('knowledge.activity.undo')}
         </button>
       )}
       {confirmUndo && (
         <>
           <button
-            className="kc-btn kc-btn-danger"
+            className="btn btn-danger-soft"
             disabled={acting}
             onClick={() => onUndo(runId)}
           >
             {tf('knowledge.activity.undoConfirm', undoableEntries)}
           </button>
-          <button className="kc-btn" onClick={() => setConfirmUndo(false)}>
+          <button className="btn" onClick={() => setConfirmUndo(false)}>
             {t('knowledge.cancel')}
           </button>
         </>
@@ -382,7 +382,7 @@ function ChangeSetBody({
               {shortPath(op.path)}
             </span>
             {op.path && onOpenSource && (
-              <button className="kc-btn-quiet" onClick={() => onOpenSource(op.path as string)}>
+              <button className="btn btn-ghost" onClick={() => onOpenSource(op.path as string)}>
                 {t('knowledge.change.openFile')}
               </button>
             )}
@@ -514,7 +514,7 @@ export function ChangeReview({ onOpenSource }: { onOpenSource?: (path: string) =
           )}
           <div className="kc-card-actions">
             <button
-              className="kc-btn"
+              className="btn"
               aria-expanded={openId === cs.id}
               onClick={() => setOpenId(openId === cs.id ? null : cs.id)}
             >

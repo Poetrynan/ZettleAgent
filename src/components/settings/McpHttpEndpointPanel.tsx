@@ -27,7 +27,7 @@ import {
   type McpHttpStatus,
 } from '../../lib/tauri';
 
-const muted = { fontSize: 'var(--text-xs)', color: 'var(--text-tertiary)', lineHeight: 1.6 } as const;
+const muted = { fontSize: 'var(--type-secondary)', color: 'var(--text-tertiary)', lineHeight: 1.6 } as const;
 const mono = { fontFamily: 'var(--font-mono, monospace)', fontSize: 11 } as const;
 
 function formatTime(ms: number): string {
@@ -132,7 +132,7 @@ export function McpHttpEndpointPanel() {
       }}
     >
       <div>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 'var(--text-sm)', fontWeight: 600, marginBottom: 4 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 'var(--type-secondary)', fontWeight: 600, marginBottom: 4 }}>
           <IconNetwork size={14} /> {t('settings.mcpHttp.title')}
         </div>
         <div style={muted}>{t('settings.mcpHttp.desc')}</div>
@@ -140,7 +140,7 @@ export function McpHttpEndpointPanel() {
 
       {/* On/off and port */}
       <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-3)', flexWrap: 'wrap' }}>
-        <label style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 'var(--text-sm)', cursor: 'pointer' }}>
+        <label style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 'var(--type-secondary)', cursor: 'pointer' }}>
           <input
             type="checkbox"
             checked={status.enabled}
@@ -150,7 +150,7 @@ export function McpHttpEndpointPanel() {
           />
           {t('settings.mcpHttp.enable')}
         </label>
-        <label style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 'var(--text-sm)' }}>
+        <label style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 'var(--type-secondary)' }}>
           {t('settings.mcpHttp.port')}
           <input
             className="input"
@@ -185,7 +185,7 @@ export function McpHttpEndpointPanel() {
 
       {/* Clients */}
       <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-2)' }}>
-        <span style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 'var(--text-xs)', fontWeight: 600, color: 'var(--text-secondary)' }}>
+        <span style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 'var(--type-secondary)', fontWeight: 600, color: 'var(--text-secondary)' }}>
           <IconKey size={14} /> {t('settings.mcpHttp.clients')}
         </span>
 
@@ -208,7 +208,7 @@ export function McpHttpEndpointPanel() {
                 opacity: revoked ? 0.6 : 1,
               }}
             >
-              <span style={{ fontSize: 'var(--text-sm)', fontWeight: 600 }}>{client.name}</span>
+              <span style={{ fontSize: 'var(--type-secondary)', fontWeight: 600 }}>{client.name}</span>
               <code style={mono}>…{client.tokenHint}</code>
               {client.readOnly && <span className="badge">{t('settings.mcpHttp.readOnlyTag')}</span>}
               {revoked && <span className="badge">{t('settings.mcpHttp.revokedTag')}</span>}
@@ -251,7 +251,7 @@ export function McpHttpEndpointPanel() {
             maxLength={64}
             style={{ flex: 1, minWidth: 160 }}
           />
-          <label style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 'var(--text-xs)', cursor: 'pointer' }}>
+          <label style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 'var(--type-secondary)', cursor: 'pointer' }}>
             <input type="checkbox" checked={newReadOnly} disabled={busy} onChange={e => setNewReadOnly(e.target.checked)} />
             {t('settings.mcpHttp.readOnlyClient')}
           </label>
@@ -319,7 +319,7 @@ function TokenReveal({
         gap: 'var(--space-2)',
       }}
     >
-      <div style={{ fontSize: 'var(--text-xs)', fontWeight: 600 }}>{t('settings.mcpHttp.tokenOnce')}</div>
+      <div style={{ fontSize: 'var(--type-secondary)', fontWeight: 600 }}>{t('settings.mcpHttp.tokenOnce')}</div>
       {!running && <div style={muted}>{t('settings.mcpHttp.notRunningHint')}</div>}
       <CopyField label={t('settings.mcpHttp.token')} value={created.token} />
       <CopyField label={t('settings.mcpHttp.claudeCode')} value={created.claudeCodeCommand} />
@@ -336,7 +336,7 @@ function CopyField({ label, value, multiline }: { label: string; value: string; 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--space-2)' }}>
-        <span style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)' }}>{label}</span>
+        <span style={{ fontSize: 'var(--type-secondary)', color: 'var(--text-secondary)' }}>{label}</span>
         <button
           className="btn btn-sm btn-ghost"
           onClick={async () => {

@@ -90,8 +90,8 @@
   line-height: 1.3;
   color: #0f172a;
 }
-.text-node-markdown h1 { font-size: 18px; font-weight: 700; }
-.text-node-markdown h2 { font-size: 15px; font-weight: 700; }
+.text-node-markdown h1 { font-size: 18px; font-weight: 600; }
+.text-node-markdown h2 { font-size: 15px; font-weight: 600; }
 .text-node-markdown h3 { font-size: 14px; font-weight: 600; }
 .text-node-markdown h4,
 .text-node-markdown h5,
@@ -177,7 +177,7 @@
 }
 
 .text-node-markdown strong {
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .text-node-markdown del {
@@ -327,7 +327,7 @@
 
 .canvas-note-selector .modal-title {
   font-size: 15px;
-  font-weight: 700;
+  font-weight: 600;
   color: #1e293b;
   letter-spacing: -0.01em;
 }
@@ -493,7 +493,7 @@
 
 .canvas-empty-hint-title {
   font-size: var(--text-lg);
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-secondary);
 }
 
@@ -885,7 +885,7 @@
   gap: 6px;
   padding: 8px 12px 6px;
   font-size: 10px;
-  font-weight: 700;
+  font-weight: 600;
   text-transform: none;
   letter-spacing: 0;
   color: var(--accent-secondary);
@@ -944,7 +944,7 @@
 
 .note-node-lod-title {
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-primary);
   white-space: nowrap;
   overflow: hidden;

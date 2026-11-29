@@ -508,7 +508,7 @@ function NumberInputCard({
           }}>
             {f.icon}
           </span>
-          <span style={{ fontSize: 'var(--text-sm)', fontWeight: 600, color: 'var(--text-primary)' }}>
+          <span style={{ fontSize: 'var(--type-secondary)', fontWeight: 600, color: 'var(--text-primary)' }}>
             {isZh ? f.zh : f.en}
           </span>
           {isModified && (
@@ -560,7 +560,7 @@ function NumberInputCard({
               alignItems: 'center',
               justifyContent: 'center',
               fontSize: 16,
-              fontWeight: 'bold',
+              fontWeight: 600,
               borderRadius: 'var(--radius-sm)',
             }}
             type="button"
@@ -580,7 +580,7 @@ function NumberInputCard({
               color: 'var(--text-primary)',
               width: '100%',
               textAlign: 'center',
-              fontSize: 'var(--text-sm)',
+              fontSize: 'var(--type-secondary)',
               fontWeight: 600,
               outline: 'none',
               padding: 0,
@@ -601,7 +601,7 @@ function NumberInputCard({
               alignItems: 'center',
               justifyContent: 'center',
               fontSize: 16,
-              fontWeight: 'bold',
+              fontWeight: 600,
               borderRadius: 'var(--radius-sm)',
             }}
             type="button"
@@ -612,7 +612,7 @@ function NumberInputCard({
         
         {/* Formatted display value (e.g., "100 字符", "不过滤") */}
         <span style={{ 
-          fontSize: 'var(--text-xs)', 
+          fontSize: 'var(--type-secondary)', 
           color: 'var(--accent-primary)', 
           fontWeight: 600,
           minHeight: 18,
@@ -718,11 +718,11 @@ function OrganizeSettingsTab({ isZh }: { isZh: boolean }) {
     <div className="settings-tab-content">
       {/* Section Header */}
       <div style={{ marginTop: 24, marginBottom: 16 }}>
-        <h3 style={{ fontSize: 'var(--text-base)', fontWeight: 600, margin: 0, display: 'flex', alignItems: 'center', gap: 8, color: 'var(--text-primary)' }}>
+        <h3 style={{ fontSize: 'var(--type-body)', fontWeight: 600, margin: 0, display: 'flex', alignItems: 'center', gap: 8, color: 'var(--text-primary)' }}>
           <IconSliders size={18} />
           {isZh ? '智能整理参数' : 'Organize Parameters'}
         </h3>
-        <p style={{ fontSize: 'var(--text-xs)', color: 'var(--text-tertiary)', margin: '4px 0 0 0', lineHeight: 1.5 }}>
+        <p style={{ fontSize: 'var(--type-secondary)', color: 'var(--text-tertiary)', margin: '4px 0 0 0', lineHeight: 1.5 }}>
           {t('settings.organizeDesc')}
         </p>
       </div>
@@ -770,7 +770,7 @@ function OrganizeSettingsTab({ isZh }: { isZh: boolean }) {
             }}>
               <IconNote size={16} />
             </span>
-            <span style={{ fontSize: 'var(--text-sm)', fontWeight: 600, color: 'var(--text-primary)' }}>
+            <span style={{ fontSize: 'var(--type-secondary)', fontWeight: 600, color: 'var(--text-primary)' }}>
               {t('settings.includeJournals')}
             </span>
           </span>
@@ -796,7 +796,7 @@ function OrganizeSettingsTab({ isZh }: { isZh: boolean }) {
         <div>
           {hasUnsavedChanges && (
             <span style={{
-              fontSize: 'var(--text-xs)',
+              fontSize: 'var(--type-secondary)',
               color: 'var(--accent-primary)',
               fontWeight: 500,
               display: 'flex',
@@ -823,7 +823,7 @@ function OrganizeSettingsTab({ isZh }: { isZh: boolean }) {
             disabled={isDefault}
             aria-label={t('settings.resetDefaults')}
             style={{
-              fontSize: 'var(--text-xs)',
+              fontSize: 'var(--type-secondary)',
               color: isDefault ? 'var(--text-muted)' : 'var(--text-secondary)',
               cursor: isDefault ? 'not-allowed' : 'pointer',
               display: 'flex',
@@ -842,7 +842,7 @@ function OrganizeSettingsTab({ isZh }: { isZh: boolean }) {
             onClick={handleSave}
             disabled={!hasUnsavedChanges}
             style={{
-              fontSize: 'var(--text-xs)',
+              fontSize: 'var(--type-secondary)',
               fontWeight: 600,
               color: hasUnsavedChanges ? '#FFFFFF' : 'var(--text-muted)',
               background: hasUnsavedChanges ? 'var(--accent-primary)' : 'var(--bg-tertiary)',

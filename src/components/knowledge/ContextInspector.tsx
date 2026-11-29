@@ -189,14 +189,14 @@ function ContextItemCard({
 
       <div className="kc-item-actions">
         {item.locator && onOpenSource ? (
-          <button className="kc-btn kc-btn-quiet" onClick={() => onOpenSource(item.locator!)}>
+          <button className="btn btn-ghost" onClick={() => onOpenSource(item.locator!)}>
             {t('knowledge.context.openSource')}
           </button>
         ) : (
           !item.locator && <span className="kc-muted">{t('knowledge.context.noLocator')}</span>
         )}
         {item.evidenceIds.length > 0 && (
-          <button className="kc-btn kc-btn-quiet" onClick={onShowEvidence}>
+          <button className="btn btn-ghost" onClick={onShowEvidence}>
             {tf('knowledge.context.evidenceCount', item.evidenceIds.length)}
           </button>
         )}

@@ -117,6 +117,33 @@ async function buildPlan(container: HTMLElement) {
 }
 
 describe('CanvasPlanPanel', () => {
+  it('目标用分段选择：点选或方向键切换，生成计划时带上所选目标', async () => {
+    vi.mocked(createCanvasPlan).mockResolvedValue(plan());
+    const { container } = renderPanel();
+
+    // 不再是原生 <select>（其下拉列表由系统绘制，样式跟不上主题）。
+    expect(container.querySelector('select')).toBeNull();
+    const group = screen.getByRole('radiogroup', { name: '目标' });
+    expect(screen.getAllByRole('radio')).toHaveLength(4);
+    expect(screen.getByRole('radio', { name: '解释一篇笔记' })).toHaveAttribute('aria-checked', 'true');
+
+    fireEvent.click(screen.getByRole('radio', { name: '对比多篇笔记' }));
+    expect(screen.getByRole('radio', { name: '对比多篇笔记' })).toHaveAttribute('aria-checked', 'true');
+    expect(screen.getByRole('radio', { name: '解释一篇笔记' })).toHaveAttribute('aria-checked', 'false');
+
+    // 方向键在四项间循环。
+    fireEvent.keyDown(group, { key: 'ArrowRight' });
+    expect(screen.getByRole('radio', { name: '追溯推理链' })).toHaveAttribute('aria-checked', 'true');
+    fireEvent.keyDown(group, { key: 'ArrowRight' });
+    fireEvent.keyDown(group, { key: 'ArrowRight' });
+    expect(screen.getByRole('radio', { name: '解释一篇笔记' })).toHaveAttribute('aria-checked', 'true');
+    fireEvent.keyDown(group, { key: 'ArrowLeft' });
+    expect(screen.getByRole('radio', { name: '把相关笔记分堆' })).toHaveAttribute('aria-checked', 'true');
+
+    await buildPlan(container);
+    expect(vi.mocked(createCanvasPlan).mock.calls[0][0]).toMatchObject({ goalType: 'cluster' });
+  });
+
   it('默认只勾选高置信度提议，低置信度那条保持未勾选', async () => {
     vi.mocked(createCanvasPlan).mockResolvedValue(plan());
     const { container } = renderPanel();

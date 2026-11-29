@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { activateOnKey } from '../../lib/a11y';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import remarkMath from 'remark-math';
@@ -155,7 +156,7 @@ export function MermaidRenderer({ content }: MermaidRendererProps) {
     return (
       <div style={{
         color: 'var(--danger, #dc2626)',
-        fontSize: '14px',
+        fontSize: 'var(--type-body)',
         padding: '0.5rem',
         background: 'var(--danger-bg, rgba(220,38,38,0.1))',
         borderRadius: 'var(--radius-md)',
@@ -378,7 +379,7 @@ export function MarkdownRenderer({ content, className = 'markdown-content' }: Ma
                   }}>
                     <div className="md-callout-title" style={{
                       display: 'flex', alignItems: 'center', gap: 'var(--space-2)',
-                      fontWeight: 600, fontSize: 'var(--text-sm)', color,
+                      fontWeight: 600, fontSize: 'var(--type-secondary)', color,
                       marginBottom: (firstPText || restChildren.length > 0) ? 'var(--space-1)' : 0,
                     }}>
                       <span style={{ display: 'inline-flex' }} aria-hidden="true">{icon}</span> {calloutTitle}
@@ -540,7 +541,7 @@ function processText(
       // Non-image embed: render as a styled embed link
       const displayName = target.replace(/\.md$/i, '').split('/').pop() || target;
       return (
-        <span
+        <span role="link" tabIndex={0} onKeyDown={activateOnKey}
           key={i}
           className="wikilink embed-link"
           title={`Embedded: ${target}`}
@@ -555,7 +556,7 @@ function processText(
     const wikilinkMatch = part.match(/^\[\[([^\]]+)\]\]$/);
     if (wikilinkMatch) {
       return (
-        <span
+        <span role="link" tabIndex={0} onKeyDown={activateOnKey}
           key={i}
           className="wikilink"
           title={wikilinkMatch[1]}

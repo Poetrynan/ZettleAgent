@@ -132,7 +132,7 @@ export function ProgressPanel({
           display: 'flex',
           alignItems: 'center',
           gap: 'var(--space-2)',
-          fontSize: 'var(--text-xs)',
+          fontSize: 'var(--type-secondary)',
           fontWeight: 600,
           color: 'var(--text-primary)',
           fontFamily: 'var(--font-mono, monospace)',
@@ -167,9 +167,9 @@ export function ProgressPanel({
         {/* Percentage badge */}
         <div
           style={{
-            fontSize: '13px',
+            fontSize: 'var(--type-body)',
             fontFamily: 'var(--font-mono, monospace)',
-            fontWeight: 700,
+            fontWeight: 600,
             color: isComplete ? 'var(--success)' : accentColor,
             background: isComplete
               ? 'color-mix(in srgb, var(--success) 8%, transparent)'
@@ -272,7 +272,7 @@ export function ProgressPanel({
             display: 'flex',
             alignItems: 'center',
             gap: 6,
-            fontSize: '11px',
+            fontSize: 'var(--type-secondary)',
             color: 'var(--text-tertiary)',
             overflow: 'hidden',
             textOverflow: 'ellipsis',
@@ -289,7 +289,7 @@ export function ProgressPanel({
           </div>
           {stageDescription && (
             <div style={{
-              fontSize: '10px',
+              fontSize: 'var(--type-caption)',
               color: 'var(--text-quaternary, var(--text-tertiary))',
               lineHeight: 1.4,
               paddingLeft: stageIcon ? 17 : 0,
@@ -306,7 +306,7 @@ export function ProgressPanel({
         <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-2)', flexShrink: 0 }}>
           {!indeterminate && total > 0 && (
             <span style={{
-              fontSize: '10px',
+              fontSize: 'var(--type-caption)',
               fontFamily: 'var(--font-mono, monospace)',
               color: 'var(--text-quaternary, var(--text-tertiary))',
               letterSpacing: '0.02em',
@@ -321,7 +321,7 @@ export function ProgressPanel({
               aria-label={cancelLabel}
               style={{
                 color: 'var(--danger)',
-                fontSize: '11px',
+                fontSize: 'var(--type-secondary)',
                 fontWeight: 500,
                 padding: '3px 12px',
                 height: 'auto',

@@ -155,7 +155,7 @@ function InboxCard({
     return (
       <button
         key={code}
-        className={`kc-btn ${primary ? 'kc-btn-primary' : ''} ${danger ? 'kc-btn-danger' : ''}`}
+        className={`btn ${primary ? 'btn-primary' : ''} ${danger ? 'btn-danger-soft' : ''}`}
         disabled={busy}
         onClick={() => (run ? void onAct(item.id, run) : jump())}
       >

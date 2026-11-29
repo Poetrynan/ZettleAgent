@@ -4,6 +4,7 @@
  * 独立于工具栏，手绘/擦除模式下不会被禁用。
  * 包含：缩放 +/-、当前缩放百分比、适配视图、重置缩放、缩放到选中
  */
+import { activateOnKey } from '../../lib/a11y';
 import { type ReactFlowInstance, type Node } from '@xyflow/react';
 
 interface CanvasControlsProps {
@@ -60,7 +61,7 @@ export function CanvasControls({ reactFlowInstance, zoom, lang, nodes = [] }: Ca
         </svg>
       </button>
 
-      <span className="canvas-controls-zoom" onClick={handleFitView} data-tooltip={isZh ? '适配视图' : 'Fit View'}>
+      <span role="button" tabIndex={0} onKeyDown={activateOnKey} className="canvas-controls-zoom" onClick={handleFitView} data-tooltip={isZh ? '适配视图' : 'Fit View'}>
         {zoomPercent}%
       </span>
 

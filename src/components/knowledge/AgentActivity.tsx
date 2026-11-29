@@ -124,7 +124,7 @@ export function AgentActivity({ onOpenFile }: { onOpenFile?: (path: string) => v
                 <li className="kc-path" key={p} title={p}>
                   {fileName(p)}
                   {onOpenFile && (
-                    <button className="kc-btn-quiet" onClick={() => onOpenFile(p)}>
+                    <button className="btn btn-ghost" onClick={() => onOpenFile(p)}>
                       {t('knowledge.activity.openFile')}
                     </button>
                   )}
@@ -135,27 +135,27 @@ export function AgentActivity({ onOpenFile }: { onOpenFile?: (path: string) => v
 
           <div className="kc-card-actions">
             <button
-              className="kc-btn"
+              className="btn"
               aria-expanded={openRun === run.run_id}
               onClick={() => setOpenRun(openRun === run.run_id ? null : run.run_id)}
             >
               {t('knowledge.activity.auditTrail')}
             </button>
             {!run.undone && confirming !== run.run_id && (
-              <button className="kc-btn" onClick={() => setConfirming(run.run_id)}>
+              <button className="btn" onClick={() => setConfirming(run.run_id)}>
                 {t('knowledge.activity.undo')}
               </button>
             )}
             {!run.undone && confirming === run.run_id && (
               <>
                 <button
-                  className="kc-btn kc-btn-danger"
+                  className="btn btn-danger-soft"
                   disabled={undoing === run.run_id}
                   onClick={() => void undo(run)}
                 >
                   {tf('knowledge.activity.undoConfirm', run.change_count)}
                 </button>
-                <button className="kc-btn" onClick={() => setConfirming(null)}>
+                <button className="btn" onClick={() => setConfirming(null)}>
                   {t('knowledge.cancel')}
                 </button>
               </>

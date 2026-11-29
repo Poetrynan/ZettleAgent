@@ -1,5 +1,6 @@
 import { createContext, useContext, useState, useRef, ReactNode, useCallback } from 'react';
 import { Lang, setLang as setLangInLib } from '../lib/i18n';
+import { sanitizeErrorMessage } from '../lib/userErrors';
 
 export type View = 'note' | 'dashboard' | 'settings' | 'graph' | 'canvas' | 'bases' | 'calendar' | 'review' | 'knowledge';
 
@@ -280,7 +281,11 @@ export function BaseProvider({ children }: { children: ReactNode }) {
     setState((s) => ({ ...s, schedulerProgressInfo: info }));
   }, []);
 
-  const showToast = useCallback((message: string, type: 'success' | 'error' | 'info' = 'success') => {
+  const showToast = useCallback((rawMessage: string, type: 'success' | 'error' | 'info' = 'success') => {
+    // Every error toast passes through here, so a call site that still hands
+    // over a raw backend error (JSON, HTTP status, OS code) cannot show it to
+    // the user: it becomes plain language, and the raw text is logged.
+    const message = type === 'error' ? sanitizeErrorMessage(rawMessage) : rawMessage;
     setState((s) => ({ ...s, toast: { message, type } }));
     setTimeout(() => {
       setState((s) => {

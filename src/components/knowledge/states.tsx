@@ -89,7 +89,7 @@ export function KcEmpty({
       <div className="kc-empty-title">{title}</div>
       {hint && <div className="kc-empty-hint">{hint}</div>}
       {action && (
-        <button className="kc-btn" onClick={action.onClick}>
+        <button className="btn" onClick={action.onClick}>
           {action.label}
         </button>
       )}
@@ -111,7 +111,7 @@ export function KcFailed({ error, onRetry }: { error: string; onRetry: () => voi
         <summary>{t('knowledge.advanced')}</summary>
         <pre className="kc-pre">{error}</pre>
       </details>
-      <button className="kc-btn" onClick={onRetry}>
+      <button className="btn" onClick={onRetry}>
         {t('knowledge.retry')}
       </button>
     </div>

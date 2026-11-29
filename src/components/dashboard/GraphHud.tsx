@@ -1,4 +1,5 @@
 import { RefObject, useState, useRef, useEffect, useCallback } from 'react';
+import { activateOnKey } from '../../lib/a11y';
 import { GraphData, chatWithLlm } from '../../lib/tauri';
 import { t } from '../../lib/i18n';
 
@@ -336,7 +337,7 @@ In under 30 words, provide: Macro Theme | Hub: Top hubs | Suggestion: network ev
       {/* Standalone Folder Picker (top-right) */}
       {state.vaultPaths && state.vaultPaths.length > 1 && (
         <div className="kg-hud kg-folder-picker-wrap">
-          <div
+          <div role="button" tabIndex={0} onKeyDown={activateOnKey}
             ref={folderBtnRef}
             className={`kg-folder-picker-btn ${showFolderPicker ? 'active' : ''}`}
             onClick={(e) => { e.stopPropagation(); setShowFolderPicker(p => !p); }}
@@ -348,7 +349,7 @@ In under 30 words, provide: Macro Theme | Hub: Top hubs | Suggestion: network ev
           </div>
 
           {showFolderPicker && (
-            <div
+            <div role="button" tabIndex={0} onKeyDown={activateOnKey}
               ref={folderPickerRef}
               className="kg-folder-picker-dropdown"
               onClick={(e) => e.stopPropagation()}
@@ -444,7 +445,7 @@ In under 30 words, provide: Macro Theme | Hub: Top hubs | Suggestion: network ev
 
       {/* Main HUD Controls (Upgraded Island Bar Layout) */}
       <div className={`kg-hud kg-bottom-panel ${hudCollapsed ? 'kg-bottom-panel--collapsed' : ''}`}>
-        <div
+        <div role="button" tabIndex={0} onKeyDown={activateOnKey}
           className="kg-hud-toggle"
           onClick={() => setHudCollapsed(prev => !prev)}
         >
@@ -584,7 +585,7 @@ In under 30 words, provide: Macro Theme | Hub: Top hubs | Suggestion: network ev
               </button>
 
               {/* Settings Trigger Icon */}
-              <div
+              <div role="button" tabIndex={0} onKeyDown={activateOnKey}
                 ref={settingsBtnRef}
                 className={`kg-settings-trigger ${showSettings ? 'active' : ''}`}
                 onClick={() => setShowSettings(p => !p)}
@@ -718,13 +719,13 @@ In under 30 words, provide: Macro Theme | Hub: Top hubs | Suggestion: network ev
                   <div className="kg-settings-section">
                     <div className="kg-settings-section-label">{isZh ? '孤立节点' : 'Orphans'}</div>
                     <div className="kg-panel-items" style={{ gap: 6 }}>
-                      <div
+                      <div role="button" tabIndex={0} onKeyDown={activateOnKey}
                         className={`kg-chip kg-settings-chip ${!hideOrphans ? 'active kg-chip-active-info' : ''}`}
                         onClick={() => handleFilterSwitch(() => setHideOrphans(false))}
                       >
                         {isZh ? '显示' : 'Show'}
                       </div>
-                      <div
+                      <div role="button" tabIndex={0} onKeyDown={activateOnKey}
                         className={`kg-chip kg-settings-chip ${hideOrphans ? 'active kg-chip-active-danger' : ''}`}
                         onClick={() => handleFilterSwitch(() => setHideOrphans(true))}
                       >
@@ -885,7 +886,7 @@ In under 30 words, provide: Macro Theme | Hub: Top hubs | Suggestion: network ev
           </svg>
         </button>
         {showHelp && (
-          <div
+          <div role="button" tabIndex={0} onKeyDown={activateOnKey}
             className="kg-help-popover"
             onClick={(e) => e.stopPropagation()}
             onMouseDown={(e) => e.stopPropagation()}

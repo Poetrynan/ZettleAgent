@@ -1,4 +1,5 @@
 import type { ChatSession } from '../../lib/tauri';
+import { activateOnKey } from '../../lib/a11y';
 import { t } from '../../lib/i18n';
 import { IconRobot, IconSearch } from '../icons';
 
@@ -42,7 +43,7 @@ export function SessionListPanel({
       ) : (
         <div className="session-list-items">
           {sessions.map(s => (
-            <div
+            <div role="button" tabIndex={0} onKeyDown={activateOnKey}
               key={s.id}
               className={`session-item-v2 ${s.id === sessionId ? 'active' : ''}`}
               onClick={() => onLoadSession(s.id)}

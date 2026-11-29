@@ -121,7 +121,7 @@ export function RerankSettingsSection() {
       <h2 style={sectionTitle}>
         <IconSearch size={18} /> {t('settings.rerank.title')}
       </h2>
-      <div style={{ fontSize: 'var(--text-xs)', color: 'var(--text-tertiary)', marginBottom: 'var(--space-3)', lineHeight: 1.6 }}>
+      <div style={{ fontSize: 'var(--type-secondary)', color: 'var(--text-tertiary)', marginBottom: 'var(--space-3)', lineHeight: 1.6 }}>
         {t('settings.rerank.desc')}
       </div>
 
@@ -137,7 +137,7 @@ export function RerankSettingsSection() {
             borderRadius: 'var(--radius-md)',
             background: 'var(--warning-bg, rgba(255,180,0,0.12))',
             color: 'var(--warning, #b26a00)',
-            fontSize: 'var(--text-xs)',
+            fontSize: 'var(--type-secondary)',
             lineHeight: 1.5,
             marginBottom: 'var(--space-3)',
           }}
@@ -175,8 +175,8 @@ export function RerankSettingsSection() {
                 {active && <IconCheck size={14} />}
               </span>
               <span style={{ minWidth: 0 }}>
-                <span style={{ display: 'block', fontSize: 'var(--text-sm)', fontWeight: 600 }}>{t(m.labelKey)}</span>
-                <span style={{ display: 'block', fontSize: 'var(--text-xs)', color: 'var(--text-tertiary)', marginTop: 2, lineHeight: 1.5 }}>
+                <span style={{ display: 'block', fontSize: 'var(--type-secondary)', fontWeight: 600 }}>{t(m.labelKey)}</span>
+                <span style={{ display: 'block', fontSize: 'var(--type-secondary)', color: 'var(--text-tertiary)', marginTop: 2, lineHeight: 1.5 }}>
                   {t(m.descKey)}
                 </span>
               </span>
@@ -186,12 +186,12 @@ export function RerankSettingsSection() {
       </div>
 
       {savedFlash && (
-        <div style={{ fontSize: 'var(--text-xs)', color: 'var(--success, #22c55e)', marginTop: 'var(--space-2)' }}>
+        <div style={{ fontSize: 'var(--type-secondary)', color: 'var(--success, #22c55e)', marginTop: 'var(--space-2)' }}>
           {t('settings.rerank.saved')}
         </div>
       )}
       {error && (
-        <div style={{ fontSize: 'var(--text-xs)', color: 'var(--danger)', marginTop: 'var(--space-2)' }}>{error}</div>
+        <div style={{ fontSize: 'var(--type-secondary)', color: 'var(--danger)', marginTop: 'var(--space-2)' }}>{error}</div>
       )}
 
       {/* Tier 2 needs a model; only offer the download when Tier 2 is chosen. */}
@@ -204,7 +204,7 @@ export function RerankSettingsSection() {
           className="btn btn-sm btn-ghost"
           onClick={() => setAdvancedOpen(v => !v)}
           aria-expanded={advancedOpen}
-          style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 'var(--text-xs)', color: 'var(--text-secondary)' }}
+          style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 'var(--type-secondary)', color: 'var(--text-secondary)' }}
         >
           {advancedOpen ? <IconChevronDown size={14} /> : <IconChevronRight size={14} />}
           <IconSliders size={14} />
@@ -277,8 +277,8 @@ function KnobRow({
       borderRadius: 'var(--radius-md)',
     }}>
       <div style={{ flex: 1, minWidth: 0 }}>
-        <label htmlFor={testId} style={{ display: 'block', fontSize: 'var(--text-sm)', fontWeight: 600 }}>{label}</label>
-        <span style={{ display: 'block', fontSize: 'var(--text-xs)', color: 'var(--text-tertiary)', marginTop: 2, lineHeight: 1.5 }}>
+        <label htmlFor={testId} style={{ display: 'block', fontSize: 'var(--type-secondary)', fontWeight: 600 }}>{label}</label>
+        <span style={{ display: 'block', fontSize: 'var(--type-secondary)', color: 'var(--text-tertiary)', marginTop: 2, lineHeight: 1.5 }}>
           {description}
         </span>
         <span style={{ display: 'block', fontSize: 10, color: 'var(--text-muted)', fontFamily: 'var(--font-mono, monospace)', marginTop: 4 }}>
@@ -380,18 +380,18 @@ function CrossEncoderModelCard() {
       flexDirection: 'column',
       gap: 'var(--space-2)',
     }}>
-      <div style={{ fontSize: 'var(--text-sm)', fontWeight: 600 }}>
+      <div style={{ fontSize: 'var(--type-secondary)', fontWeight: 600 }}>
         {t('settings.rerank.model.title')}
       </div>
 
       {/* Size / language / licence, stated up front — 288 MB is not a surprise
           a user should discover from their network meter. */}
-      <div style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)', fontFamily: 'var(--font-mono, monospace)', lineHeight: 1.5 }}>
+      <div style={{ fontSize: 'var(--type-secondary)', color: 'var(--text-secondary)', fontFamily: 'var(--font-mono, monospace)', lineHeight: 1.5 }}>
         {t('settings.rerank.model.facts')}
       </div>
 
       {/* The reassurance that makes skipping the download a real option. */}
-      <div style={{ fontSize: 'var(--text-xs)', color: 'var(--text-tertiary)', lineHeight: 1.5 }}>
+      <div style={{ fontSize: 'var(--type-secondary)', color: 'var(--text-tertiary)', lineHeight: 1.5 }}>
         {t('settings.rerank.model.fallback')}
       </div>
 
@@ -408,12 +408,12 @@ function CrossEncoderModelCard() {
             : (<><IconDownload size={14} /> {t('settings.rerank.model.download')}</>)}
         </button>
         {state === 'ready' && (
-          <span style={{ fontSize: 'var(--text-xs)', color: 'var(--success, #22c55e)', display: 'flex', alignItems: 'center', gap: 4 }}>
+          <span style={{ fontSize: 'var(--type-secondary)', color: 'var(--success, #22c55e)', display: 'flex', alignItems: 'center', gap: 4 }}>
             <IconCheck size={14} /> {t('settings.rerank.model.ready')}
           </span>
         )}
         {state === 'failed' && (
-          <span style={{ fontSize: 'var(--text-xs)', color: 'var(--warning, #d97706)', display: 'flex', alignItems: 'center', gap: 4 }}>
+          <span style={{ fontSize: 'var(--type-secondary)', color: 'var(--warning, #d97706)', display: 'flex', alignItems: 'center', gap: 4 }}>
             <IconWarning size={14} /> {t('settings.rerank.model.failed')}
           </span>
         )}

@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { activateOnKey } from '../../lib/a11y';
 import { useApp } from '../../contexts/AppContext';
 import { DirTreeNode } from '../../lib/tauri';
 import { IconFolder, IconFolderOpen, IconFile } from '../icons';
@@ -73,7 +74,7 @@ export function SidebarBookmarksPanel({
     if (node.is_dir) {
       return (
         <div key={node.path} style={{ display: 'flex', flexDirection: 'column' }}>
-          <div
+          <div role="button" tabIndex={0} onKeyDown={activateOnKey}
             className="tree-item"
             onClick={() => expandFolder(node.path)}
             onContextMenu={(e) => {
@@ -111,7 +112,7 @@ export function SidebarBookmarksPanel({
 
     const active = state.currentFile === node.path;
     return (
-      <div
+      <div role="button" tabIndex={0} onKeyDown={activateOnKey}
         key={node.path}
         className={`tree-item ${active ? 'active' : ''}`}
         onClick={() => {

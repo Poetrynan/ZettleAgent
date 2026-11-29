@@ -62,6 +62,17 @@ export default defineConfig(async () => ({
     },
   },
 
+  // Dev only: pre-bundle dependencies that are imported *only from Web Workers*.
+  // Vite's startup scan does not crawl worker entries, so these were discovered
+  // the first time a worker started (opening the graph, the first embedding or
+  // rerank run). Vite then re-optimized on the spot and forced a full page
+  // reload, which looked like the app freezing and refreshing itself.
+  // - d3-force-3d: components/dashboard/forceWorker.ts (graph layout)
+  // - @huggingface/transformers: lib/embeddings.worker.ts, lib/reranker.worker.ts
+  optimizeDeps: {
+    include: ["d3-force-3d", "@huggingface/transformers"],
+  },
+
   // Vite options tailored for Tauri development and only applied in `tauri dev` or `tauri build`
   //
   // 1. prevent Vite from obscuring rust errors

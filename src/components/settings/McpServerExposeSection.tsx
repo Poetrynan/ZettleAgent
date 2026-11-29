@@ -75,12 +75,12 @@ export function McpServerExposeSection() {
         <IconPlug size={18} /> {t('settings.mcpServer.title')}
       </h2>
 
-      <div style={{ fontSize: 'var(--text-xs)', color: 'var(--text-tertiary)', marginBottom: 'var(--space-3)', lineHeight: 1.6 }}>
+      <div style={{ fontSize: 'var(--type-secondary)', color: 'var(--text-tertiary)', marginBottom: 'var(--space-3)', lineHeight: 1.6 }}>
         {t('settings.mcpServer.desc')}
       </div>
 
       {available === false && (
-        <div style={{ fontSize: 'var(--text-sm)', color: 'var(--text-tertiary)' }}>
+        <div style={{ fontSize: 'var(--type-secondary)', color: 'var(--text-tertiary)' }}>
           {t('settings.mcpServer.unavailable')}
         </div>
       )}
@@ -102,11 +102,11 @@ export function McpServerExposeSection() {
           >
             <span
               className="badge"
-              style={{ flexShrink: 0, fontSize: 10, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.5px' }}
+              style={{ flexShrink: 0, fontSize: 10, fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.5px' }}
             >
               {t('settings.mcpServer.readOnlyBadge')}
             </span>
-            <span style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
+            <span style={{ fontSize: 'var(--type-secondary)', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
               {t('settings.mcpServer.readOnlyNote')}
             </span>
           </div>
@@ -124,12 +124,12 @@ export function McpServerExposeSection() {
               {copyState === 'copied' ? t('settings.mcpServer.copied') : t('settings.mcpServer.copyConfig')}
             </button>
             {copyState === 'failed' && (
-              <span style={{ fontSize: 'var(--text-xs)', color: 'var(--danger)' }}>
+              <span style={{ fontSize: 'var(--type-secondary)', color: 'var(--danger)' }}>
                 {t('settings.mcpServer.copyFailed')}
               </span>
             )}
             {!dbPath && (
-              <span style={{ fontSize: 'var(--text-xs)', color: 'var(--text-tertiary)' }}>
+              <span style={{ fontSize: 'var(--type-secondary)', color: 'var(--text-tertiary)' }}>
                 {t('settings.mcpServer.noDbPath')}
               </span>
             )}
@@ -147,7 +147,7 @@ export function McpServerExposeSection() {
               gap: 'var(--space-3)',
             }}>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--space-2)' }}>
-                <span style={{ fontSize: 'var(--text-sm)', fontWeight: 600 }}>
+                <span style={{ fontSize: 'var(--type-secondary)', fontWeight: 600 }}>
                   {t('settings.mcpServer.capabilities')}
                 </span>
                 <span style={{ fontSize: 10, color: 'var(--text-tertiary)', fontFamily: 'var(--font-mono, monospace)' }}>
@@ -185,7 +185,7 @@ function CapabilityRow({ icon, label, items }: { icon: React.ReactNode; label: s
   if (items.length === 0) return null;
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-2)' }}>
-      <span style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 'var(--text-xs)', fontWeight: 600, color: 'var(--text-secondary)' }}>
+      <span style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 'var(--type-secondary)', fontWeight: 600, color: 'var(--text-secondary)' }}>
         {icon} {label}
       </span>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>

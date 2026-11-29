@@ -1,14 +1,15 @@
 import React, { useEffect, useState, useCallback } from 'react';
+import { activateOnKey } from '../../lib/a11y';
 import {
   researchAction,
   type ResearchProject,
 } from '../../lib/research';
 import { SourceViewer } from './SourceViewer';
+import { IconClose } from '../icons';
 import {
   IconFile,
   IconCheck,
   IconWarning,
-  IconLoader,
   IconSearch,
   IconEdit,
   IconDownload,
@@ -181,7 +182,7 @@ export function ResearchWorkspace({
   });
 
   return (
-    <div className="research-workspace">
+    <div className={`research-workspace${filteredProjects.length === 0 ? ' research-workspace-empty' : ''}`}>
       {/* Sidebar: Projects List */}
       <aside className="research-sidebar">
         <div className="research-sidebar-header">
@@ -196,7 +197,7 @@ export function ResearchWorkspace({
           </div>
           <button
             type="button"
-            className="kc-btn kc-btn-primary kc-btn-sm"
+            className="btn btn-primary btn-sm"
             onClick={() => setIsCreating(true)}
           >
             + 新建项目
@@ -220,19 +221,8 @@ export function ResearchWorkspace({
         </div>
 
         <div className="research-projects-list">
-          {loading && projects.length === 0 && (
-            <div className="kc-loading-box">
-              <IconLoader size={16} />
-              <span>加载研究项目…</span>
-            </div>
-          )}
-
-          {!loading && filteredProjects.length === 0 && (
-            <div className="kc-empty-box">暂无匹配的研究项目</div>
-          )}
-
           {filteredProjects.map(proj => (
-            <div
+            <div role="button" tabIndex={0} onKeyDown={activateOnKey}
               key={proj.id}
               className={`research-project-card ${selectedProjectId === proj.id ? 'active' : ''}`}
               onClick={() => setSelectedProjectId(proj.id)}
@@ -270,7 +260,12 @@ export function ResearchWorkspace({
           </div>
         )}
 
-        {!selectedProject ? (
+        {filteredProjects.length === 0 ? (
+          <div className="research-placeholder" role="status">
+            <IconFile size={24} />
+            <p>{loading ? '加载研究项目…' : error ? '无法加载研究项目' : projects.length === 0 ? '还没有研究项目' : '暂无匹配的研究项目'}</p>
+          </div>
+        ) : !selectedProject ? (
           <div className="research-placeholder">
             <IconFile size={36} />
             <p>请选择一个左侧研究项目查看详情，或新建一个项目以持续保存核心课题。</p>
@@ -292,7 +287,7 @@ export function ResearchWorkspace({
               <div className="research-action-buttons">
                 <button
                   type="button"
-                  className="kc-btn kc-btn-primary"
+                  className="btn btn-primary"
                   onClick={handleResumeInChat}
                   title="携带研究问题与资料进入对话继续推导"
                 >
@@ -302,7 +297,7 @@ export function ResearchWorkspace({
 
                 <button
                   type="button"
-                  className="kc-btn kc-btn-ghost"
+                  className="btn btn-ghost"
                   onClick={handleExportBundle}
                   title="导出研究项目、主张与原件资料清单"
                 >
@@ -314,7 +309,7 @@ export function ResearchWorkspace({
                   {selectedProject.status !== 'active' && (
                     <button
                       type="button"
-                      className="kc-btn kc-btn-sm"
+                      className="btn btn-sm"
                       onClick={() => handleUpdateStatus('active')}
                     >
                       设为进行中
@@ -323,7 +318,7 @@ export function ResearchWorkspace({
                   {selectedProject.status !== 'paused' && (
                     <button
                       type="button"
-                      className="kc-btn kc-btn-sm"
+                      className="btn btn-sm"
                       onClick={() => handleUpdateStatus('paused')}
                     >
                       暂停项目
@@ -332,7 +327,7 @@ export function ResearchWorkspace({
                   {selectedProject.status !== 'completed' && (
                     <button
                       type="button"
-                      className="kc-btn kc-btn-sm"
+                      className="btn btn-sm"
                       onClick={() => handleUpdateStatus('completed')}
                     >
                       标记已完成
@@ -393,7 +388,7 @@ export function ResearchWorkspace({
                         <div className="research-source-ops">
                           <button
                             type="button"
-                            className="kc-btn kc-btn-xs"
+                            className="btn btn-sm"
                             onClick={() => setActiveSourcePath(sp)}
                             title="精准核验/查看片段"
                           >
@@ -402,7 +397,7 @@ export function ResearchWorkspace({
                           {onOpenFile && (
                             <button
                               type="button"
-                              className="kc-btn kc-btn-xs kc-btn-ghost"
+                              className="btn btn-sm btn-ghost"
                               onClick={() => onOpenFile(sp)}
                               title="在编辑器打开"
                             >
@@ -428,10 +423,11 @@ export function ResearchWorkspace({
               <h3>新建持久化研究项目</h3>
               <button
                 type="button"
-                className="kc-btn kc-btn-icon"
+                className="btn btn-icon-sm"
                 onClick={() => setIsCreating(false)}
+                aria-label="关闭 / Close"
               >
-                ✕
+                <IconClose size={14} />
               </button>
             </header>
             <form onSubmit={handleCreateProject}>
@@ -476,14 +472,14 @@ export function ResearchWorkspace({
               <footer className="kc-modal-footer">
                 <button
                   type="button"
-                  className="kc-btn"
+                  className="btn"
                   onClick={() => setIsCreating(false)}
                 >
                   取消
                 </button>
                 <button
                   type="submit"
-                  className="kc-btn kc-btn-primary"
+                  className="btn btn-primary"
                   disabled={submitting}
                 >
                   {submitting ? '创建中…' : '创建项目'}

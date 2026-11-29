@@ -1,0 +1,162 @@
+/* ── Quiet layer (redesign phase 1) ─────────────────────────────────
+ * The palette lives in theme-tokens.css. This file holds the few rules that
+ * tokens alone cannot reach, because the component CSS hard-codes them:
+ *
+ *   1. Flat surfaces — page cards that still set their own shadow or glow.
+ *   2. Type — page / section titles and big numbers sized as one scale.
+ *   3. Toggles in dark mode — the "on" track is near-white there, so the
+ *      knob turns dark instead of staying white on white.
+ *
+ * Component stylesheets are loaded lazily, i.e. AFTER this file, so these
+ * rules win by specificity (a :root prefix), not by order; `!important` only
+ * where the rule being overridden already uses it.
+ *
+ * Canvas node cards keep their shadows on purpose: on a drawing surface,
+ * depth tells overlapping objects apart.
+ * ─────────────────────────────────────────────────────────────────── */
+
+/* 1. Flat surfaces ---------------------------------------------------- */
+
+:root .agent-status-card,
+:root .agent-status-card.running,
+:root .kc-sync-card,
+:root .kc-card,
+:root .diff-approval-card,
+:root .quick-action-bar .btn,
+:root .gap-ai-streaming,
+:root .agent-auto-card,
+:root[data-theme="dark"] .agent-auto-card,
+:root[data-theme="dark"] .gap-analysis-card {
+  box-shadow: none !important;
+}
+
+/* The running status card used a green inner glow; state is already in its
+   label and dot. */
+:root .agent-status-card.running {
+  background: var(--bg-primary) !important;
+}
+
+/* No card inside a card: stat tiles inside a card are plain figures with
+   their labels, separated by space (they were bordered/tinted boxes). */
+:root .dash-home .agent-auto-stat,
+:root .dash-home .agent-auto-stat--hero,
+:root .dash-home .agent-auto-stat--blue,
+:root .dash-home .agent-auto-stat--amber,
+:root[data-theme="dark"] .dash-home .agent-auto-stat,
+:root[data-theme="dark"] .dash-home .agent-auto-stat--amber {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+
+/* 2. Type scale -------------------------------------------------------- */
+
+/* Page titles: one size everywhere, no heavy weight. */
+:root .dash-page-title,
+:root .dash-home .dash-page-title,
+:root .overview-head-title,
+:root .kc-page-title,
+:root .settings-workbench-header h1,
+:root .doc-desk-title,
+:root .dashboard-welcome h1 {
+  font-size: var(--type-title) !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.012em !important;
+  line-height: 1.3 !important;
+}
+
+/* Section titles. */
+:root .dash-band-title,
+:root .dash-home-section-heading h2,
+:root .settings-page-heading h2,
+:root .claim-main-title {
+  font-size: var(--type-section) !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.005em !important;
+}
+
+/* Big numbers: present, not shouting. */
+:root .dash-summary-value,
+:root .dash-home .dash-summary-value,
+:root .stat-card-value,
+:root .agent-mini-stat-value,
+:root .agent-auto-stat--hero .agent-auto-stat-value,
+:root .dash-home .dash-index-value,
+:root .dash-home .agent-auto-stat-value {
+  font-size: var(--type-title) !important;
+  font-weight: 600 !important;
+  line-height: 1.25 !important;
+}
+
+/* Titles break evenly instead of leaving one character on the last line
+   (Chinese headings especially); body copy avoids a lone last word. */
+:root .dash-page-title,
+:root .overview-head-title,
+:root .kc-page-title,
+:root .settings-workbench-header h1,
+:root .settings-page-heading h2,
+:root .dash-home-section-heading h2,
+:root .empty-state-title {
+  text-wrap: balance;
+}
+:root .empty-state-description,
+:root .settings-page-heading p,
+:root .dash-index-task > p {
+  text-wrap: pretty;
+}
+
+/* Figures line up across rows and while they count. */
+:root .dash-summary-value,
+:root .stat-card-value,
+:root .agent-mini-stat-value,
+:root .agent-auto-stat-value,
+:root .dash-index-details,
+:root .overview-td-num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Empty states (shared by every view): the message, not a banner. A quiet
+   32px glyph, the title at section size, the explanation at body size in a
+   readable measure. */
+:root .empty-state > svg {
+  width: 32px;
+  height: 32px;
+  color: var(--text-tertiary);
+}
+:root .empty-state-title {
+  font-size: var(--type-section) !important;
+  font-weight: 600 !important;
+  color: var(--text-primary);
+  letter-spacing: -0.005em;
+}
+:root .empty-state-description {
+  font-size: var(--type-body) !important;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  max-width: 42ch;
+}
+
+/* 3. Dark mode --------------------------------------------------------- */
+
+/* Same hairlines as light mode: no brighter or colored card borders (the
+   auto-organize stats had green / blue / amber outlines in dark only). */
+:root[data-theme="dark"] .agent-auto-card,
+:root[data-theme="dark"] .agent-auto-stat,
+:root[data-theme="dark"] .agent-auto-stat--hero,
+:root[data-theme="dark"] .agent-auto-stat--blue,
+:root[data-theme="dark"] .agent-auto-stat--amber,
+:root[data-theme="dark"] .gap-analysis-card {
+  border-color: var(--border) !important;
+}
+
+/* Toggles: the "on" track is near-white here, so the knob turns dark. */
+
+:root[data-theme="dark"] .mac-switch[aria-checked="true"]::after,
+:root[data-theme="dark"] .mac-switch.on::after,
+:root[data-theme="dark"] .kg-toggle-switch.active .kg-toggle-thumb,
+:root[data-theme="dark"] .settings-toggle-track.active .settings-toggle-thumb,
+:root[data-theme="dark"] .agent-auto-toggle--on .agent-auto-toggle-thumb,
+:root[data-theme="dark"] .props-toggle input:checked + .props-toggle-slider::before {
+  background: #181818 !important;
+}

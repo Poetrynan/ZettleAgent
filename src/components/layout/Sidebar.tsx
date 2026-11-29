@@ -22,6 +22,7 @@ import {
 } from '../../lib/tauri';
 import { open } from '@tauri-apps/plugin-dialog';
 import { t } from '../../lib/i18n';
+import { isLlmConfigured } from '../../lib/backgroundOrganize';
 import {
   IconFolder,
   IconSearch,
@@ -894,6 +895,9 @@ export function Sidebar() {
           label: (<div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-2)' }}>
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M15 4V2M15 16v-2M8 9h2M20 9h2M17.8 11.8L19 13M17.8 6.2L19 5M12.2 11.8L11 13M12.2 6.2L11 5"/><line x1="2" y1="22" x2="22" y2="2"/></svg>
             <span>{state.lang === 'zh' ? '智能整理此文件夹' : 'Smart Organize Folder'}</span></div>),
+          // Organizing is an LLM pass over the folder: unavailable without a model.
+          disabled: !isLlmConfigured(state.llmConfig),
+          title: isLlmConfigured(state.llmConfig) ? undefined : t('common.needsModel'),
           onClick: async () => {
             const folderName = node.name;
             showToast(state.lang === 'zh' ? `开始整理「${folderName}」...` : `Organizing "${folderName}"...`, 'info');
@@ -1058,10 +1062,10 @@ export function Sidebar() {
             <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="7 10 12 15 17 10" /><line x1="12" y1="15" x2="12" y2="3" />
             </svg>
-            <div style={{ fontSize: 'var(--text-base)', fontWeight: 600, marginTop: 'var(--space-2)' }}>
+            <div style={{ fontSize: 'var(--type-body)', fontWeight: 600, marginTop: 'var(--space-2)' }}>
               {state.lang === 'zh' ? '拖放以导入' : 'Drop to Import'}
             </div>
-            <div style={{ fontSize: 'var(--text-sm)', color: 'var(--text-tertiary)', marginTop: 'var(--space-1)' }}>
+            <div style={{ fontSize: 'var(--type-secondary)', color: 'var(--text-tertiary)', marginTop: 'var(--space-1)' }}>
               .md · .pdf · .docx · .csv · .png/jpg
             </div>
           </div>
@@ -1169,7 +1173,7 @@ export function Sidebar() {
       {/* Import Progress */}
       {importProgress && (
         <div style={{ padding: 'var(--space-2) var(--space-3)', background: 'var(--bg-secondary)', borderTop: '1px solid var(--border-color)', borderBottom: '1px solid var(--border-color)', display: 'flex', flexDirection: 'column', gap: 'var(--space-1)' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '11px', color: 'var(--text-secondary)' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 'var(--type-secondary)', color: 'var(--text-secondary)' }}>
             <span style={{ fontWeight: 600, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', maxWidth: '75%' }}>
               {state.lang === 'zh' ? `正在导入: ${importProgress.file}` : `Importing: ${importProgress.file}`}
             </span>
@@ -1178,7 +1182,7 @@ export function Sidebar() {
           <div style={{ width: '100%', height: '4px', background: 'var(--bg-tertiary)', borderRadius: 'var(--radius-full)', overflow: 'hidden' }}>
             <div style={{ width: `${importProgress.progress * 100}%`, height: '100%', background: 'var(--accent-primary)', transition: 'width 0.2s ease-out' }} />
           </div>
-          <div style={{ fontSize: '10px', color: 'var(--text-tertiary)' }}>{importProgress.message}</div>
+          <div style={{ fontSize: 'var(--type-caption)', color: 'var(--text-tertiary)' }}>{importProgress.message}</div>
         </div>
       )}
 

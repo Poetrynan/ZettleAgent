@@ -50,7 +50,7 @@
 
 .stat-card-value {
   font-size: var(--text-3xl);
-  font-weight: 800;
+  font-weight: 600;
   color: var(--text-primary);
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.03em;

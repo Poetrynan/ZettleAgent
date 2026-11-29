@@ -97,7 +97,7 @@
 .calendar-title-section h1 {
   font-family: var(--font-sans);
   font-size: var(--text-2xl);
-  font-weight: 800;
+  font-weight: 600;
   margin: 0;
   letter-spacing: var(--tracking-tight);
   background: linear-gradient(135deg, var(--text-primary) 0%, var(--text-secondary) 100%);
@@ -218,7 +218,7 @@
   background: transparent;
   color: var(--text-primary);
   font-family: var(--font-sans);
-  font-size: 11px;
+  font-size: var(--type-secondary);
   font-weight: 600;
   border-radius: var(--radius-sm, 2px);
   cursor: pointer;
@@ -230,7 +230,7 @@
 .calendar-picker-menu--year .calendar-picker-option {
   text-align: left;
   padding: 6px 8px;
-  font-size: 11px;
+  font-size: var(--type-secondary);
 }
 
 .calendar-picker-option:hover {
@@ -241,7 +241,7 @@
   background: var(--bg-secondary);
   color: var(--accent, #3B82F6);
   border-color: var(--accent, #3B82F6);
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .calendar-nav-buttons {
@@ -290,7 +290,7 @@
   border-radius: var(--radius-sm, 2px);
   background: var(--bg-elevated, #FFFFFF);
   color: var(--text-primary);
-  font-size: 11px;
+  font-size: var(--type-secondary);
   font-weight: 600;
   cursor: pointer;
   transition: all var(--duration-fast);
@@ -329,7 +329,7 @@
 
 .calendar-week-day {
   text-align: center;
-  font-weight: 700;
+  font-weight: 600;
   font-size: var(--text-xs);
   color: var(--text-secondary);
   text-transform: none;
@@ -373,7 +373,7 @@
 
 .calendar-day-num {
   font-size: var(--text-sm);
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-primary);
   font-variant-numeric: tabular-nums;
   line-height: 1;
@@ -397,7 +397,7 @@
 }
 
 .calendar-day-cell.today:not(.selected) .calendar-day-num {
-  font-weight: 800;
+  font-weight: 600;
   color: var(--accent, #3B82F6);
 }
 
@@ -407,7 +407,7 @@
 }
 
 .calendar-cell-words {
-  font-size: 10px;
+  font-size: var(--type-caption);
   color: var(--text-secondary);
   font-weight: 600;
   align-self: flex-end;
@@ -448,14 +448,14 @@
 .calendar-stat-val {
   font-family: var(--font-sans);
   font-size: var(--text-lg);
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-primary);
   font-variant-numeric: tabular-nums;
   line-height: var(--leading-tight);
 }
 
 .calendar-stat-lbl {
-  font-size: 10px;
+  font-size: var(--type-caption);
   color: var(--text-tertiary);
   font-weight: 600;
   text-transform: none;
@@ -480,7 +480,7 @@
   display: flex;
   align-items: center;
   gap: var(--space-2);
-  font-size: 11px;
+  font-size: var(--type-secondary);
   color: var(--text-secondary);
   font-weight: 600;
 }
@@ -527,13 +527,13 @@
 
 .preview-header-info h2 {
   font-size: var(--text-base);
-  font-weight: 700;
+  font-weight: 600;
   margin: 0;
   color: var(--text-primary);
 }
 
 .preview-header-info span {
-  font-size: 10px;
+  font-size: var(--type-caption);
   color: var(--text-secondary);
   font-weight: 600;
   background: var(--bg-elevated, #FFFFFF);
@@ -560,7 +560,7 @@
   font-family: var(--font-sans);
   line-height: 1.6;
   color: var(--text-primary);
-  font-size: 12px;
+  font-size: var(--type-secondary);
   padding: var(--space-3);
   background: var(--bg-elevated, #FFFFFF);
   border-radius: var(--radius-sm, 2px);
@@ -586,13 +586,13 @@
 
 .preview-empty h3 {
   font-size: var(--text-base);
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-primary);
   margin: 0;
 }
 
 .preview-empty p {
-  font-size: 11px;
+  font-size: var(--type-secondary);
   margin: 0;
   max-width: 280px;
   line-height: 1.5;
@@ -605,7 +605,7 @@
   gap: var(--space-2);
   padding: 4px 12px;
   border-radius: var(--radius-sm, 2px);
-  font-size: 11px;
+  font-size: var(--type-secondary);
   font-weight: 600;
   cursor: pointer;
   border: 1px solid var(--border);
@@ -620,26 +620,9 @@
   border-color: var(--accent-hover, #2563EB);
 }
 
-.preview-secondary-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  padding: 4px 12px;
-  border-radius: var(--radius-sm, 2px);
-  font-size: 11px;
-  font-weight: 600;
-  cursor: pointer;
-  border: 1px solid var(--border);
-  background: var(--bg-elevated, #FFFFFF);
-  color: var(--text-primary);
-  transition: all var(--duration-fast);
-}
 
-.preview-secondary-btn:hover {
-  background: var(--bg-hover);
-  border-color: var(--accent-primary);
-  transform: none;
-}
+
+
 
 /* Additional animations */
 @keyframes fadeIn {
@@ -708,7 +691,7 @@
 
 .calendar-title-section h1 {
   font-family: var(--font-display);
-  font-weight: 700;
+  font-weight: 600;
   font-size: var(--text-3xl);
   background: none;
   -webkit-text-fill-color: currentColor;
@@ -723,7 +706,7 @@
 
 .calendar-week-day {
   font-weight: 500;
-  font-size: 12px;
+  font-size: var(--type-secondary);
   text-align: right;
   padding-right: 10px;
 }
@@ -758,7 +741,7 @@
   min-width: 22px;
   height: 22px;
   border-radius: 11px;
-  font-size: 13px;
+  font-size: var(--type-body);
   font-weight: 400;
 }
 
@@ -768,7 +751,7 @@
 }
 
 .calendar-day-cell.other-month .calendar-day-num {
-  color: var(--text-quaternary);
+  color: var(--text-tertiary);
 }
 
 .calendar-day-cell.today:not(.selected),
@@ -851,7 +834,7 @@
 
 .calendar-picker-option.active {
   background: var(--accent-primary) !important;
-  color: #fff !important;
+  color: var(--text-on-accent) !important;
 }
 
 .calendar-preview-panel {

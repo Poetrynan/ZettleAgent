@@ -46,7 +46,7 @@
   margin: 0;
   font-family: var(--font-display);
   font-size: var(--text-base);
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-primary);
 }
 
@@ -62,13 +62,13 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 22px;
-  height: 22px;
+  width: var(--control-height-sm);
+  height: var(--control-height-sm);
   border: none;
   background: transparent;
   color: var(--text-tertiary);
   cursor: pointer;
-  border-radius: 50%;
+  border-radius: var(--radius-md);
   transition: background-color var(--duration-fast) ease;
   flex-shrink: 0;
 }
@@ -175,7 +175,7 @@
 }
 
 .file-recovery-close:focus-visible {
-  outline: 2px solid var(--accent-primary);
+  outline: 2px solid var(--focus-color);
   outline-offset: 2px;
 }
 
@@ -198,7 +198,7 @@
 }
 
 .file-recovery-sidebar-title {
-  font-size: 11px;
+  font-size: var(--type-secondary);
   font-weight: 600;
   color: var(--text-tertiary);
   text-transform: none;
@@ -253,7 +253,7 @@
 }
 
 .snapshot-card:focus-visible {
-  outline: 2px solid var(--accent-primary);
+  outline: 2px solid var(--focus-color);
   outline-offset: -2px;
 }
 
@@ -280,7 +280,7 @@
 }
 
 .snapshot-card-size {
-  font-size: 11px;
+  font-size: var(--type-secondary);
   color: var(--text-tertiary);
   display: flex;
   align-items: center;
@@ -297,27 +297,27 @@
 }
 
 .snapshot-card-badge {
-  font-size: 9px;
-  font-weight: 700;
+  font-size: var(--type-caption);
+  font-weight: 600;
   text-transform: none;
   letter-spacing: 0;
   padding: 2px 6px;
   border-radius: var(--radius-md);
   background: var(--accent-primary);
-  color: white;
+  color: var(--text-on-accent);
   flex-shrink: 0;
 }
 
 .snapshot-card-relative {
-  font-size: 11px;
-  color: var(--text-quaternary);
+  font-size: var(--type-secondary);
+  color: var(--text-tertiary);
   font-weight: 400;
   margin-top: -2px;
 }
 
 .file-recovery-sidebar-count {
   margin-left: auto;
-  font-size: 10px;
+  font-size: var(--type-caption);
   font-weight: 600;
   color: var(--text-tertiary);
   background: var(--bg-tertiary);
@@ -361,8 +361,8 @@
 }
 
 .diff-stat {
-  font-size: 10px;
-  font-weight: 700;
+  font-size: var(--type-caption);
+  font-weight: 600;
   font-family: var(--font-mono);
   padding: 1px 6px;
   border-radius: var(--radius-md);
@@ -418,7 +418,7 @@
   background: var(--bg-primary);
   padding: var(--space-4);
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: var(--type-secondary);
   line-height: 1.7;
   white-space: pre-wrap;
   min-height: 0;
@@ -461,8 +461,8 @@
   width: 20px;
   flex-shrink: 0;
   text-align: center;
-  font-weight: 700;
-  font-size: 11px;
+  font-weight: 600;
+  font-size: var(--type-secondary);
 }
 
 .diff-line-gutter {
@@ -471,8 +471,8 @@
   flex-shrink: 0;
   text-align: right;
   padding-right: 8px;
-  color: var(--text-quaternary);
-  font-size: 10px;
+  color: var(--text-tertiary);
+  font-size: var(--type-caption);
   opacity: 0.6;
   font-variant-numeric: tabular-nums;
 }
@@ -593,7 +593,7 @@
 }
 
 .modal-input-wrapper input.input::placeholder {
-  color: var(--text-quaternary);
+  color: var(--text-tertiary);
   font-weight: 400;
 }
 
@@ -612,7 +612,7 @@
 
 .modal-input-hint code {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: var(--type-secondary);
   padding: 2px 6px;
   background: var(--bg-secondary);
   border-radius: var(--radius-sm);
@@ -730,6 +730,6 @@
 }
 
 .export-format-desc {
-  font-size: 10px;
+  font-size: var(--type-caption);
   color: var(--text-muted);
 }

@@ -103,15 +103,15 @@ export function AiMemorySection({ section = 'all' }: { section?: 'all' | 'memory
           {section !== 'memory' && <>
           {/* Data storage info + Custom DB Path */}
           <div style={{ background: 'var(--bg-secondary)', border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-md)', padding: 'var(--space-3)' }}>
-            <div style={{ ...labelStyle, fontWeight: 600, fontSize: 'var(--text-sm)', marginBottom: '6px' }}><IconDatabase size={14} /> {t('memory.dbPath')}</div>
-            <div style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)', marginBottom: '8px', lineHeight: '1.5' }}>
+            <div style={{ ...labelStyle, fontWeight: 600, fontSize: 'var(--type-secondary)', marginBottom: '6px' }}><IconDatabase size={14} /> {t('memory.dbPath')}</div>
+            <div style={{ fontSize: 'var(--type-secondary)', color: 'var(--text-secondary)', marginBottom: '8px', lineHeight: '1.5' }}>
               {t('memory.dbPathDesc')}
             </div>
-            <code style={{ ...codeBlock, fontSize: '11px', color: 'var(--accent-primary)', wordBreak: 'break-all', marginBottom: '8px', display: 'block' }}>
+            <code style={{ ...codeBlock, fontSize: 'var(--type-secondary)', color: 'var(--accent-primary)', wordBreak: 'break-all', marginBottom: '8px', display: 'block' }}>
               {isCustomDb ? customDbPathInput : (dataStoragePath ? `${dataStoragePath}${dataStoragePath.endsWith('\\') || dataStoragePath.endsWith('/') ? '' : '/'}zettelagent.db` : '...')}
             </code>
             {isCustomDb && (
-              <div style={{ fontSize: 'var(--text-xs)', color: 'var(--accent-primary)', marginBottom: '8px' }}>
+              <div style={{ fontSize: 'var(--type-secondary)', color: 'var(--accent-primary)', marginBottom: '8px' }}>
                 {t('memory.customPathActive')}
               </div>
             )}
@@ -120,14 +120,14 @@ export function AiMemorySection({ section = 'all' }: { section?: 'all' | 'memory
             <div style={{ display: 'flex', gap: 'var(--space-2)', marginBottom: '6px', alignItems: 'center' }}>
               <input
                 className="input"
-                style={{ flex: 1, fontSize: 'var(--text-xs)', padding: '4px 8px', height: '28px' }}
+                style={{ flex: 1, fontSize: 'var(--type-secondary)', padding: '4px 8px', height: '28px' }}
                 value={customDbPathInput}
                 onChange={e => setCustomDbPathInput(e.target.value)}
                 placeholder={t('memory.customPathPlaceholder')}
               />
               <button
                 className="btn btn-ghost btn-sm"
-                style={{ fontSize: 'var(--text-xs)', padding: '4px 8px', height: '28px', flexShrink: 0 }}
+                style={{ fontSize: 'var(--type-secondary)', padding: '4px 8px', height: '28px', flexShrink: 0 }}
                 onClick={async () => {
                   try {
                     const { open } = await import('@tauri-apps/plugin-dialog');
@@ -146,7 +146,7 @@ export function AiMemorySection({ section = 'all' }: { section?: 'all' | 'memory
             <div style={{ display: 'flex', gap: 'var(--space-2)', alignItems: 'center', flexWrap: 'wrap' }}>
               <button
                 className="btn btn-primary btn-sm"
-                style={{ fontSize: 'var(--text-xs)', padding: '4px 10px', height: '28px' }}
+                style={{ fontSize: 'var(--type-secondary)', padding: '4px 10px', height: '28px' }}
                 onClick={async () => {
                   if (!customDbPathInput.trim()) return;
                   try {
@@ -166,7 +166,7 @@ export function AiMemorySection({ section = 'all' }: { section?: 'all' | 'memory
               {isCustomDb && (
                 <button
                   className="btn btn-ghost btn-sm"
-                  style={{ fontSize: 'var(--text-xs)', padding: '4px 10px', height: '28px', color: 'var(--danger)' }}
+                  style={{ fontSize: 'var(--type-secondary)', padding: '4px 10px', height: '28px', color: 'var(--danger)' }}
                   onClick={async () => {
                     try {
                       const { setCustomDbPath } = await import('../../lib/tauri');
@@ -185,7 +185,7 @@ export function AiMemorySection({ section = 'all' }: { section?: 'all' | 'memory
             </div>
             
             {/* Recommendation */}
-            <div style={{ fontSize: '11px', color: 'var(--text-tertiary)', marginTop: '8px', lineHeight: '1.6', background: 'var(--bg-secondary)', padding: '6px 8px', borderRadius: 'var(--radius-md)' }}>
+            <div style={{ fontSize: 'var(--type-secondary)', color: 'var(--text-tertiary)', marginTop: '8px', lineHeight: '1.6', background: 'var(--bg-secondary)', padding: '6px 8px', borderRadius: 'var(--radius-md)' }}>
               <strong>{t('memory.recommendedPath')}</strong>：{t('memory.recommendedDesc')}<br/>
               • <code>D:\ZettelAgent_Data\</code> — {t('memory.recommendedDrive')}<br/>
               • <code>C:\Users\You\Documents\ZettelAgent\</code> — {t('memory.recommendedDocs')}<br/>
@@ -201,14 +201,14 @@ export function AiMemorySection({ section = 'all' }: { section?: 'all' | 'memory
             <div style={labelStyle}><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> {t('memory.entries')} ({memories.length})</div>
             <div style={{ maxHeight: '200px', overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: 'var(--space-1)' }}>
               {memories.length === 0 ? (
-                <div style={{ fontSize: 'var(--text-xs)', color: 'var(--text-muted)', padding: 'var(--space-2)' }}>
+                <div style={{ fontSize: 'var(--type-secondary)', color: 'var(--text-muted)', padding: 'var(--space-2)' }}>
                   {t('memory.noMemories')}
                 </div>
               ) : memories.map(m => (
-                <div key={m.id} style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-2)', padding: 'var(--space-1) var(--space-2)', background: 'var(--bg-primary)', borderRadius: 'var(--radius-sm)', fontSize: 'var(--text-xs)' }}>
+                <div key={m.id} style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-2)', padding: 'var(--space-1) var(--space-2)', background: 'var(--bg-primary)', borderRadius: 'var(--radius-sm)', fontSize: 'var(--type-secondary)' }}>
                   <span style={{ flex: 1, color: 'var(--text-primary)' }}>{m.content}</span>
-                  <span style={{ color: 'var(--text-muted)', flexShrink: 0, fontSize: '10px' }}>{m.category}</span>
-                  <button className="btn btn-ghost" onClick={() => handleDeleteMemory(m.id)} style={{ padding: '2px', fontSize: '12px', height: 'auto', minWidth: 0, color: 'var(--danger)' }}>×</button>
+                  <span style={{ color: 'var(--text-muted)', flexShrink: 0, fontSize: 'var(--type-caption)' }}>{m.category}</span>
+                  <button className="btn btn-ghost" onClick={() => handleDeleteMemory(m.id)} style={{ padding: '2px', fontSize: 'var(--type-secondary)', height: 'auto', minWidth: 0, color: 'var(--danger)' }}>×</button>
                 </div>
               ))}
             </div>
@@ -219,7 +219,7 @@ export function AiMemorySection({ section = 'all' }: { section?: 'all' | 'memory
                 onKeyDown={e => e.key === 'Enter' && handleAddMemory()}
                 placeholder={t('memory.addPlaceholder')}
                 className="input"
-                style={{ flex: 1, fontSize: 'var(--text-xs)' }}
+                style={{ flex: 1, fontSize: 'var(--type-secondary)' }}
               />
               <button className="btn btn-sm btn-primary" onClick={handleAddMemory} disabled={!newMemory.trim()} title={!newMemory.trim() ? t('memory.addEmpty') : undefined}>+</button>
             </div>
@@ -231,7 +231,7 @@ export function AiMemorySection({ section = 'all' }: { section?: 'all' | 'memory
           <div style={{ borderTop: '1px solid var(--border-subtle)', paddingTop: 'var(--space-3)' }}>
             <div style={labelStyle}><IconFolder size={14} /> {t('memory.chatExportPath')}</div>
             <div style={{ display: 'flex', gap: 'var(--space-2)', alignItems: 'center' }}>
-              <code style={{ ...codeBlock, flex: 1, fontSize: 'var(--text-xs)' }}>{chatExportPath || t('memory.exportPathNotSet')}</code>
+              <code style={{ ...codeBlock, flex: 1, fontSize: 'var(--type-secondary)' }}>{chatExportPath || t('memory.exportPathNotSet')}</code>
               <button className="btn btn-sm btn-secondary" onClick={() => handleSelectExportPath('chat_export_path', setChatExportPath)}>
                 <IconFolder size={14} />
               </button>
@@ -241,7 +241,7 @@ export function AiMemorySection({ section = 'all' }: { section?: 'all' | 'memory
           <div>
             <div style={labelStyle}><IconFolder size={14} /> {t('memory.memoryExportPath')}</div>
             <div style={{ display: 'flex', gap: 'var(--space-2)', alignItems: 'center' }}>
-              <code style={{ ...codeBlock, flex: 1, fontSize: 'var(--text-xs)' }}>{memoryExportPath || t('memory.exportPathNotSet')}</code>
+              <code style={{ ...codeBlock, flex: 1, fontSize: 'var(--type-secondary)' }}>{memoryExportPath || t('memory.exportPathNotSet')}</code>
               <button className="btn btn-sm btn-secondary" onClick={() => handleSelectExportPath('memory_export_path', setMemoryExportPath)}>
                 <IconFolder size={14} />
               </button>
@@ -259,11 +259,11 @@ export function AiMemorySection({ section = 'all' }: { section?: 'all' | 'memory
                 value={memoryThreshold}
                 onChange={e => { setMemoryThreshold(e.target.value); setSetting('memory_threshold', e.target.value).catch(err => console.error('Failed to save threshold:', err)); }}
                 className="input"
-                style={{ width: '80px', fontSize: 'var(--text-xs)' }}
+                style={{ width: '80px', fontSize: 'var(--type-secondary)' }}
                 min="1"
                 max="20"
               />
-              <span style={{ fontSize: 'var(--text-xs)', color: 'var(--text-muted)' }}>{t('memory.thresholdDesc')}</span>
+              <span style={{ fontSize: 'var(--type-secondary)', color: 'var(--text-muted)' }}>{t('memory.thresholdDesc')}</span>
             </div>
           </div>
 
@@ -284,7 +284,7 @@ export function AiMemorySection({ section = 'all' }: { section?: 'all' | 'memory
           </div>
 
           </>}
-          {error && <div style={{ fontSize: 'var(--text-xs)', color: 'var(--danger)' }}>{error}</div>}
+          {error && <div style={{ fontSize: 'var(--type-secondary)', color: 'var(--danger)' }}>{error}</div>}
         </>
       )}
     </div>

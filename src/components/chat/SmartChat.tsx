@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect, useCallback, useMemo } from 'react';
+import { activateOnKey } from '../../lib/a11y';
 import type { ReactNode } from 'react';
 import { ragSearchAndStream, agentChat, cancelAgentTurn, saveChatMessage, readMarkdownFile, emitRefreshEvent, exportChatSession, resolveRagSearchMode, ragNeedsQueryEmbedding, deleteChatMessagesFrom, estimateAgentContextTokens } from '../../lib/tauri';
 import type { SearchMode, AgentEvent, SearchResult, PlanStep, ContextPackageSummary, TaskCommitment, AgentContextEstimate } from '../../lib/tauri';
@@ -9,6 +10,8 @@ import {
   IconEdit, IconSearch, IconFile, IconX, IconRobot, IconTrash, IconChevronDown,
 } from '../icons';
 import { t, getLang } from '../../lib/i18n';
+import { isLlmConfigured } from '../../lib/backgroundOrganize';
+import { describeError } from '../../lib/userErrors';
 
 import { listen } from '@tauri-apps/api/event';
 import { useChatSessions } from './useChatSessions';
@@ -1353,6 +1356,12 @@ export function SmartChat() {
     const activeMode = customMode || mode;
     const rawInput = customPrompt !== undefined ? customPrompt : input;
     if ((!rawInput.trim() && attachedNotes.length === 0) || isLoading) return;
+    // Both modes answer with the model. Stop before the message and a reply
+    // placeholder are added, so the draft stays in the box.
+    if (!isLlmConfigured(llmConfig)) {
+      showToast(t('common.needsModel'), 'info');
+      return;
+    }
 
     const noteRefDisplay = attachedNotes.length > 0
       ? attachedNotes.map(n => `@[[${n.name}]]`).join(' ')
@@ -1610,8 +1619,9 @@ export function SmartChat() {
       console.error('Chat error:', err);
       setShowTyping(false);
       setRagProgress(null);
-      const rawErr = String(err).replace(/^.*?LLM request failed:\s*/, '');
-      const errorText = rawErr || String(err);
+      // The bubble gets a plain-language reason; the raw provider error is
+      // already logged above.
+      const errorText = describeError(err);
       setMessages((prev) => {
         const last = prev[prev.length - 1];
         if (last && (last.streaming || last.isAgentStep)) {
@@ -1644,7 +1654,7 @@ export function SmartChat() {
       setExportSuccessPath(filePath);
     } catch (e) {
       console.error('Export failed:', e);
-      alert(isZh ? `导出失败: ${e}` : `Export failed: ${e}`);
+      showToast((isZh ? '导出失败：' : 'Export failed: ') + describeError(e), 'error');
     } finally {
       setExportIsRunning(false);
     }
@@ -2205,8 +2215,10 @@ export function SmartChat() {
                     <button
                       className="chat-send-btn-v2"
                       onClick={() => handleSend()}
-                      disabled={!input.trim() && attachedNotes.length === 0}
-                      title={!input.trim() ? t('chat.inputEmptyTip' as any) : undefined}
+                      disabled={(!input.trim() && attachedNotes.length === 0) || !isLlmConfigured(llmConfig)}
+                      title={!isLlmConfigured(llmConfig)
+                        ? t('common.needsModel')
+                        : !input.trim() ? t('chat.inputEmptyTip' as any) : undefined}
                     >
                       <IconSend size={15} />
                     </button>
@@ -2228,11 +2240,11 @@ export function SmartChat() {
         <div style={{ padding: 'var(--space-4)', display: 'flex', flexDirection: 'column', gap: 'var(--space-4)' }}>
           {!exportSuccessPath ? (
             <>
-              <div style={{ fontSize: 'var(--text-sm)', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
+              <div style={{ fontSize: 'var(--type-secondary)', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
                 {isZh ? '请选择导出格式，会话记录将自动保存至您的当前知识库根目录下。' : 'Please select the export format. The chat log will be saved to your vault root.'}
               </div>
               <div className="export-format-options" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 'var(--space-3)' }}>
-                <div
+                <div role="button" tabIndex={0} onKeyDown={activateOnKey}
                   className={`export-format-card ${exportFormat === 'markdown' ? 'active' : ''}`}
                   onClick={() => setExportFormat('markdown')}
                 >
@@ -2243,7 +2255,7 @@ export function SmartChat() {
                   <div className="export-format-desc">{isZh ? '适合阅读与归档 (.md)' : 'Best for reading (.md)'}</div>
                 </div>
 
-                <div
+                <div role="button" tabIndex={0} onKeyDown={activateOnKey}
                   className={`export-format-card ${exportFormat === 'json' ? 'active' : ''}`}
                   onClick={() => setExportFormat('json')}
                 >
@@ -2270,13 +2282,13 @@ export function SmartChat() {
                 <div className="export-success-icon">
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3"><polyline points="20 6 9 17 4 12"/></svg>
                 </div>
-                <div style={{ fontSize: 'var(--text-base)', fontWeight: 600, color: 'var(--text-primary)' }}>
+                <div style={{ fontSize: 'var(--type-body)', fontWeight: 600, color: 'var(--text-primary)' }}>
                   {isZh ? '会话导出成功！' : 'Session Exported Successfully!'}
                 </div>
               </div>
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-1.5)' }}>
-                <span style={{ fontSize: 'var(--text-xs)', fontWeight: 500, color: 'var(--text-tertiary)' }}>
+                <span style={{ fontSize: 'var(--type-secondary)', fontWeight: 500, color: 'var(--text-tertiary)' }}>
                   {isZh ? '文件保存路径：' : 'File Saved Path:'}
                 </span>
                 <input
@@ -2285,7 +2297,7 @@ export function SmartChat() {
                   value={exportSuccessPath}
                   className="input"
                   style={{
-                    fontSize: '11px',
+                    fontSize: 'var(--type-secondary)',
                     fontFamily: 'var(--font-mono)',
                     background: 'var(--bg-tertiary)',
                     border: '1px solid var(--border-subtle)',

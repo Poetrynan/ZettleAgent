@@ -70,7 +70,7 @@ export function RelationEvidenceDrawer({
       >
         <div className="kc-drawer-head">
           <span className="kc-drawer-title">{t('graph.relation.title')}</span>
-          <button className="kc-btn kc-btn-quiet" onClick={onClose}>
+          <button className="btn btn-ghost" onClick={onClose}>
             {t('graph.relation.close')}
           </button>
         </div>
@@ -91,14 +91,14 @@ export function RelationEvidenceDrawer({
             {data.detail && (
               <div className="kc-card-actions">
                 <button
-                  className="kc-btn kc-btn-primary"
+                  className="btn btn-primary"
                   disabled={deciding}
                   onClick={() => decide(true)}
                 >
                   {t('graph.relation.accept')}
                 </button>
                 <button
-                  className="kc-btn kc-btn-danger"
+                  className="btn btn-danger-soft"
                   disabled={deciding}
                   onClick={() => decide(false)}
                 >

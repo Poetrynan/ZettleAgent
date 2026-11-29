@@ -52,6 +52,9 @@ import './styles/knowledge-center.css';
 import './styles/onboarding.css';
 import './styles/splash.css';
 import './styles/search-panel.css';
+/* Last of the global sheets: flat surfaces, one type scale, dark-mode toggles.
+   It wins over lazily loaded component CSS by specificity (see the file). */
+import './styles/theme-quiet.css';
 
 /**
  * Fallback shown while a split-out view's chunk loads. It fills the view host
@@ -71,6 +74,30 @@ function AppLayout() {
   const { state, setView, setPendingDeepLink, toggleChat, setCurrentFile, toggleSidebar, showToast, closeSplit } = useApp();
   const { view } = state;
   const currentView = view;
+
+  // Settings is a screen of its own: no activity rail, file sidebar or chat
+  // beside it (they stay mounted, just hidden), and "Back" / Esc returns to the
+  // view it was opened from.
+  const inSettings = currentView === 'settings';
+  const [returnView, setReturnView] = useState<View>('dashboard');
+  useEffect(() => {
+    if (currentView !== 'settings') setReturnView(currentView);
+  }, [currentView]);
+  const leaveSettings = useCallback(() => setView(returnView), [setView, returnView]);
+  useEffect(() => {
+    if (!inSettings) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape' || e.defaultPrevented) return;
+      // Esc belongs to whatever is open or being edited first.
+      const el = document.activeElement as HTMLElement | null;
+      const editing = !!el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.tagName === 'SELECT' || el.isContentEditable);
+      const dialogOpen = !!document.querySelector('[role="dialog"], [aria-modal="true"]');
+      if (editing || dialogOpen) return;
+      leaveSettings();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [inSettings, leaveSettings]);
 
   // Command strip content: the view's name plus, when editing, the open file.
   const viewTitles: Record<View, string> = {
@@ -354,9 +381,9 @@ function AppLayout() {
         isReady={splashReady}
       />
 
-      <div className="app-shell">
-      {/* Far left: Single unified mode navigation rail */}
-      <ActivityRail />
+      <div className={`app-shell${inSettings ? ' is-fullscreen' : ''}`}>
+      {/* Far left: Single unified mode navigation rail (not in Settings) */}
+      {!inSettings && <ActivityRail />}
 
       {/* Left: Sidebar (resizable) */}
       <ResizablePanel
@@ -365,7 +392,7 @@ function AppLayout() {
         maxWidth={500}
         side="left"
         storageKey="za-sidebar-width"
-        style={{ display: state.isSidebarOpen ? 'flex' : 'none' }}
+        style={{ display: state.isSidebarOpen && !inSettings ? 'flex' : 'none' }}
       >
         <Sidebar />
       </ResizablePanel>
@@ -380,6 +407,7 @@ function AppLayout() {
           toggleChat={toggleChat}
           isSidebarOpen={state.isSidebarOpen}
           isChatOpen={state.isChatOpen}
+          onBack={inSettings ? leaveSettings : undefined}
         />
 
         <div className="view-host">
@@ -445,7 +473,7 @@ function AppLayout() {
 
       {/* Right: Chat (resizable) — always mounted to preserve state & background requests */}
       <div style={{
-        display: state.isChatOpen ? 'flex' : 'none',
+        display: state.isChatOpen && !inSettings ? 'flex' : 'none',
         flexShrink: 0,
       }}>
         {/* 300px default = VS Code's auxiliary bar default (min(300, width / 4)). */}

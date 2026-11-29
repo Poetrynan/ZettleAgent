@@ -141,8 +141,8 @@
   height: 14px;
   margin-left: 2px;
   border-radius: 50%;
-  font-size: 9px;
-  font-weight: 700;
+  font-size: var(--type-caption);
+  font-weight: 600;
   cursor: pointer;
   user-select: none;
   vertical-align: middle;
@@ -201,7 +201,7 @@
   gap: 4px;
   padding: 3px 10px;
   border-radius: 12px;
-  font-size: 11px;
+  font-size: var(--type-secondary);
   font-weight: 500;
   background: rgba(239, 68, 68, 0.08);
   border: 1px solid rgba(239, 68, 68, 0.25);

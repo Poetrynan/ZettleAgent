@@ -12,6 +12,7 @@ import {
   type SavedView,
 } from '../../lib/tauri';
 import { t, tf } from '../../lib/i18n';
+import { isLlmConfigured } from '../../lib/backgroundOrganize';
 import {
   parseQuery,
   matchesQuery,
@@ -64,6 +65,9 @@ const DSL_EXAMPLES: Array<[string, string]> = [
  */
 export function Bases() {
   const { state, setCurrentFile, setView, showToast } = useApp();
+  // AI translate needs a model; without one the button is disabled up front
+  // instead of erroring after the click.
+  const llmReady = isLlmConfigured(state.llmConfig);
 
   const [data, setData] = useState<NotesOverview | null>(null);
   const [loading, setLoading] = useState(true);
@@ -336,7 +340,7 @@ export function Bases() {
       showToast(t('overview.nlEmpty'), 'error');
       return;
     }
-    if (!state.llmConfig?.model || !state.llmConfig?.apiUrl) {
+    if (!isLlmConfigured(state.llmConfig)) {
       showToast(t('overview.nlNoConfig'), 'error');
       return;
     }
@@ -492,8 +496,8 @@ export function Bases() {
               type="button"
               className="overview-ai-btn"
               onClick={() => void handleNlTranslate()}
-              disabled={nlLoading || query.trim() === ''}
-              title={t('overview.aiTranslateHint')}
+              disabled={nlLoading || query.trim() === '' || !llmReady}
+              title={llmReady ? t('overview.aiTranslateHint') : t('common.needsModel')}
               data-testid="nl-translate"
             >
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -505,7 +509,7 @@ export function Bases() {
 
           <button
             type="button"
-            className={`overview-chip-btn ${showHelp ? 'is-on' : ''}`}
+            className={`btn btn-sm ${showHelp ? 'is-on' : ''}`}
             onClick={() => setShowHelp(v => !v)}
             aria-expanded={showHelp}
           >
@@ -513,7 +517,7 @@ export function Bases() {
           </button>
 
           {hasFilter && (
-            <button type="button" className="overview-chip-btn" onClick={clearFilters}>
+            <button type="button" className="btn btn-sm" onClick={clearFilters}>
               {t('overview.clearFilters')}
             </button>
           )}
@@ -539,7 +543,7 @@ export function Bases() {
           <div className="overview-columns-wrap">
             <button
               type="button"
-              className={`overview-chip-btn ${showSettings ? 'is-on' : ''}`}
+              className={`btn btn-sm ${showSettings ? 'is-on' : ''}`}
               onClick={() => setShowSettings(v => !v)}
               aria-expanded={showSettings}
               data-testid="view-settings"
@@ -592,14 +596,14 @@ export function Bases() {
                   <div className="overview-settings-row">
                     <button
                       type="button"
-                      className="overview-chip-btn overview-chip-btn-sm"
+                      className="btn btn-sm"
                       onClick={() => { setNamingView(true); setShowSettings(false); }}
                       data-testid="save-view"
                     >
                       {t('overview.saveAsView')}
                     </button>
                     {activeViewId && (
-                      <button type="button" className="overview-chip-btn overview-chip-btn-sm is-danger" onClick={() => void handleDeleteView()}>
+                      <button type="button" className="btn btn-sm is-danger" onClick={() => void handleDeleteView()}>
                         {t('overview.deleteView')}
                       </button>
                     )}
@@ -610,7 +614,7 @@ export function Bases() {
                   <span className="overview-settings-title">{t('overview.graphSignals')}</span>
                   <button
                     type="button"
-                    className={`overview-chip-btn overview-chip-btn-sm ${graphIncluded ? 'is-on' : ''}`}
+                    className={`btn btn-sm btn-sm ${graphIncluded ? 'is-on' : ''}`}
                     onClick={() => void loadData(true)}
                     disabled={graphLoading}
                     data-testid="compute-graph"
@@ -699,7 +703,14 @@ export function Bases() {
             <button type="button" className="btn btn-sm btn-ghost" onClick={() => void handleAddToReview()} data-testid="batch-review">
               {t('overview.batchReview')}
             </button>
-            <button type="button" className="btn btn-sm btn-primary" onClick={() => setBatchOpen(true)} data-testid="batch-ai">
+            <button
+              type="button"
+              className="btn btn-sm btn-primary"
+              onClick={() => setBatchOpen(true)}
+              disabled={!llmReady}
+              title={llmReady ? undefined : t('common.needsModel')}
+              data-testid="batch-ai"
+            >
               {t('overview.batchAi')}
             </button>
             <button type="button" className="btn btn-sm btn-ghost" onClick={clearSelection}>

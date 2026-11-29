@@ -19,7 +19,7 @@ const cardBase: React.CSSProperties = {
 
 const labelStyle: React.CSSProperties = {
   display: 'block',
-  fontSize: 'var(--text-xs)',
+  fontSize: 'var(--type-secondary)',
   fontWeight: 500,
   color: 'var(--text-secondary)',
   marginBottom: 4,
@@ -95,7 +95,7 @@ export function McpServersSection({ isZh }: { isZh: boolean }) {
       {/* Description + where to find MCP tools. The arrow in the title carries the
           direction; this paragraph only has to fill in the how. */}
       <p style={{
-        fontSize: 'var(--text-xs)', color: 'var(--text-secondary)',
+        fontSize: 'var(--type-secondary)', color: 'var(--text-secondary)',
         marginBottom: 'var(--space-3)', lineHeight: 1.7,
       }}>
         {t('settings.mcpClient.desc')}
@@ -106,7 +106,7 @@ export function McpServersSection({ isZh }: { isZh: boolean }) {
         flexWrap: 'wrap',
         gap: 'var(--space-2)',
         marginBottom: 'var(--space-4)',
-        fontSize: 'var(--text-xs)',
+        fontSize: 'var(--type-secondary)',
         color: 'var(--text-secondary)',
       }}>
         <span>{isZh ? '推荐平台：' : 'Find MCP tools at: '}</span>
@@ -145,11 +145,11 @@ export function McpServersSection({ isZh }: { isZh: boolean }) {
                     aria-label={isZh ? '已连接' : 'Connected'}
                   />
                   <div style={{ flex: 1, minWidth: 0 }}>
-                    <div style={{ fontWeight: 600, fontSize: 'var(--text-sm)', lineHeight: 1.4 }}>
+                    <div style={{ fontWeight: 600, fontSize: 'var(--type-secondary)', lineHeight: 1.4 }}>
                       {s.name}
                     </div>
                     <div style={{
-                      fontSize: '11px', color: 'var(--text-tertiary)',
+                      fontSize: 'var(--type-secondary)', color: 'var(--text-tertiary)',
                       overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap',
                     }}>
                       {s.command}
@@ -162,7 +162,7 @@ export function McpServersSection({ isZh }: { isZh: boolean }) {
                       disabled={isTesting}
                       aria-label={isZh ? '测试连接' : 'Test connection'}
                       style={{
-                        fontSize: 'var(--text-xs)', cursor: isTesting ? 'not-allowed' : 'pointer',
+                        fontSize: 'var(--type-secondary)', cursor: isTesting ? 'not-allowed' : 'pointer',
                         opacity: isTesting ? 0.5 : 1, transition: 'opacity 0.2s',
                       }}
                     >
@@ -190,7 +190,7 @@ export function McpServersSection({ isZh }: { isZh: boolean }) {
           padding: 'var(--space-2) var(--space-3)',
           background: 'rgba(34,197,94,0.06)',
           borderRadius: 'var(--radius-sm)',
-          fontSize: 'var(--text-xs)',
+          fontSize: 'var(--type-secondary)',
           marginBottom: 'var(--space-3)',
           border: '1px solid rgba(34,197,94,0.15)',
           lineHeight: 1.5,
@@ -208,7 +208,7 @@ export function McpServersSection({ isZh }: { isZh: boolean }) {
       {/* ── Error ──────────────────────────────────────────────── */}
       {error && (
         <div role="alert" style={{
-          fontSize: 'var(--text-xs)', color: 'var(--danger)',
+          fontSize: 'var(--type-secondary)', color: 'var(--danger)',
           padding: 'var(--space-2) var(--space-3)',
           background: 'rgba(239,68,68,0.05)',
           borderRadius: 'var(--radius-sm)', marginBottom: 'var(--space-3)',
@@ -233,7 +233,7 @@ export function McpServersSection({ isZh }: { isZh: boolean }) {
                 placeholder="https://mcp.modelscope.cn/sse/..."
                 value={newUrl}
                 onChange={e => setNewUrl(e.target.value)}
-                style={{ fontSize: 'var(--text-sm)', width: '100%' }}
+                style={{ fontSize: 'var(--type-secondary)', width: '100%' }}
                 autoFocus
               />
             </div>
@@ -248,7 +248,7 @@ export function McpServersSection({ isZh }: { isZh: boolean }) {
                 placeholder={isZh ? '粘贴你的 API Key' : 'Paste your API Key'}
                 value={newApiKey}
                 onChange={e => setNewApiKey(e.target.value)}
-                style={{ fontSize: 'var(--text-sm)', width: '100%' }}
+                style={{ fontSize: 'var(--type-secondary)', width: '100%' }}
               />
             </div>
             <div>
@@ -261,7 +261,7 @@ export function McpServersSection({ isZh }: { isZh: boolean }) {
                 placeholder={isZh ? '方便自己识别，如"我的AI工具"' : 'e.g. "My AI Tools"'}
                 value={newLabel}
                 onChange={e => setNewLabel(e.target.value)}
-                style={{ fontSize: 'var(--text-sm)', width: '100%' }}
+                style={{ fontSize: 'var(--type-secondary)', width: '100%' }}
               />
             </div>
             <div style={{ display: 'flex', gap: 'var(--space-2)', justifyContent: 'flex-end', marginTop: 'var(--space-1)' }}>
@@ -292,7 +292,7 @@ export function McpServersSection({ isZh }: { isZh: boolean }) {
           className="mcp-add-dashed-btn"
           onClick={() => setShowAdd(true)}
         >
-          <span style={{ fontSize: '15px', fontWeight: 'bold', lineHeight: 1 }}>+</span>
+          <span style={{ fontSize: 'var(--type-section)', fontWeight: 600, lineHeight: 1 }}>+</span>
           <span>{isZh ? '添加 MCP 工具' : 'Add MCP Tool'}</span>
         </button>
       )}

@@ -1,6 +1,6 @@
 import React from 'react';
 import { useApp, View } from '../../contexts/AppContext';
-import { IconSidebar, IconChat, IconSearch } from '../icons';
+import { IconSidebar, IconChat, IconSearch, IconChevronLeft } from '../icons';
 import { t } from '../../lib/i18n';
 
 interface WorkstageHeaderProps {
@@ -12,6 +12,11 @@ interface WorkstageHeaderProps {
   isSidebarOpen: boolean;
   isChatOpen: boolean;
   actions?: React.ReactNode;
+  /**
+   * Full-screen views (Settings) have no sidebar or chat beside them. When set,
+   * the leading button becomes "Back" and the chat toggle is hidden.
+   */
+  onBack?: () => void;
 }
 
 /**
@@ -30,6 +35,7 @@ export function WorkstageHeader({
   isSidebarOpen,
   isChatOpen,
   actions,
+  onBack,
 }: WorkstageHeaderProps) {
   const { state } = useApp();
   const isZh = state.lang === 'zh';
@@ -43,16 +49,29 @@ export function WorkstageHeader({
     <div className="swiss-header-root">
       <header className="swiss-workstage-bar mac-toolbar" aria-label={isZh ? '工具栏' : 'Toolbar'}>
         <div className="swiss-workstage-bar__left">
-          <button
-            type="button"
-            className={`swiss-icon-btn ${isSidebarOpen ? 'active' : ''}`}
-            onClick={toggleSidebar}
-            title={isZh ? '切换侧边栏 (Ctrl+B)' : 'Toggle Sidebar (Ctrl+B)'}
-            aria-label="Toggle Sidebar"
-            aria-pressed={isSidebarOpen}
-          >
-            <IconSidebar size={16} />
-          </button>
+          {onBack ? (
+            <button
+              type="button"
+              className="workstage-back-btn"
+              onClick={onBack}
+              title={isZh ? '返回 (Esc)' : 'Back (Esc)'}
+              data-testid="workstage-back"
+            >
+              <IconChevronLeft size={16} />
+              <span>{isZh ? '返回' : 'Back'}</span>
+            </button>
+          ) : (
+            <button
+              type="button"
+              className={`swiss-icon-btn ${isSidebarOpen ? 'active' : ''}`}
+              onClick={toggleSidebar}
+              title={isZh ? '切换侧边栏 (Ctrl+B)' : 'Toggle Sidebar (Ctrl+B)'}
+              aria-label="Toggle Sidebar"
+              aria-pressed={isSidebarOpen}
+            >
+              <IconSidebar size={16} />
+            </button>
+          )}
 
           <div className="mac-toolbar-title">
             <span className="mac-toolbar-title__main">{viewTitle}</span>
@@ -73,17 +92,19 @@ export function WorkstageHeader({
         <div className="swiss-workstage-bar__right">
           {actions}
 
-          {/* Agent Desk Toggle */}
-          <button
-            type="button"
-            className={`swiss-icon-btn ${isChatOpen ? 'active' : ''}`}
-            onClick={toggleChat}
-            title={t('toolbar.chat')}
-            aria-label={t('toolbar.chat')}
-            aria-pressed={isChatOpen}
-          >
-            <IconChat size={16} />
-          </button>
+          {/* Agent Desk Toggle (not on full-screen views, which hide the chat) */}
+          {!onBack && (
+            <button
+              type="button"
+              className={`swiss-icon-btn ${isChatOpen ? 'active' : ''}`}
+              onClick={toggleChat}
+              title={t('toolbar.chat')}
+              aria-label={t('toolbar.chat')}
+              aria-pressed={isChatOpen}
+            >
+              <IconChat size={16} />
+            </button>
+          )}
         </div>
       </header>
     </div>

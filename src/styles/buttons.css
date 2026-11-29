@@ -1,8 +1,31 @@
-/* ── Button (macOS push buttons) ──────────────────────────────────── */
-/* Default = bordered push button (white raised pill in light mode).
-   .btn-primary = the one default action in a view, filled with the accent.
-   .btn-ghost / .btn-icon = borderless toolbar-style buttons.
-   No lifts, no scale bounces: macOS buttons darken when pressed. */
+:root { --button-status-ink: #fff; }
+:root[data-theme='dark'] { --button-status-ink: var(--bg-primary); }
+
+/* ── Button: the one push-button system ───────────────────────────────
+ *
+ * Every text action in the app uses `.btn`. Feature-specific copies
+ * (.kc-btn, .gap-btn, .wf-btn, .onboarding-btn, .overview-chip-btn) were
+ * folded into it; do not add new ones — add a variant here if an intent is
+ * genuinely missing.
+ *
+ * Sizes (height · text · horizontal padding):
+ *   .btn-sm   24px · 12px/500 · 10px   dense toolbars, table rows, chips
+ *   .btn      28px · 13px/500 · 12px   default
+ *   .btn-lg   32px · 13px/500 · 16px   the single main action of a page
+ *   .btn-icon / .btn-icon-sm   28 / 24px square, icon only (needs aria-label)
+ *
+ * Variants (intent, not color):
+ *   (default)         secondary action: white with a hairline
+ *   .btn-primary      the one main action in a view: near-black fill
+ *   .btn-ghost        low-emphasis action: no fill until hover
+ *   .btn-danger       final confirmation of a destructive action (dialogs)
+ *   .btn-danger-soft  inline destructive action (reject, forget): red text
+ *   .btn-success      completed state of an action (e.g. "Copied")
+ *
+ * States: :disabled, .active / .is-on (toggle pressed), .is-danger.
+ * Icons inside a button are 14px with a 6px gap, whatever size prop the
+ * caller passed, so text and glyph stay aligned across the app.
+ * ──────────────────────────────────────────────────────────────────── */
 
 .btn {
   display: inline-flex;
@@ -12,9 +35,10 @@
   min-height: var(--control-height);
   padding: 0 12px;
   font-family: var(--font-sans);
-  font-size: var(--text-base);
+  font-size: var(--type-body);
   font-weight: 500;
-  line-height: 1;
+  line-height: 1.25;
+  letter-spacing: 0;
   border: none;
   border-radius: var(--radius-control);
   cursor: pointer;
@@ -24,18 +48,26 @@
     box-shadow var(--duration-fast) var(--ease-out);
   white-space: nowrap;
   user-select: none;
+  text-decoration: none;
   background: var(--dash-btn-bg);
   color: var(--text-primary);
   box-shadow: var(--shadow-control);
   position: relative;
 }
 
-.btn:disabled {
-  opacity: 0.45;
-  cursor: default;
+.btn > svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
 }
 
-.btn:hover:not(:disabled):not(.active):not(.btn-primary):not(.btn-danger):not(.btn-success) {
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn:hover:not(:disabled):not(.active):not(.is-on):not(.btn-primary):not(.btn-danger):not(.btn-success) {
   background: var(--dash-btn-hover);
 }
 
@@ -43,23 +75,68 @@
   background: var(--dash-btn-active);
 }
 
-/* Selected state for toggle-like buttons */
-.btn.active {
-  background: var(--accent-tint);
-  color: var(--accent-primary);
-  box-shadow: none;
+.btn:focus-visible {
+  outline: 2px solid var(--focus-color);
+  outline-offset: 2px;
 }
 
-.btn.active:hover {
+/* Toggle pressed (filter chips, view switches). */
+.btn.active,
+.btn.is-on {
+  background: var(--bg-active);
+  color: var(--text-primary);
+  box-shadow: inset 0 0 0 1px var(--border-strong);
+}
+
+.btn.active:hover:not(:disabled),
+.btn.is-on:hover:not(:disabled) {
   background: var(--accent-tint-strong);
 }
 
-/* Default (prominent) action */
+/* ── Sizes ── */
+
+.btn-sm {
+  min-height: var(--control-height-sm);
+  padding: 0 10px;
+  font-size: var(--type-body);
+}
+
+.btn-lg {
+  min-height: var(--control-height-lg);
+  padding: 0 16px;
+}
+
+.btn-icon,
+.btn-icon-sm {
+  padding: 0;
+  min-height: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--text-secondary);
+}
+
+.btn-icon {
+  width: var(--control-height);
+  height: var(--control-height);
+}
+
+.btn-icon-sm {
+  width: var(--control-height-sm);
+  height: var(--control-height-sm);
+}
+
+.btn-icon:hover:not(:disabled),
+.btn-icon-sm:hover:not(:disabled) {
+  background: var(--bg-hover) !important;
+  color: var(--text-primary);
+}
+
+/* ── Variants ── */
+
 .btn.btn-primary {
   background: var(--accent-primary);
-  color: #fff;
-  font-weight: 500;
-  box-shadow: var(--shadow-control);
+  color: var(--text-on-accent);
+  box-shadow: none;
 }
 
 .btn.btn-primary:hover:not(:disabled) {
@@ -70,88 +147,10 @@
   background: var(--accent-primary-pressed);
 }
 
+/* Explicit "secondary" is the default look; kept for callers that name it. */
 .btn-secondary {
   background: var(--dash-btn-bg);
   color: var(--text-primary);
-}
-
-.btn-danger {
-  background: var(--danger);
-  color: #fff;
-}
-
-.btn-danger:hover:not(:disabled) {
-  background: color-mix(in srgb, var(--danger) 88%, #000);
-}
-
-.btn-sm {
-  min-height: var(--control-height-sm);
-  padding: 0 8px;
-  font-size: var(--text-sm);
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  border-radius: var(--radius-control);
-}
-
-.btn-lg {
-  min-height: 34px;
-  padding: 0 18px;
-  font-size: var(--text-base);
-  border-radius: var(--radius-control);
-}
-
-.btn-icon {
-  padding: 0;
-  width: 28px;
-  height: 28px;
-  min-height: 0;
-  background: transparent;
-  box-shadow: none;
-  color: var(--text-secondary);
-}
-
-.btn-icon-sm {
-  padding: 0;
-  width: 22px;
-  height: 22px;
-  min-height: 0;
-  background: transparent;
-  box-shadow: none;
-  color: var(--text-secondary);
-}
-
-.btn-icon:hover:not(:disabled),
-.btn-icon-sm:hover:not(:disabled) {
-  background: var(--bg-hover) !important;
-  color: var(--text-primary);
-}
-
-.chat-toggle-btn {
-  transition: background-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out) !important;
-  position: relative;
-}
-
-.chat-toggle-btn:hover {
-  background: var(--bg-hover) !important;
-  color: var(--text-primary) !important;
-}
-
-.chat-toggle-btn.active {
-  background: var(--bg-active) !important;
-  color: var(--text-primary) !important;
-}
-
-
-/* ── Button Variants ─────────────────────────────────────────────── */
-
-.btn-success {
-  background: var(--success);
-  color: #fff;
-}
-
-.btn-success:hover:not(:disabled) {
-  background: color-mix(in srgb, var(--success) 88%, #000);
 }
 
 .btn-ghost {
@@ -164,3 +163,39 @@
   background: var(--bg-hover) !important;
   color: var(--text-primary);
 }
+
+.btn.btn-danger {
+  background: var(--danger);
+  color: var(--button-status-ink);
+  box-shadow: none;
+}
+
+.btn.btn-danger:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--danger) 88%, #000);
+}
+
+.btn.btn-danger-soft,
+.btn.is-danger {
+  color: var(--danger);
+}
+
+.btn.btn-danger-soft:hover:not(:disabled),
+.btn.is-danger:hover:not(:disabled) {
+  background: var(--danger-bg) !important;
+}
+
+.btn.btn-success {
+  background: var(--success);
+  color: var(--button-status-ink);
+  box-shadow: none;
+}
+
+.btn.btn-success:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--success) 88%, #000);
+}
+
+
+
+
+
+

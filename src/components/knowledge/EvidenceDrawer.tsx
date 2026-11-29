@@ -35,7 +35,7 @@ export function EvidenceDrawer({
     <div className="kc-drawer" role="dialog" aria-label={t('knowledge.evidence.title')}>
       <div className="kc-drawer-head">
         <span className="kc-drawer-title">{t('knowledge.evidence.title')}</span>
-        <button className="kc-btn kc-btn-quiet" onClick={onClose}>
+        <button className="btn btn-ghost" onClick={onClose}>
           {t('knowledge.evidence.close')}
         </button>
       </div>
@@ -101,7 +101,7 @@ function EvidenceCard({
         <span className="kc-evidence-source">{shortSourceLabel(ev)}</span>
         {ev.locator && onOpenSource ? (
           <button
-            className="kc-btn kc-btn-quiet"
+            className="btn btn-ghost"
             onClick={() => {
               const fullLoc = ev.locator!.startsWith('#')
                 ? `${ev.source_id}${ev.locator}`

@@ -110,10 +110,10 @@ export const WorkflowConfigModal: React.FC<WorkflowConfigModalProps> = ({
           </div>
 
           <div className="wf-modal-actions">
-            <button type="button" className="wf-btn wf-btn-secondary" onClick={onClose} disabled={saving}>
+            <button type="button" className="btn" onClick={onClose} disabled={saving}>
               {t('knowledge.cancel')}
             </button>
-            <button type="submit" className="wf-btn wf-btn-primary" disabled={saving}>
+            <button type="submit" className="btn btn-primary" disabled={saving}>
               {saving ? '保存中...' : '保存配置'}
             </button>
           </div>

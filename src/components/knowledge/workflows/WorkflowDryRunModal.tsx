@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { activateOnKey } from '../../../lib/a11y';
 import type { WorkflowRunResult } from '../../../lib/tauri';
 import { t } from '../../../lib/i18n';
 import { IconCheck, IconClose, IconFile, IconSparkle, IconWarning } from '../../icons';
@@ -64,7 +65,7 @@ export const WorkflowDryRunModal: React.FC<WorkflowDryRunModalProps> = ({
           ) : (
             result.actions.map((act, idx) => (
               <div key={idx} className="wf-action-item">
-                <div
+                <div role="button" tabIndex={0} onKeyDown={activateOnKey}
                   className="wf-action-summary-row"
                   onClick={() => setExpandedIndex(expandedIndex === idx ? null : idx)}
                 >
@@ -86,12 +87,12 @@ export const WorkflowDryRunModal: React.FC<WorkflowDryRunModalProps> = ({
         </div>
 
         <div className="wf-modal-actions">
-          <button type="button" className="wf-btn wf-btn-secondary" onClick={onClose} disabled={busy}>
+          <button type="button" className="btn" onClick={onClose} disabled={busy}>
             {t('knowledge.cancel')}
           </button>
           <button
             type="button"
-            className="wf-btn wf-btn-primary"
+            className="btn btn-primary"
             onClick={onConfirmLive}
             disabled={busy || result.actions.length === 0}
           >

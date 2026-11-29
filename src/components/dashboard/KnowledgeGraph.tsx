@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, useCallback, useMemo } from 'react';
+import { activateOnKey } from '../../lib/a11y';
 import { listen } from '@tauri-apps/api/event';
 import { getKnowledgeGraph, GraphData, GraphNode, deleteFile, syncVault } from '../../lib/tauri';
 import { useApp } from '../../contexts/AppContext';
@@ -674,7 +675,7 @@ export function KnowledgeGraph() {
 
       {/* Tips Panel */}
       <div className={`kg-tips ${tipsCollapsed ? 'kg-tips--collapsed' : ''}`}>
-        <span
+        <span role="button" tabIndex={0} onKeyDown={activateOnKey}
           className="kg-tips-title"
           onClick={() => setTipsCollapsed(prev => !prev)}
           style={{ cursor: 'pointer', pointerEvents: 'auto', display: 'inline-flex', alignItems: 'center', gap: 4 }}

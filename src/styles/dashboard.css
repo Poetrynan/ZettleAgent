@@ -10,7 +10,7 @@
   margin: 0 0 4px;
   font-family: var(--font-display);
   font-size: var(--text-3xl);
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -0.015em;
   line-height: 1.2;
   color: var(--text-primary);
@@ -52,7 +52,7 @@
 
 .dash-summary-value {
   font-family: var(--font-display);
-  font-size: 26px;
+  font-size: var(--type-title);
   font-weight: 600;
   line-height: 1.15;
   font-variant-numeric: tabular-nums;
@@ -63,7 +63,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 17px;
+  font-size: var(--type-section);
   line-height: 30px;
 }
 
@@ -118,8 +118,8 @@ hr.dash-divider + .dash-band {
 
 .dash-band-title {
   font-family: var(--font-display);
-  font-size: 22px;
-  font-weight: 700;
+  font-size: var(--type-title);
+  font-weight: 600;
   color: var(--text-primary);
   letter-spacing: -0.01em;
   line-height: 1.2;
@@ -307,12 +307,12 @@ hr.dash-divider + .dash-band {
    no shadow. Just a pale blue glyph. */
 .empty-state > svg,
 .empty-state-badge {
-  color: var(--text-quaternary);
+  color: var(--text-tertiary);
 }
 
 .empty-state-title {
   font-size: var(--text-lg);
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-primary);
   letter-spacing: var(--tracking-tight);
 }
@@ -331,7 +331,7 @@ hr.dash-divider + .dash-band {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 11px;
+  font-size: var(--type-secondary);
   font-weight: 500;
   color: var(--text-secondary);
   background: var(--bg-tertiary);
@@ -389,7 +389,7 @@ hr.dash-divider + .dash-band {
 
 .dashboard-welcome h1 {
   font-size: var(--text-2xl);
-  font-weight: 700;
+  font-weight: 600;
   margin-bottom: var(--space-1);
   letter-spacing: -0.03em;
   line-height: 1.35;
@@ -462,33 +462,13 @@ hr.dash-divider + .dash-band {
 
 /* ── Organize Now Button ─────────────────────────────────────────── */
 
-.btn-organize {
-  position: relative;
-  overflow: hidden;
-  transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1),
-              box-shadow 280ms cubic-bezier(0.16, 1, 0.3, 1),
-              filter 280ms ease;
-}
 
-.btn-organize::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(135deg, rgba(255,255,255,0.18) 0%, transparent 50%);
-  opacity: 0;
-  transition: opacity 280ms ease;
-  pointer-events: none;
-}
 
-.btn-organize::before {
-  display: none;
-}
 
-.btn-organize:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-  filter: grayscale(0.3);
-}
+
+
+
+
 
 
 /* ── Step Cards (Unified Swiss Paper Cards) ─────────────────────── */
@@ -542,7 +522,7 @@ hr.dash-divider + .dash-band {
   background: var(--bg-tertiary);
   border: none;
   font-family: var(--font-sans);
-  font-size: 12px;
+  font-size: var(--type-secondary);
   font-weight: 600;
   color: var(--text-secondary);
   flex-shrink: 0;
@@ -555,7 +535,7 @@ hr.dash-divider + .dash-band {
 .step-badge--health { background: var(--step-health-tint); color: var(--step-health-accent); }
 
 .step-tag {
-  font-size: 10px;
+  font-size: var(--type-caption);
   padding: 2px 8px;
   border-radius: var(--radius-full);
   font-weight: 600;
@@ -580,7 +560,7 @@ hr.dash-divider + .dash-band {
   align-items: center;
   justify-content: center;
   color: var(--text-tertiary);
-  font-size: 18px;
+  font-size: var(--type-title);
   flex-shrink: 0;
   opacity: 0.4;
   transition: opacity 240ms var(--ease-out);
@@ -665,15 +645,15 @@ hr.dash-divider + .dash-band {
 
 .agent-auto-title {
   margin: 0;
-  font-size: 14px;
-  font-weight: 700;
+  font-size: var(--type-section);
+  font-weight: 600;
   color: var(--text-primary);
   line-height: 1.35;
 }
 
 .agent-auto-desc {
   margin: 4px 0 0;
-  font-size: 12px;
+  font-size: var(--type-secondary);
   color: var(--text-secondary);
   line-height: 1.55;
   max-width: 50ch;
@@ -772,14 +752,14 @@ hr.dash-divider + .dash-band {
 }
 
 .agent-auto-toggle-status {
-  font-size: 12px;
+  font-size: var(--type-secondary);
   font-weight: 600;
   color: var(--text-primary);
   line-height: 1.2;
 }
 
 .agent-auto-toggle-hint {
-  font-size: 10px;
+  font-size: var(--type-caption);
   color: var(--text-tertiary);
   line-height: 1.35;
 }
@@ -847,7 +827,7 @@ hr.dash-divider + .dash-band {
 
 .agent-auto-stat-value {
   font-size: var(--text-xl);
-  font-weight: 700;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.02em;
   line-height: 1.1;
@@ -863,7 +843,7 @@ hr.dash-divider + .dash-band {
 }
 
 .agent-auto-stat-label {
-  font-size: 10px;
+  font-size: var(--type-caption);
   font-weight: 600;
   color: var(--text-tertiary);
   margin-top: 4px;
@@ -905,7 +885,7 @@ hr.dash-divider + .dash-band {
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-2);
-  font-size: 11px;
+  font-size: var(--type-secondary);
   color: var(--text-tertiary);
   line-height: 1.5;
 }
@@ -918,7 +898,7 @@ hr.dash-divider + .dash-band {
 
 .agent-auto-idle-note {
   margin: var(--space-2) 0 0;
-  font-size: 11px;
+  font-size: var(--type-secondary);
   color: var(--text-tertiary);
   line-height: 1.5;
 }
@@ -1049,7 +1029,7 @@ hr.dash-divider + .dash-band {
 
 .agent-mini-stat-value {
   font-size: var(--text-2xl);
-  font-weight: 800;
+  font-weight: 600;
   color: var(--text-primary);
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.03em;
@@ -1062,7 +1042,7 @@ hr.dash-divider + .dash-band {
 }
 
 .agent-mini-stat-label {
-  font-size: 11px;
+  font-size: var(--type-secondary);
   color: var(--text-tertiary);
   font-weight: 500;
   margin-top: 6px;
@@ -1143,7 +1123,7 @@ hr.dash-divider + .dash-band {
 }
 
 .gap-analysis-header:focus-visible {
-  outline: 2px solid var(--accent, #3B82F6);
+  outline: 2px solid var(--focus-color);
   outline-offset: 2px;
 }
 
@@ -1157,14 +1137,14 @@ hr.dash-divider + .dash-band {
 .gap-analysis-header-left h3 {
   margin: 0;
   font-size: var(--text-base);
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-primary);
   letter-spacing: -0.01em;
 }
 
 .gap-header-score {
-  font-size: 11px;
-  font-weight: 700;
+  font-size: var(--type-secondary);
+  font-weight: 600;
   padding: 1px 6px;
   border-radius: var(--radius-sm, 2px);
   margin-left: var(--space-2);
@@ -1198,12 +1178,11 @@ hr.dash-divider + .dash-band {
 }
 
 /* ── CTA (Initial state) ── */
+/* Plain content of the card, not a second box inside it: a grey well with
+   its own border nested in the card's border read as a card in a card. */
 .gap-analysis-cta {
   text-align: center;
-  padding: var(--space-6) var(--space-4);
-  background: var(--bg-secondary);
-  border-radius: var(--radius-sm, 2px);
-  border: 1px solid var(--border);
+  padding: var(--space-4) 0;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1239,65 +1218,50 @@ hr.dash-divider + .dash-band {
   justify-content: center;
 }
 
-/* ── Buttons ── */
-.gap-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  min-height: 32px;
-  padding: 6px 14px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm, 2px);
-  font-size: 11px;
-  font-weight: 600;
-  font-family: inherit;
+/* Why deep diagnosis is disabled, with a way to fix it. */
+.gap-cta-hint {
+  margin: var(--space-2) 0 0;
+  font-size: var(--text-xs);
+  color: var(--text-tertiary);
+}
+
+.gap-link-btn {
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--link-color);
+  font: inherit;
   cursor: pointer;
-  transition: all var(--duration-fast) var(--ease-out);
-  white-space: nowrap;
-  box-shadow: var(--shadow-sm);
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 
-.gap-btn:focus-visible {
-  outline: 2px solid var(--accent, #3B82F6);
+.gap-link-btn:hover {
+  color: var(--accent-primary-hover, var(--accent-primary));
+}
+
+.gap-link-btn:focus-visible {
+  outline: 2px solid var(--focus-color);
   outline-offset: 2px;
+  border-radius: 2px;
 }
 
-.gap-btn:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-  transform: none !important;
-}
+/* ── Buttons ── */
 
-.gap-btn-secondary {
-  background: var(--bg-elevated, #FFFFFF);
-  color: var(--text-primary);
-  border-color: var(--border);
-}
 
-.gap-btn-secondary:hover:not(:disabled) {
-  background: var(--bg-hover);
-  border-color: var(--border-strong, var(--border));
-  box-shadow: var(--shadow-md);
-}
 
-.gap-btn-primary {
-  background: var(--text-primary);
-  color: var(--bg-elevated, #FFFFFF);
-  border-color: var(--text-primary);
-}
 
-.gap-btn-primary:hover:not(:disabled) {
-  background: color-mix(in srgb, var(--text-primary) 85%, var(--accent));
-  border-color: color-mix(in srgb, var(--text-primary) 85%, var(--accent));
-  box-shadow: var(--shadow-md);
-}
 
-.gap-btn-sm {
-  min-height: 30px;
-  padding: 5px 12px;
-  font-size: 11px;
-}
+
+
+
+
+
+
+
+
+
+
 
 /* ── Loading State ── */
 .gap-analysis-loading {
@@ -1360,7 +1324,7 @@ hr.dash-divider + .dash-band {
 }
 
 .gap-progress-count {
-  font-size: 10px;
+  font-size: var(--type-caption);
   color: var(--text-secondary);
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
@@ -1395,7 +1359,7 @@ hr.dash-divider + .dash-band {
   border: 1px solid transparent;
   background: transparent;
   color: var(--text-secondary);
-  font-size: 11px;
+  font-size: var(--type-secondary);
   font-weight: 600;
   cursor: pointer;
   border-radius: var(--radius-sm, 2px);
@@ -1430,8 +1394,8 @@ hr.dash-divider + .dash-band {
   border-radius: var(--radius-sm, 2px);
   background-color: var(--bg-secondary);
   color: var(--text-secondary);
-  font-size: 9px;
-  font-weight: 700;
+  font-size: var(--type-caption);
+  font-weight: 600;
   border: 1px solid var(--border);
 }
 
@@ -1502,12 +1466,12 @@ hr.dash-divider + .dash-band {
 
 .gap-score-status {
   font-size: var(--text-sm);
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -0.01em;
 }
 
 .gap-score-desc {
-  font-size: 11px;
+  font-size: var(--type-secondary);
   color: var(--text-secondary);
   line-height: 1.5;
   margin: 0;
@@ -1556,14 +1520,14 @@ hr.dash-divider + .dash-band {
 }
 
 .gap-metric-num {
-  font-size: 14px;
-  font-weight: 700;
+  font-size: var(--type-body);
+  font-weight: 600;
   color: var(--text-primary);
   font-variant-numeric: tabular-nums;
 }
 
 .gap-metric-name {
-  font-size: 10px;
+  font-size: var(--type-caption);
   font-weight: 600;
   color: var(--text-secondary);
 }
@@ -1587,13 +1551,13 @@ hr.dash-divider + .dash-band {
 
 .gap-quick-rec-header h4 {
   margin: 0;
-  font-size: 12px;
-  font-weight: 700;
+  font-size: var(--type-secondary);
+  font-weight: 600;
   color: var(--text-primary);
 }
 
 .gap-quick-rec-body {
-  font-size: 11px;
+  font-size: var(--type-secondary);
   color: var(--text-secondary);
   line-height: 1.6;
 }
@@ -1610,7 +1574,7 @@ hr.dash-divider + .dash-band {
   background: transparent;
   border: none;
   color: var(--accent, #3B82F6);
-  font-size: 11px;
+  font-size: var(--type-secondary);
   font-weight: 600;
   cursor: pointer;
   padding: 0;
@@ -1665,7 +1629,7 @@ hr.dash-divider + .dash-band {
 }
 
 .gap-insight-title {
-  font-size: 12px !important;
+  font-size: var(--type-secondary) !important;
   font-weight: 600;
   color: var(--text-primary);
   flex: 1;
@@ -1674,8 +1638,8 @@ hr.dash-divider + .dash-band {
 }
 
 .gap-insight-badge {
-  font-size: 9px;
-  font-weight: 700;
+  font-size: var(--type-caption);
+  font-weight: 600;
   padding: 1px 6px;
   border-radius: var(--radius-sm, 2px);
   border: 1px solid;
@@ -1685,7 +1649,7 @@ hr.dash-divider + .dash-band {
 }
 
 .gap-insight-desc {
-  font-size: 11px;
+  font-size: var(--type-secondary);
   color: var(--text-secondary);
   line-height: 1.5;
   margin: 0;
@@ -1701,7 +1665,7 @@ hr.dash-divider + .dash-band {
 }
 
 .gap-insight-notes-label {
-  font-size: 9px;
+  font-size: var(--type-caption);
   font-weight: 600;
   color: var(--text-secondary);
 }
@@ -1720,7 +1684,7 @@ hr.dash-divider + .dash-band {
   border: 1px solid var(--border);
   background: var(--bg-secondary);
   color: var(--text-secondary);
-  font-size: 10px;
+  font-size: var(--type-caption);
   font-family: inherit;
   font-weight: 500;
   padding: 2px 8px;
@@ -1779,7 +1743,7 @@ hr.dash-divider + .dash-band {
   padding: 8px 12px;
   background: var(--bg-secondary);
   border-bottom: 1px solid var(--border);
-  font-size: 11px;
+  font-size: var(--type-secondary);
   font-weight: 600;
   color: var(--text-primary);
   letter-spacing: 0.02em;
@@ -1787,7 +1751,7 @@ hr.dash-divider + .dash-band {
 
 .gap-analysis-ai-content {
   padding: 12px 14px !important;
-  font-size: 12px !important;
+  font-size: var(--type-secondary) !important;
   color: var(--text-secondary);
   line-height: 1.65;
   background: var(--bg-elevated, #FFFFFF);
@@ -1811,9 +1775,9 @@ hr.dash-divider + .dash-band {
   line-height: 1.35;
 }
 
-.gap-analysis-ai-content h1 { font-size: 14px; }
-.gap-analysis-ai-content h2 { font-size: 13px; }
-.gap-analysis-ai-content h3 { font-size: 12px; }
+.gap-analysis-ai-content h1 { font-size: var(--type-section); }
+.gap-analysis-ai-content h2 { font-size: var(--type-body); }
+.gap-analysis-ai-content h3 { font-size: var(--type-secondary); }
 
 .gap-analysis-ai-content ul,
 .gap-analysis-ai-content ol {
@@ -1862,14 +1826,14 @@ hr.dash-divider + .dash-band {
 
 .gap-fix-info h4 {
   margin: 0;
-  font-size: 12px;
-  font-weight: 700;
+  font-size: var(--type-secondary);
+  font-weight: 600;
   color: var(--text-primary);
 }
 
 .gap-fix-info p {
   margin: 0;
-  font-size: 11px;
+  font-size: var(--type-secondary);
   color: var(--text-secondary);
   line-height: 1.5;
 }
@@ -1886,7 +1850,7 @@ hr.dash-divider + .dash-band {
   background: var(--success, #10B981);
   color: #FFFFFF !important;
   font-weight: 600;
-  font-size: 11px;
+  font-size: var(--type-secondary);
   cursor: pointer;
   box-shadow: var(--shadow-sm);
   transition: all var(--duration-fast) var(--ease-out);
@@ -1957,7 +1921,7 @@ hr.dash-divider + .dash-band {
 
 .terminal-title {
   color: #8b9bb4;
-  font-size: 11px;
+  font-size: var(--type-secondary);
   font-family: var(--font-mono, 'SF Mono', monospace);
   font-weight: 600;
   margin-right: 32px; /* Centers Title */
@@ -1970,7 +1934,7 @@ hr.dash-divider + .dash-band {
   max-height: 200px;
   overflow-y: auto;
   font-family: var(--font-mono, 'SF Mono', 'Cascadia Code', monospace);
-  font-size: 11px;
+  font-size: var(--type-secondary);
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -2004,7 +1968,7 @@ hr.dash-divider + .dash-band {
 .gap-terminal-line.log-thinking .terminal-text { color: #8b9bb4; }
 .gap-terminal-line.log-tool .terminal-text { color: #fbbf24; font-weight: 600; }
 .gap-terminal-line.log-result .terminal-text { color: var(--sys-teal); }
-.gap-terminal-line.log-done .terminal-text { color: #34d399; font-weight: 700; }
+.gap-terminal-line.log-done .terminal-text { color: #34d399; font-weight: 600; }
 
 /* Terminal flashing cursor */
 .terminal-cursor::after {
@@ -2094,7 +2058,7 @@ hr.dash-divider + .dash-band {
   align-items: center;
   gap: var(--space-2);
   font-size: var(--text-lg);
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-primary);
   font-variant-numeric: tabular-nums;
 }
@@ -2110,7 +2074,7 @@ hr.dash-divider + .dash-band {
 }
 
 .timeline-stat-label {
-  font-size: 10px;
+  font-size: var(--type-caption);
   color: var(--text-tertiary);
   font-weight: 600;
   text-transform: none;
@@ -2146,7 +2110,7 @@ hr.dash-divider + .dash-band {
   border-radius: var(--radius-sm, 2px);
   background: transparent;
   color: var(--text-secondary);
-  font-size: 11px;
+  font-size: var(--type-secondary);
   font-weight: 600;
   cursor: pointer;
   transition: all var(--duration-fast);
@@ -2198,7 +2162,7 @@ hr.dash-divider + .dash-band {
 }
 
 .timeline-empty span {
-  font-size: 11px;
+  font-size: var(--type-secondary);
 }
 
 .timeline-scroll-container {
@@ -2212,8 +2176,8 @@ hr.dash-divider + .dash-band {
 }
 
 .timeline-group-header {
-  font-size: 10px;
-  font-weight: 700;
+  font-size: var(--type-caption);
+  font-weight: 600;
   color: var(--text-tertiary);
   margin-top: 10px;
   margin-bottom: 8px;
@@ -2264,7 +2228,7 @@ hr.dash-divider + .dash-band {
 }
 
 .timeline-event-card:focus-visible {
-  outline: 2px solid var(--accent, #3B82F6);
+  outline: 2px solid var(--focus-color);
   outline-offset: 1px;
 }
 
@@ -2294,8 +2258,8 @@ hr.dash-divider + .dash-band {
 }
 
 .timeline-event-badge {
-  font-size: 10px;
-  font-weight: 700;
+  font-size: var(--type-caption);
+  font-weight: 600;
   padding: 1px 5px;
   border-radius: var(--radius-sm, 2px);
   border: 1px solid var(--border);
@@ -2303,7 +2267,7 @@ hr.dash-divider + .dash-band {
 }
 
 .timeline-event-note {
-  font-size: 11px;
+  font-size: var(--type-secondary);
   font-weight: 600;
   color: var(--text-primary);
   overflow: hidden;
@@ -2312,7 +2276,7 @@ hr.dash-divider + .dash-band {
 }
 
 .timeline-event-details {
-  font-size: 11px;
+  font-size: var(--type-secondary);
   color: var(--text-secondary);
   overflow: hidden;
   text-overflow: ellipsis;
@@ -2320,34 +2284,15 @@ hr.dash-divider + .dash-band {
 }
 
 .timeline-event-time {
-  font-size: 10px;
+  font-size: var(--type-caption);
   color: var(--text-tertiary);
   flex-shrink: 0;
   white-space: nowrap;
 }
 
-.timeline-more-btn {
-  width: fit-content !important;
-  margin: var(--space-2) auto 0 !important;
-  padding: 4px 12px !important;
-  font-size: 11px;
-  color: var(--text-secondary);
-  cursor: pointer;
-  display: flex !important;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-2);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm, 2px);
-  background: var(--bg-elevated, #FFFFFF);
-  transition: all var(--duration-fast);
-}
 
-.timeline-more-btn:hover {
-  background: var(--bg-hover);
-  color: var(--text-primary);
-  border-color: var(--border-strong);
-}
+
+
 
 @media (prefers-reduced-motion: reduce) {
   .timeline-stat-card {
@@ -2374,7 +2319,7 @@ hr.dash-divider + .dash-band {
   border-radius: var(--radius-md);
   background: transparent;
   color: var(--text-tertiary);
-  font-size: 12px;
+  font-size: var(--type-secondary);
   cursor: pointer;
   transition: all 150ms ease;
 }
@@ -2412,15 +2357,15 @@ hr.dash-divider + .dash-band {
 }
 
 .props-editor-label {
-  font-size: 11px;
-  font-weight: 700;
+  font-size: var(--type-secondary);
+  font-weight: 600;
   color: var(--text-tertiary);
   text-transform: none;
   letter-spacing: 0;
 }
 
 .props-editor-count {
-  font-size: 10px;
+  font-size: var(--type-caption);
   color: var(--text-tertiary);
   background: var(--bg-tertiary);
   border: 1px solid var(--border);
@@ -2502,7 +2447,7 @@ hr.dash-divider + .dash-band {
 }
 
 .props-field-key-text {
-  font-size: 12px;
+  font-size: var(--type-secondary);
   font-weight: 500;
   color: var(--text-secondary);
   overflow: hidden;
@@ -2524,7 +2469,7 @@ hr.dash-divider + .dash-band {
   border-radius: var(--radius-sm);
   background: transparent !important;
   color: var(--text-primary) !important;
-  font-size: 12.5px !important;
+  font-size: var(--type-secondary) !important;
   outline: none;
   transition: all 150ms ease;
 }
@@ -2632,7 +2577,7 @@ hr.dash-divider + .dash-band {
   gap: 4px;
   padding: 2px 8px !important;
   border-radius: var(--radius-full) !important;
-  font-size: 11px !important;
+  font-size: var(--type-secondary) !important;
   background: var(--bg-tertiary) !important;
   color: var(--text-secondary) !important;
   border: 1px solid var(--border) !important;
@@ -2649,7 +2594,7 @@ hr.dash-divider + .dash-band {
 
 .props-tag-remove {
   cursor: pointer;
-  font-size: 12px;
+  font-size: var(--type-secondary);
   line-height: 1;
   opacity: 0;
   transition: opacity 150ms ease;
@@ -2670,7 +2615,7 @@ hr.dash-divider + .dash-band {
   border: none;
   background: transparent;
   color: var(--text-primary);
-  font-size: 11.5px;
+  font-size: var(--type-secondary);
   outline: none;
   min-width: 60px;
   flex: 1;
@@ -2699,7 +2644,7 @@ hr.dash-divider + .dash-band {
   border-radius: var(--radius-sm);
   background: var(--bg-primary);
   color: var(--text-secondary);
-  font-size: 11px;
+  font-size: var(--type-secondary);
   cursor: pointer;
   outline: none;
 }
@@ -2719,7 +2664,7 @@ hr.dash-divider + .dash-band {
 
 .props-add-confirm {
   background: var(--accent-primary);
-  color: white;
+  color: var(--text-on-accent);
 }
 
 .props-add-confirm:hover {
@@ -2782,13 +2727,13 @@ hr.dash-divider + .dash-band {
   margin: 0;
   font-family: var(--font-serif);
   font-size: var(--text-sm);
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-primary);
 }
 
 .gap-plan-label {
   font-size: var(--text-xs);
-  font-weight: 700;
+  font-weight: 600;
   text-transform: none;
   letter-spacing: 0;
   color: var(--text-tertiary);
@@ -2857,7 +2802,7 @@ hr.dash-divider + .dash-band {
 
 .gap-plan-group-title {
   font-size: var(--text-xs);
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-primary);
 }
 
@@ -2954,9 +2899,9 @@ hr.dash-divider + .dash-band {
 }
 
 .step-arrow {
-  font-size: 15px;
+  font-size: var(--type-section);
   opacity: 1;
-  color: var(--text-quaternary);
+  color: var(--text-tertiary);
 }
 
 /* Inner tiles sit on the grouped background, not on another card */
@@ -3012,7 +2957,7 @@ hr.dash-divider + .dash-band {
 }
 
 .agent-auto-stat-label {
-  font-size: 11px;
+  font-size: var(--type-secondary);
   font-weight: 400;
   letter-spacing: 0;
 }
@@ -3078,28 +3023,9 @@ hr.dash-divider + .dash-band {
 }
 
 /* Help "?" button — the macOS round help button */
-.mac-help-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 20px;
-  height: 20px;
-  padding: 0;
-  border: none;
-  border-radius: 50%;
-  background: var(--dash-btn-bg);
-  box-shadow: var(--shadow-control);
-  color: var(--text-secondary);
-  font-size: 12px;
-  font-weight: 600;
-  line-height: 1;
-  cursor: pointer;
-  flex-shrink: 0;
-}
 
-.mac-help-btn:hover {
-  color: var(--text-primary);
-}
+
+
 /* Narrow workstage (sidebar + chat open): stack the step rows */
 .dash-page {
   container-type: inline-size;

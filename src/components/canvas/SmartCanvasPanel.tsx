@@ -9,6 +9,7 @@
  *
  * 进度由 InteractiveCanvas 的悬浮进度条统一管理
  */
+import { activateOnKey } from '../../lib/a11y';
 import { useState, useCallback, useEffect, useRef } from 'react';
 import { searchChunks, type SearchResult } from '../../lib/tauri';
 
@@ -183,7 +184,7 @@ export function SmartCanvasPanel({
               const score = result.score != null ? Math.min(99, Math.round(Math.abs(result.score) * 100)) : null;
 
               return (
-                <div
+                <div role="button" tabIndex={0} onKeyDown={activateOnKey}
                   key={index}
                   className={`smart-canvas-result-card ${isSelected ? 'selected' : ''}`}
                   onClick={() => toggleSelect(index)}

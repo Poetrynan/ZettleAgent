@@ -1,4 +1,5 @@
 import React, { useEffect, useState, useCallback } from 'react';
+import { activateOnKey } from '../../lib/a11y';
 import {
   researchAction,
   type Claim,
@@ -9,12 +10,12 @@ import {
   type ReviewDraftItem,
 } from '../../lib/research';
 import { SourceViewer } from './SourceViewer';
+import { IconClose } from '../icons';
 import {
   IconFile,
   IconCheck,
   IconWarning,
   IconContradicted,
-  IconLoader,
   IconSearch,
   IconSparkle,
   IconNetwork,
@@ -203,7 +204,7 @@ export function ClaimsWorkspace({
   const otherEvidence = selectedClaim?.evidence.filter(e => e.role !== 'supports' && e.role !== 'contradicts') ?? [];
 
   return (
-    <div className="claims-workspace">
+    <div className={`claims-workspace${filteredClaims.length === 0 ? ' has-empty-list' : ''}`}>
       {/* Sidebar: Claims list */}
       <aside className="claims-sidebar">
         <div className="claims-sidebar-header">
@@ -218,7 +219,7 @@ export function ClaimsWorkspace({
           </div>
           <button
             type="button"
-            className="kc-btn kc-btn-primary kc-btn-sm"
+            className="btn btn-primary btn-sm"
             onClick={() => setIsCreating(true)}
           >
             + 记录主张
@@ -243,19 +244,8 @@ export function ClaimsWorkspace({
         )}
 
         <div className="claims-list">
-          {loading && claims.length === 0 && (
-            <div className="kc-loading-box">
-              <IconLoader size={16} />
-              <span>读取主张与证据…</span>
-            </div>
-          )}
-
-          {!loading && filteredClaims.length === 0 && (
-            <div className="kc-empty-box">暂无匹配的主张条目</div>
-          )}
-
           {filteredClaims.map(c => (
-            <div
+            <div role="button" tabIndex={0} onKeyDown={activateOnKey}
               key={c.id}
               className={`claim-card ${selectedClaimId === c.id ? 'active' : ''}`}
               onClick={() => handleSelectClaim(c)}
@@ -292,7 +282,12 @@ export function ClaimsWorkspace({
           </div>
         )}
 
-        {!selectedClaim ? (
+        {filteredClaims.length === 0 ? (
+          <div className="claims-placeholder" role="status">
+            <IconFile size={24} aria-hidden="true" />
+            <p>{loading ? '读取主张与证据…' : error ? '无法加载主张条目' : claims.length === 0 ? '还没有主张条目' : '暂无匹配的主张条目'}</p>
+          </div>
+        ) : !selectedClaim ? (
           <div className="claims-placeholder">
             <IconFile size={36} />
             <p>请选择一个左侧主张条目查看支持/反驳证据，或记录新的核心主张。</p>
@@ -320,7 +315,7 @@ export function ClaimsWorkspace({
               <div className="claim-action-buttons">
                 <button
                   type="button"
-                  className="kc-btn kc-btn-ghost"
+                  className="btn btn-ghost"
                   onClick={handleTraceClaim}
                   title="查看主张关联的完整证据与关系依赖链"
                 >
@@ -330,7 +325,7 @@ export function ClaimsWorkspace({
 
                 <button
                   type="button"
-                  className="kc-btn kc-btn-ghost"
+                  className="btn btn-ghost"
                   onClick={handlePreviewImpact}
                   title="修改前预览受影响的笔记、衍生主张与项目"
                 >
@@ -340,7 +335,7 @@ export function ClaimsWorkspace({
 
                 <button
                   type="button"
-                  className="kc-btn kc-btn-ghost"
+                  className="btn btn-ghost"
                   onClick={handleGenerateReviews}
                   title="将本主张转化为有证据支持的复习题草稿并接入 FSRS"
                 >
@@ -355,7 +350,7 @@ export function ClaimsWorkspace({
               <div className="claim-sub-panel">
                 <div className="claim-sub-panel-head">
                   <h4>🔗 主张依赖网络与来源追踪</h4>
-                  <button type="button" className="kc-btn kc-btn-xs" onClick={() => setTraceData(null)}>
+                  <button type="button" className="btn btn-sm" onClick={() => setTraceData(null)}>
                     收起
                   </button>
                 </div>
@@ -383,7 +378,7 @@ export function ClaimsWorkspace({
               <div className="claim-sub-panel impact-panel">
                 <div className="claim-sub-panel-head">
                   <h4>⚠️ 修改影响预估 (Impact Analysis)</h4>
-                  <button type="button" className="kc-btn kc-btn-xs" onClick={() => setImpactData(null)}>
+                  <button type="button" className="btn btn-sm" onClick={() => setImpactData(null)}>
                     收起
                   </button>
                 </div>
@@ -411,7 +406,7 @@ export function ClaimsWorkspace({
               <div className="claim-sub-panel review-panel">
                 <div className="claim-sub-panel-head">
                   <h4>🧠 自动生成的 FSRS 间隔复习题草稿</h4>
-                  <button type="button" className="kc-btn kc-btn-xs" onClick={() => setReviewDrafts(null)}>
+                  <button type="button" className="btn btn-sm" onClick={() => setReviewDrafts(null)}>
                     收起
                   </button>
                 </div>
@@ -468,7 +463,7 @@ export function ClaimsWorkspace({
                         <div className="evidence-card-footer">
                           <button
                             type="button"
-                            className="kc-btn kc-btn-xs"
+                            className="btn btn-sm"
                             onClick={() =>
                               setActiveSource({
                                 path: ev.locator ? `${ev.source_id}${ev.locator}` : ev.source_id,
@@ -481,7 +476,7 @@ export function ClaimsWorkspace({
                           {onOpenFile && (
                             <button
                               type="button"
-                              className="kc-btn kc-btn-xs kc-btn-ghost"
+                              className="btn btn-sm btn-ghost"
                               onClick={() => onOpenFile(ev.source_id)}
                             >
                               打开原文件
@@ -514,7 +509,7 @@ export function ClaimsWorkspace({
                         <div className="evidence-card-footer">
                           <button
                             type="button"
-                            className="kc-btn kc-btn-xs"
+                            className="btn btn-sm"
                             onClick={() =>
                               setActiveSource({
                                 path: ev.locator ? `${ev.source_id}${ev.locator}` : ev.source_id,
@@ -527,7 +522,7 @@ export function ClaimsWorkspace({
                           {onOpenFile && (
                             <button
                               type="button"
-                              className="kc-btn kc-btn-xs kc-btn-ghost"
+                              className="btn btn-sm btn-ghost"
                               onClick={() => onOpenFile(ev.source_id)}
                             >
                               打开原文件
@@ -570,10 +565,11 @@ export function ClaimsWorkspace({
               <h3>记录新论断 / 主张 (New Claim)</h3>
               <button
                 type="button"
-                className="kc-btn kc-btn-icon"
+                className="btn btn-icon-sm"
                 onClick={() => setIsCreating(false)}
+                aria-label="关闭 / Close"
               >
-                ✕
+                <IconClose size={14} />
               </button>
             </header>
             <form onSubmit={handleCreateClaim}>
@@ -701,14 +697,14 @@ export function ClaimsWorkspace({
               <footer className="kc-modal-footer">
                 <button
                   type="button"
-                  className="kc-btn"
+                  className="btn"
                   onClick={() => setIsCreating(false)}
                 >
                   取消
                 </button>
                 <button
                   type="submit"
-                  className="kc-btn kc-btn-primary"
+                  className="btn btn-primary"
                   disabled={submitting}
                 >
                   {submitting ? '保存中…' : '保存主张'}

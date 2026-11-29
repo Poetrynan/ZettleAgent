@@ -5,6 +5,10 @@ export interface ContextMenuItem {
   label: React.ReactNode;
   onClick: () => void;
   danger?: boolean;
+  /** Shown but not actionable (e.g. an AI action with no model configured).
+   *  Clicking does nothing and keeps the menu open; `title` says why. */
+  disabled?: boolean;
+  title?: string;
 }
 
 interface ContextMenuProps {
@@ -108,9 +112,12 @@ export function ContextMenu({ x, y, isOpen, onClose, items }: ContextMenuProps) 
       {items.map((item, idx) => (
         <div
           key={idx}
-          className={`ctx-menu-item${item.danger ? ' ctx-menu-danger' : ''}`}
+          className={`ctx-menu-item${item.danger ? ' ctx-menu-danger' : ''}${item.disabled ? ' ctx-menu-disabled' : ''}`}
           role="menuitem"
+          aria-disabled={item.disabled || undefined}
+          title={item.title}
           onClick={() => {
+            if (item.disabled) return;
             item.onClick();
             onClose();
           }}

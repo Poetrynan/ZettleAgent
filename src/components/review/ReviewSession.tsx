@@ -245,15 +245,15 @@ export function ReviewSession() {
           <IconBrain size={16} /> {t('review.navTitle')}
         </span>
         <span data-testid="review-progress" style={{
-          fontVariantNumeric: 'tabular-nums', fontSize: 'var(--text-sm)', color: 'var(--text-secondary)',
+          fontVariantNumeric: 'tabular-nums', fontSize: 'var(--type-secondary)', color: 'var(--text-secondary)',
         }}>
           {tf('review.progress', index + 1, session.length)}
         </span>
-        <span style={{ fontSize: 'var(--text-xs)', color: 'var(--text-tertiary)' }}>
+        <span style={{ fontSize: 'var(--type-secondary)', color: 'var(--text-tertiary)' }}>
           {tf('review.dueCount', queue?.dueTotal ?? 0)} · {tf('review.newCount', queue?.newTotal ?? 0)}
         </span>
         {current.overdueDays > 0 && (
-          <span data-testid="review-overdue" style={{ fontSize: 'var(--text-xs)', color: 'var(--warning, #d97706)' }}>
+          <span data-testid="review-overdue" style={{ fontSize: 'var(--type-secondary)', color: 'var(--warning, #d97706)' }}>
             {tf('review.overdue', current.overdueDays)}
           </span>
         )}
@@ -306,10 +306,10 @@ export function ReviewSession() {
       {/* ── The card ─────────────────────────────────────────────────── */}
       <div style={{ flex: 1, minHeight: 0, overflowY: 'auto', padding: 'var(--space-5) var(--space-4)' }}>
         <div style={{ maxWidth: 760, margin: '0 auto' }}>
-          <h2 style={{ fontSize: 'var(--text-xl)', fontWeight: 600, marginBottom: 'var(--space-2)' }}>
+          <h2 style={{ fontSize: 'var(--type-section)', fontWeight: 600, marginBottom: 'var(--space-2)' }}>
             {current.title}
           </h2>
-          <div style={{ fontSize: 'var(--text-xs)', color: 'var(--text-tertiary)', marginBottom: 'var(--space-4)' }}>
+          <div style={{ fontSize: 'var(--type-secondary)', color: 'var(--text-tertiary)', marginBottom: 'var(--space-4)' }}>
             {tf('review.reps', current.reps + 1)}
             {current.lapses > 0 && <> · {tf('review.lapses', current.lapses)}</>}
           </div>
@@ -329,7 +329,7 @@ export function ReviewSession() {
               color: 'var(--text-tertiary)',
               textAlign: 'center',
             }}>
-              <span style={{ fontSize: 'var(--text-sm)' }}>{t('review.revealHint')}</span>
+              <span style={{ fontSize: 'var(--type-secondary)' }}>{t('review.revealHint')}</span>
               <button
                 type="button"
                 className="btn btn-primary"
@@ -349,7 +349,7 @@ export function ReviewSession() {
         padding: 'var(--space-3) var(--space-4)',
       }}>
         {error && (
-          <div data-testid="review-grade-error" style={{ fontSize: 'var(--text-xs)', color: 'var(--danger)', marginBottom: 'var(--space-2)' }}>
+          <div data-testid="review-grade-error" style={{ fontSize: 'var(--type-secondary)', color: 'var(--danger)', marginBottom: 'var(--space-2)' }}>
             {error}
           </div>
         )}
@@ -371,14 +371,14 @@ export function ReviewSession() {
                 opacity: revealed ? 1 : 0.5,
               }}
             >
-              <span style={{ fontWeight: 600, fontSize: 'var(--text-sm)' }}>
+              <span style={{ fontWeight: 600, fontSize: 'var(--type-secondary)' }}>
                 <kbd style={{ opacity: 0.6, marginRight: 4 }}>{grade}</kbd>
                 {t(labelKey)}
               </span>
               {/* The interval has to be visible *before* the click, or the four
                   buttons are indistinguishable guesses. */}
               <span data-testid={`review-interval-${grade}`} style={{
-                fontSize: 'var(--text-xs)', fontVariantNumeric: 'tabular-nums', opacity: 0.85,
+                fontSize: 'var(--type-secondary)', fontVariantNumeric: 'tabular-nums', opacity: 0.85,
               }}>
                 {formatInterval(previewFor.get(grade))}
               </span>

@@ -64,7 +64,7 @@
 }
 
 .canvas-template-card .canvas-template-desc {
-  font-size: 11px;
+  font-size: var(--type-secondary);
   color: var(--text-tertiary, #6b7280);
   line-height: 1.4;
   display: -webkit-box;

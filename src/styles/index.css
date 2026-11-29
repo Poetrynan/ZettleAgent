@@ -22,12 +22,28 @@
      title3 15, title2 17, title1 22, large title 26. */
   --text-xs: 0.6875rem;   /* 11 */
   --text-sm: 0.75rem;     /* 12 */
-  --text-base: 0.8125rem; /* 13 */
-  --text-lg: 0.9375rem;   /* 15 */
+  --text-base: 0.875rem;  /* 14 */
+  --text-lg: 1rem;        /* 16 */
   --text-xl: 1.0625rem;   /* 17 */
-  --text-2xl: 1.375rem;   /* 22 */
-  --text-3xl: 1.625rem;   /* 26 */
+  /* Display sizes kept modest: page titles are 20px, not a banner. */
+  --text-2xl: 1.25rem;    /* 20 */
+  --text-3xl: 1.375rem;   /* 22 */
   --text-reading: 1rem;    /* note body: 16px, Bear/Craft-like reading size */
+
+  /* ── Type roles: use these, not literal px ──────────────────────
+     One scale for the whole interface (desktop convention: 14px body;
+     note reading text keeps --text-reading). Adjacent roles differ by a
+     clear step, and weight does part of the work:
+       caption    11  badges, shortcut keys, timestamps — the floor
+       secondary  12  descriptions, metadata, secondary cells
+       body       14  text, buttons, inputs, list rows (400–500)
+       section    16  section headings (600)
+       title      20  page titles (600)                               */
+  --type-caption: var(--text-xs);    /* 11 */
+  --type-secondary: var(--text-sm);  /* 12 */
+  --type-body: var(--text-base);     /* 14 */
+  --type-section: var(--text-lg);    /* 16 */
+  --type-title: var(--text-2xl);     /* 20 */
 
   --leading-tight: 1.25;
   --leading-normal: 1.45;
@@ -48,17 +64,17 @@
   --space-10: 2.5rem;
   --space-12: 3rem;
 
-  /* ── Radius (macOS 26: generous, concentric corners) ──────────
-     small chips 6 · controls/rows 8 · cards/popovers 14 ·
-     sheets/large panels 20 · push buttons & segmented = capsule.
+  /* ── Radius ────────────────────────────────────────────────────
+     small chips 6 · controls/rows 8 · cards/popovers 12 ·
+     sheets/large panels 16 · push buttons & segmented = capsule.
      Inner radius = outer radius − padding, so nested shapes stay
-     concentric (e.g. 14px card with 6px inset → 8px rows). */
+     concentric (e.g. 12px card with 4px inset → 8px rows). */
   --radius-sm: 6px;
   --radius-md: 8px;
-  --radius-lg: 14px;
-  --radius-xl: 20px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
   --radius-full: 9999px;
-  --radius-control: var(--radius-full);
+  --radius-control: var(--radius-md);
 
   /* ── Transitions ──────────────────────────────────────────────── */
   /* Short and quiet. Frequent interactions get no motion beyond color;
@@ -85,7 +101,8 @@
   --header-height: 52px;   /* unified title bar + toolbar */
   --toolbar-height: 38px;
   --control-height: 28px;  /* regular push button / field */
-  --control-height-sm: 22px;
+  --control-height-sm: 24px;  /* WCAG 2.5.8 minimum target */
+  --control-height-lg: 32px;
   --row-height: 28px;      /* sidebar / list rows */
 }
 
@@ -191,7 +208,7 @@ body {
 
   /* The Context Strip drops the file breadcrumb; only the chat toggle survives. */
   .context-strip-view {
-    font-size: 13px;
+    font-size: var(--type-body);
   }
 
   .context-strip-file {
@@ -238,16 +255,17 @@ body {
 
 /* ── Focus ──────────────────────────────────────────────────────── */
 
-/* macOS keyboard focus: a soft accent ring hugging the control. */
+/* Keyboard focus: a soft blue ring hugging the control. Blue, not the
+   (monochrome) accent, so focus stays visible next to black buttons. */
 :focus-visible {
-  outline: 3px solid color-mix(in srgb, var(--accent-primary) 45%, transparent);
+  outline: 3px solid var(--focus-color);
   outline-offset: 1px;
 }
 
 /* ── Links ──────────────────────────────────────────────────────── */
 
 a {
-  color: var(--accent-primary);
+  color: var(--link-color);
   text-decoration: none;
   transition: color var(--duration-fast) var(--ease-out);
 }
@@ -409,7 +427,7 @@ pre code {
 
 .logo-zettel {
   font-family: var(--font-display);
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-primary);
   letter-spacing: -0.01em;
   line-height: 1.35;
@@ -430,7 +448,7 @@ pre code {
 .logo-agent-lambda {
   display: block;
   font-family: 'Outfit', var(--font-sans), sans-serif;
-  font-weight: 700;
+  font-weight: 600;
   font-size: 1.05em;
   line-height: 1;
   padding: 0.16em 0.04em 0.06em;
@@ -562,14 +580,14 @@ input[type="range"]::-moz-range-thumb {
 
 .app-error-boundary-title {
   margin: 0;
-  font-size: 20px;
-  font-weight: 700;
+  font-size: var(--type-title);
+  font-weight: 600;
 }
 
 .app-error-boundary-message {
   margin: 0;
   color: var(--text-secondary);
-  font-size: 14px;
+  font-size: var(--type-body);
   max-width: 400px;
   text-align: center;
   line-height: 1.5;
@@ -581,7 +599,7 @@ input[type="range"]::-moz-range-thumb {
   border-radius: var(--radius-md);
   border: none;
   background: var(--accent-primary);
-  color: #fff;
+  color: var(--text-on-accent);
   font-size: var(--text-base);
   font-weight: 500;
   cursor: pointer;

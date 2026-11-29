@@ -107,7 +107,7 @@ export function SourceViewer({
             {onOpenFile && (
               <button
                 type="button"
-                className="kc-btn kc-btn-ghost kc-btn-sm"
+                className="btn btn-ghost btn-sm"
                 onClick={() => onOpenFile(cleanPath)}
                 title="在编辑器中打开完整笔记"
               >
@@ -118,7 +118,7 @@ export function SourceViewer({
             {onClose && (
               <button
                 type="button"
-                className="kc-btn kc-btn-icon"
+                className="btn btn-icon-sm"
                 onClick={onClose}
                 aria-label="关闭查看器"
               >

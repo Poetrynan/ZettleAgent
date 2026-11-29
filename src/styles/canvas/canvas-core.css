@@ -129,8 +129,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 32px;
-  height: 32px;
+  width: var(--control-height-lg);
+  height: var(--control-height-lg);
   padding: 0;
   font-size: 0;
   color: var(--text-secondary);

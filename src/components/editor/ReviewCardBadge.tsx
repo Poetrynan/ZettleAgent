@@ -94,7 +94,7 @@ export function ReviewCardBadge({ filePath }: { filePath: string }) {
 
   return (
     <div className="review-badge" style={rowStyle} data-testid="review-in-deck">
-      <span style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 'var(--text-xs)', color: 'var(--text-secondary)' }}>
+      <span style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 'var(--type-secondary)', color: 'var(--text-secondary)' }}>
         <IconCheck size={14} /> {t('review.inDeck')}
         <span style={{ fontFamily: 'var(--font-mono, monospace)', color: 'var(--text-tertiary)' }}>
           {tf('review.nextReview', dueLabel)}

@@ -1,4 +1,5 @@
 import { useState, useCallback, useMemo, useEffect, useRef, ReactNode } from 'react';
+import { activateOnKey } from '../../lib/a11y';
 import { parse as yamlParse, stringify as yamlStringify } from 'yaml';
 
 // ── YAML frontmatter parsing ────────────────────────────────────
@@ -218,7 +219,7 @@ export function PropertiesEditor({ content, onChange, lang }: PropertiesEditorPr
   return (
     <div className="props-editor">
       {/* Header */}
-      <div className="props-editor-header" onClick={toggleCollapsed}>
+      <div role="button" tabIndex={0} onKeyDown={activateOnKey} className="props-editor-header" onClick={toggleCollapsed}>
         <div className="props-editor-header-left">
           <svg
             width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"
@@ -375,7 +376,7 @@ function TagListEditor({ tags, onChange, lang }: { tags: string[]; onChange: (t:
       {tags.map(tag => (
         <span key={tag} className="props-tag-pill">
           {tag}
-          <span className="props-tag-remove" onClick={() => removeTag(tag)}>&times;</span>
+          <span role="button" tabIndex={0} onKeyDown={activateOnKey} className="props-tag-remove" onClick={() => removeTag(tag)}>&times;</span>
         </span>
       ))}
       <input

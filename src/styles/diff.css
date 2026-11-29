@@ -25,7 +25,7 @@
 }
 
 .diff-approval-icon {
-  font-size: 16px;
+  font-size: var(--type-section);
 }
 
 .diff-approval-title {
@@ -76,7 +76,7 @@
 }
 
 .diff-approval-btn:focus-visible {
-  outline: 2px solid var(--accent, #3b82f6);
+  outline: 2px solid var(--focus-color);
   outline-offset: 2px;
 }
 
@@ -94,7 +94,7 @@
   border-color: var(--vermilion);
   color: #FFFFFF;
   font-family: var(--font-serif);
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.02em;
 }
 
@@ -120,7 +120,7 @@
 /* ── Structured Diff View (new DiffApprovalCard) ──────────────── */
 
 .diff-approval-icon-warn {
-  font-size: 16px;
+  font-size: var(--type-section);
 }
 
 .diff-approval-title-area {
@@ -316,7 +316,7 @@
 }
 
 .diff-expand-toggle:focus-visible {
-  outline: 2px solid var(--accent, #3b82f6);
+  outline: 2px solid var(--focus-color);
   outline-offset: 2px;
 }
 
@@ -384,7 +384,7 @@
 
 .diff-line-removed .diff-prefix {
   color: var(--danger);
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .diff-line-added {
@@ -394,7 +394,7 @@
 
 .diff-line-added .diff-prefix {
   color: var(--success);
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .diff-line-unchanged {
@@ -402,12 +402,12 @@
 }
 
 .diff-line-unchanged .diff-prefix {
-  color: var(--text-quaternary);
+  color: var(--text-tertiary);
 }
 
 .diff-line-more {
   padding: var(--space-2) var(--space-3);
-  color: var(--text-quaternary);
+  color: var(--text-tertiary);
   font-style: italic;
   font-size: var(--text-2xs);
 }
@@ -462,7 +462,7 @@
 
 .diff-rename-arrow {
   color: var(--text-secondary);
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .diff-rename-new {

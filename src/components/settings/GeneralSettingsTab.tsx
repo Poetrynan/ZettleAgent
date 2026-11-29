@@ -81,7 +81,7 @@ export function GeneralSettingsTab({
         <h2 style={sectionTitle}>
           <IconGlobe size={18} /> {t('settings.language')}
         </h2>
-        <div style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)', marginBottom: 'var(--space-3)', lineHeight: 1.5 }}>
+        <div style={{ fontSize: 'var(--type-secondary)', color: 'var(--text-secondary)', marginBottom: 'var(--space-3)', lineHeight: 1.5 }}>
           {isZh ? '选择应用程序界面的显示语言。' : 'Choose the display language for the application.'}
         </div>
         <div className="language-segment-row" role="radiogroup" aria-label={t('settings.language')} style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 'var(--space-2)' }}>
@@ -115,7 +115,7 @@ export function GeneralSettingsTab({
         <h2 style={sectionTitle}>
           <IconMoon size={18} /> {t('settings.appearance')}
         </h2>
-        <div style={{ fontSize: 'var(--text-xs)', color: 'var(--text-tertiary)', marginBottom: 'var(--space-3)', lineHeight: 1.5 }}>
+        <div style={{ fontSize: 'var(--type-secondary)', color: 'var(--text-tertiary)', marginBottom: 'var(--space-3)', lineHeight: 1.5 }}>
           {t('settings.appearanceDesc')}
         </div>
         <div className="theme-segment-row" role="radiogroup" aria-label={t('settings.appearance')}>
@@ -146,7 +146,7 @@ export function GeneralSettingsTab({
         <h2 style={sectionTitle}>
           <IconGraph size={18} /> {t('settings.methodology')}
         </h2>
-        <div style={{ fontSize: 'var(--text-xs)', color: 'var(--text-tertiary)', marginBottom: 'var(--space-3)', lineHeight: 1.5 }}>
+        <div style={{ fontSize: 'var(--type-secondary)', color: 'var(--text-tertiary)', marginBottom: 'var(--space-3)', lineHeight: 1.5 }}>
           {t('settings.methodologyDesc')}
         </div>
         <div className="methodology-grid">
@@ -172,7 +172,7 @@ export function GeneralSettingsTab({
         <h2 style={sectionTitle}>
           <IconNote size={18} /> {t('settings.dailyNoteLoc')}
         </h2>
-        <div style={{ fontSize: 'var(--text-xs)', color: 'var(--text-tertiary)', marginBottom: 'var(--space-3)', lineHeight: 1.6 }}>
+        <div style={{ fontSize: 'var(--type-secondary)', color: 'var(--text-tertiary)', marginBottom: 'var(--space-3)', lineHeight: 1.6 }}>
           {t('settings.dailyNoteDesc')}
         </div>
         <div className="storage-path-display">
@@ -216,7 +216,7 @@ export function GeneralSettingsTab({
         <h2 style={sectionTitle}>
           <IconFolder size={18} /> {t('settings.newFolderLoc')}
         </h2>
-        <div style={{ fontSize: 'var(--text-xs)', color: 'var(--text-tertiary)', marginBottom: 'var(--space-3)', lineHeight: 1.6 }}>
+        <div style={{ fontSize: 'var(--type-secondary)', color: 'var(--text-tertiary)', marginBottom: 'var(--space-3)', lineHeight: 1.6 }}>
           {t('settings.newFolderDesc')}
         </div>
         <div className="storage-path-display">
@@ -287,7 +287,7 @@ export function GeneralSettingsTab({
       {/* Data Storage */}
       <div className="settings-section-card storage-card">
         <h2 style={sectionTitle}><IconDatabase size={18} /> {t('settings.dataStorage')}</h2>
-        <div style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)', marginBottom: 'var(--space-3)', lineHeight: 1.6 }}>{t('settings.dataStorageDesc')}</div>
+        <div style={{ fontSize: 'var(--type-secondary)', color: 'var(--text-secondary)', marginBottom: 'var(--space-3)', lineHeight: 1.6 }}>{t('settings.dataStorageDesc')}</div>
         <div className="storage-info-grid">
           <div className="storage-info-item">
             <div className="storage-info-label">

@@ -136,6 +136,57 @@
   color: var(--text-tertiary);
 }
 
+/* Canvas Plan goal picker: a segmented control instead of a native <select>,
+   whose popup list is drawn by the OS and cannot follow the theme. */
+.smart-canvas-segmented {
+  display: flex;
+  flex: 1;
+  gap: 2px;
+  padding: 3px;
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+}
+
+.smart-canvas-segment {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 5px 6px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: var(--text-xs);
+  font-family: var(--font-sans);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, box-shadow 0.15s;
+}
+
+.smart-canvas-segment:hover:not(:disabled):not(.active) {
+  color: var(--text-primary);
+  background: color-mix(in srgb, var(--text-primary) 6%, transparent);
+}
+
+.smart-canvas-segment.active {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08), 0 0 0 1px var(--border-subtle);
+}
+
+.smart-canvas-segment:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--accent-secondary-border);
+}
+
+.smart-canvas-segment:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
 .smart-canvas-search-btn {
   display: flex;
   align-items: center;
@@ -144,7 +195,7 @@
   height: 30px;
   border: none;
   background: var(--accent-secondary);
-  color: #fff;
+  color: var(--text-on-accent);
   border-radius: var(--radius-md);
   cursor: pointer;
   transition: all 150ms ease;
@@ -200,13 +251,13 @@
 }
 
 .smart-canvas-results-count {
-  font-size: 11px;
+  font-size: var(--type-secondary);
   color: var(--text-tertiary);
   font-weight: 500;
 }
 
 .smart-canvas-select-all {
-  font-size: 11px;
+  font-size: var(--type-secondary);
   color: var(--accent-secondary);
   background: none;
   border: none;
@@ -280,7 +331,7 @@
 }
 
 .smart-canvas-result-score {
-  font-size: 10px;
+  font-size: var(--type-caption);
   font-weight: 600;
   color: var(--accent-secondary);
   background: var(--accent-secondary-bg);
@@ -290,7 +341,7 @@
 }
 
 .smart-canvas-result-snippet {
-  font-size: 11px;
+  font-size: var(--type-secondary);
   color: var(--text-tertiary);
   line-height: 1.45;
   display: -webkit-box;
@@ -313,7 +364,7 @@
   gap: 6px;
   padding: 9px 16px;
   background: var(--accent-secondary);
-  color: white;
+  color: var(--text-on-accent);
   border: none;
   border-radius: var(--radius-md);
   font-size: var(--text-sm);
@@ -362,7 +413,7 @@
 
 .smart-canvas-empty-hint,
 .smart-canvas-hint-detail {
-  font-size: 11px !important;
+  font-size: var(--type-secondary) !important;
   color: var(--text-tertiary);
   opacity: 0.7;
 }
@@ -402,7 +453,7 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 12px;
+  font-size: var(--type-secondary);
   color: var(--text-tertiary);
   opacity: 0.4;
   transition: all 0.3s ease;
@@ -425,7 +476,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 10px;
+  font-size: var(--type-caption);
   font-weight: 600;
   background: var(--bg-tertiary);
   border: 1.5px solid var(--border);
@@ -467,7 +518,7 @@
 .canvas-agent-progress-label {
   white-space: nowrap;
   font-weight: 500;
-  font-size: 11px;
+  font-size: var(--type-secondary);
 }
 
 .canvas-agent-progress-line {
@@ -535,7 +586,7 @@
   border: none;
   outline: none;
   color: var(--text-primary);
-  font-size: 13px;
+  font-size: var(--type-body);
   min-width: 200px;
 }
 
@@ -543,28 +594,11 @@
   color: var(--text-tertiary);
 }
 
-.canvas-smart-search-btn {
-  flex-shrink: 0;
-  padding: 5px 16px;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--accent-secondary-border);
-  background: var(--accent-secondary-bg);
-  color: var(--accent-secondary);
-  font-size: 12px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.15s ease;
-}
 
-.canvas-smart-search-btn:hover:not(:disabled) {
-  background: rgba(59, 130, 246, 0.15);
-  border-color: rgba(59, 130, 246, 0.5);
-}
 
-.canvas-smart-search-btn:disabled {
-  opacity: 0.4;
-  cursor: not-allowed;
-}
+
+
+
 
 .canvas-smart-progress {
   padding: 0 16px 14px 16px;
@@ -641,7 +675,7 @@
 
 .canvas-smart-label {
   margin-top: 8px;
-  font-size: 12px;
+  font-size: var(--type-secondary);
   color: var(--text-secondary);
   display: flex;
   align-items: center;
@@ -651,7 +685,7 @@
 }
 
 .canvas-smart-percent {
-  font-size: 11px;
+  font-size: var(--type-secondary);
   font-weight: 600;
   color: var(--accent-secondary);
   background: var(--accent-secondary-bg);
@@ -681,17 +715,9 @@
   margin: 0 2px;
 }
 
-.canvas-smart-layout-btn {
-  border-color: var(--canvas-accent-border) !important;
-  background: var(--canvas-accent-bg) !important;
-  color: var(--canvas-accent) !important;
-  white-space: nowrap;
-}
 
-.canvas-smart-layout-btn:hover:not(:disabled) {
-  background: color-mix(in srgb, var(--accent-primary) 18%, transparent) !important;
-  border-color: color-mix(in srgb, var(--accent-primary) 50%, transparent) !important;
-}
+
+
 
 
 /* ════════════════════════════════════════════════════════════════════
@@ -703,13 +729,13 @@
 }
 
 .web-node-fallback-strip span {
-  font-size: 11px;
+  font-size: var(--type-secondary);
   color: var(--text-tertiary);
   font-weight: 500;
 }
 
 .web-node-fallback-strip button {
-  font-size: 10.5px;
+  font-size: var(--type-caption);
   font-weight: 600;
   color: var(--accent-secondary);
   background: none;

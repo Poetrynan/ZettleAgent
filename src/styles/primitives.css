@@ -19,17 +19,17 @@
 }
 
 .status-stamp--xs {
-  font-size: 10px;
+  font-size: var(--type-caption);
   padding: 2px 6px;
 }
 
 .status-stamp--sm {
-  font-size: 11px;
+  font-size: var(--type-secondary);
   padding: 3px 8px;
 }
 
 .status-stamp--md {
-  font-size: 12px;
+  font-size: var(--type-secondary);
   padding: 4px 10px;
 }
 
@@ -86,7 +86,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 11px;
+  font-size: var(--type-secondary);
   font-family: var(--font-sans);
   color: var(--text-secondary);
   background: var(--bg-tertiary);
@@ -124,12 +124,12 @@
 
 .provenance-line__subpath {
   color: var(--text-tertiary);
-  font-size: 10px;
+  font-size: var(--type-caption);
 }
 
 .provenance-line__meta {
   color: var(--text-tertiary);
-  font-size: 10px;
+  font-size: var(--type-caption);
   margin-left: auto;
   padding-left: 6px;
 }
@@ -173,12 +173,12 @@
 }
 
 .decision-gate__scope {
-  font-size: 11px;
+  font-size: var(--type-secondary);
   color: var(--text-tertiary);
 }
 
 .decision-gate__impact {
-  font-size: 12px;
+  font-size: var(--type-secondary);
   color: var(--text-secondary);
   line-height: 1.45;
   background: var(--bg-secondary);
@@ -188,14 +188,14 @@
 }
 
 .decision-gate__impact-label {
-  font-size: 12px;
+  font-size: var(--type-secondary);
   font-weight: 600;
   color: var(--text-primary);
   margin-right: 4px;
 }
 
 .decision-gate__body {
-  font-size: 12px;
+  font-size: var(--type-secondary);
   color: var(--text-secondary);
 }
 
@@ -255,7 +255,7 @@
 
 .inspector-slot__close {
   color: var(--text-tertiary);
-  font-size: 11px;
+  font-size: var(--type-secondary);
 }
 
 .inspector-slot__close:hover {
@@ -321,8 +321,8 @@
 
 .mac-toolbar-title__main {
   font-family: var(--font-display);
-  font-size: 13px;
-  font-weight: 700;
+  font-size: var(--type-body);
+  font-weight: 600;
   color: var(--text-primary);
   white-space: nowrap;
   overflow: hidden;
@@ -330,7 +330,7 @@
 }
 
 .mac-toolbar-title__sub {
-  font-size: 11px;
+  font-size: var(--type-secondary);
   color: var(--text-secondary);
   white-space: nowrap;
   overflow: hidden;
@@ -342,8 +342,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 30px;
-  height: 26px;
+  width: var(--control-height);
+  height: var(--control-height);
   border: none;
   background: transparent;
   color: var(--text-secondary);
@@ -355,6 +355,34 @@
 .swiss-icon-btn:hover {
   color: var(--text-primary);
   background: var(--bg-hover);
+}
+
+/* "Back" in the title bar of full-screen views (Settings). Same height and
+   colors as the icon buttons, with a label. */
+.workstage-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 26px;
+  padding: 0 10px 0 6px;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  border-radius: var(--radius-md);
+  font: inherit;
+  font-size: var(--text-sm);
+  cursor: pointer;
+  transition: background-color var(--duration-fast) ease, color var(--duration-fast) ease;
+}
+
+.workstage-back-btn:hover {
+  color: var(--text-primary);
+  background: var(--bg-hover);
+}
+
+.workstage-back-btn:focus-visible {
+  outline: 2px solid var(--focus-color);
+  outline-offset: 1px;
 }
 
 .swiss-icon-btn:active {
@@ -386,7 +414,7 @@
   border: none;
   border-radius: var(--radius-md);
   font-family: var(--font-sans);
-  font-size: 12px;
+  font-size: var(--type-secondary);
   font-weight: 500;
   color: var(--text-primary);
   cursor: pointer;
@@ -425,7 +453,7 @@
   border-radius: 5px;
   background: var(--bg-tertiary);
   font-family: var(--font-sans);
-  font-size: 11px;
+  font-size: var(--type-secondary);
   font-weight: 500;
   color: var(--text-secondary);
   cursor: pointer;
@@ -438,7 +466,7 @@
 }
 
 .swiss-saved-stamp {
-  font-size: 11px;
+  font-size: var(--type-secondary);
   font-weight: 400;
   letter-spacing: 0;
   color: var(--text-tertiary);
@@ -460,7 +488,7 @@
   background: var(--stamp-pending-bg);
   font-family: var(--font-sans);
   font-weight: 600;
-  font-size: 11px;
+  font-size: var(--type-secondary);
   letter-spacing: 0;
   text-transform: none;
   transform: none;
@@ -483,7 +511,7 @@
 }
 
 .doc-desk-category {
-  font-size: 12px;
+  font-size: var(--type-secondary);
   font-weight: 500;
   color: var(--text-secondary);
   letter-spacing: 0;
@@ -495,8 +523,8 @@
 
 .doc-desk-title {
   font-family: var(--font-display);
-  font-size: 26px;
-  font-weight: 700;
+  font-size: var(--type-title);
+  font-weight: 600;
   line-height: 1.2;
   color: var(--text-primary);
   letter-spacing: -0.01em;
@@ -507,7 +535,7 @@
   display: flex;
   align-items: center;
   gap: 16px;
-  font-size: 11px;
+  font-size: var(--type-secondary);
   color: var(--text-tertiary);
   letter-spacing: 0;
   text-transform: none;
@@ -523,6 +551,6 @@
   border: none;
   border-radius: var(--radius-md);
   padding: 8px 12px;
-  font-size: 12px;
+  font-size: var(--type-secondary);
   color: var(--text-secondary);
 }

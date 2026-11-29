@@ -28,21 +28,21 @@
 
 /* ══ Final macOS layer ════════════════════════════════════════════
  * Loaded after every component stylesheet above. Keeps shapes
- * concentric: capsule tracks hold capsule segments, rounded cards
+ * concentric: capsule tracks hold capsule segments,
+rounded cards
  * hold rounded rows.
  * ═══════════════════════════════════════════════════════════════════ */
 
-/* Segmented controls: capsule track, capsule thumb */
+/* Segmented controls: capsule track,
+capsule thumb */
 .mac-segmented > button,
 .mac-segmented > [role="tab"],
 .mac-segmented > [role="radio"],
 .search-mode-pill,
-.search-mode-btn,
 .swiss-nav-tab,
 .settings-lang-switcher .lang-btn,
 .chat-mode-tab,
 .kg-settings-tab-btn,
-.model-tag-btn,
 .theme-switch-btn,
 .onboarding-theme-btn {
   border-radius: var(--radius-full) !important;
@@ -57,7 +57,6 @@ select {
 
 input[type="search"],
 .search-panel-input,
-.overview-search,
 .sidebar-search-input {
   border-radius: var(--radius-full) !important;
 }
@@ -80,7 +79,6 @@ input[type="search"],
 /* Icon-only toolbar buttons: round */
 .swiss-icon-btn,
 .tree-hover-btn,
-.sidebar-tree-toolbar-btn,
 .modal-close-btn,
 .search-panel-close,
 .chat-copy-btn,
@@ -196,7 +194,7 @@ input[type="search"],
 .milkdown .milkdown-code-block .cm-gutterElement,
 .milkdown .milkdown-code-block .cm-activeLineGutter {
   background: transparent !important;
-  color: var(--text-quaternary) !important;
+  color: var(--text-tertiary) !important;
 }
 
 .milkdown .milkdown-code-block .cm-activeLine {
@@ -209,10 +207,12 @@ input[type="search"],
   background: var(--bg-elevated) !important;
   box-shadow: var(--shadow-control);
 }
-/* ══ Inset panel layout (after Anytype .sidebarPage / AFFiNE / macOS 26) ══
- * The sidebar and rail sit directly on the window material; the workstage
- * and the chat inspector are rounded cards floating on it, so no content
- * area runs into a hard square window edge.
+/* ══ Flush layout ═══════════════════════════════════════════════════════
+ * The sidebar and rail sit on the grey window material; the workstage and
+ * the chat run edge to edge, separated from it and from each other by one
+ * hairline. No floating rounded panels: a card-shaped workstage inside the
+ * window was the outermost layer of card-in-card nesting on every page, and
+ * left a strip and a gutter around full-screen views like Settings.
  * ═════════════════════════════════════════════════════════════════════ */
 .app-shell {
   background: var(--bg-secondary);
@@ -227,25 +227,32 @@ input[type="search"],
 }
 
 .app-main {
-  margin: 8px 8px 8px 0;
-  border-radius: var(--radius-lg);
-  border: 0.5px solid var(--hairline);
-  box-shadow: var(--shadow-sm);
+  margin: 0;
+  border-radius: 0;
+  border: none;
+  border-left: 1px solid var(--hairline);
+  box-shadow: none;
   overflow: hidden;
   background: var(--bg-primary);
 }
 
+/* Nothing beside it (Settings hides the rail and sidebar): no edge line. */
+.app-shell.is-fullscreen > .app-main {
+  border-left: none;
+}
+
 .chat-panel {
-  margin: 8px 8px 8px 0;
-  width: calc(100% - 8px) !important;
-  height: calc(100% - 16px) !important;
-  border: 0.5px solid var(--hairline) !important;
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-sm);
+  margin: 0;
+  width: 100% !important;
+  height: 100% !important;
+  border: none !important;
+  border-left: 1px solid var(--hairline) !important;
+  border-radius: 0;
+  box-shadow: none;
   overflow: hidden;
 }
 
-/* Gaps between floating panels replace divider lines */
+/* Resize handles sit on the hairline, so they stay invisible until hovered. */
 .app-shell > div > .resize-handle,
 .resize-handle {
   background: transparent !important;
@@ -359,7 +366,7 @@ input[type="search"],
   gap: 4px;
   min-height: 26px;
   padding: 0 16px;
-  font-size: 12px;
+  font-size: var(--type-secondary);
   color: var(--text-tertiary);
   background: var(--bg-primary);
   white-space: nowrap;
@@ -380,18 +387,18 @@ input[type="search"],
 }
 
 .editor-breadcrumbs-sep {
-  color: var(--text-quaternary);
+  color: var(--text-tertiary);
 }
 
 .editor-breadcrumbs-badge {
   margin-left: 6px;
-  font-size: 10px !important;
+  font-size: var(--type-caption) !important;
   padding: 0 6px !important;
 }
 
 .editor-save-status {
   margin-left: auto;
-  font-size: 11px;
+  font-size: var(--type-secondary);
   font-weight: 500;
 }
 
@@ -423,7 +430,7 @@ input[type="search"],
   border-radius: var(--radius-full);
   background: color-mix(in srgb, var(--bg-tertiary) 70%, transparent);
   color: var(--text-tertiary);
-  font-size: 12px;
+  font-size: var(--type-secondary);
   cursor: pointer;
   transition: background-color var(--duration-fast) ease, border-color var(--duration-fast) ease;
 }
@@ -449,9 +456,9 @@ input[type="search"],
 
 .command-center__kbd {
   flex-shrink: 0;
-  font-size: 11px;
+  font-size: var(--type-secondary);
   background: transparent;
-  color: var(--text-quaternary);
+  color: var(--text-tertiary);
 }
 
 @container (max-width: 520px) {
@@ -480,7 +487,7 @@ input[type="search"],
 .explorer-header__title {
   flex: 1;
   min-width: 0;
-  font-size: 11px;
+  font-size: var(--type-secondary);
   font-weight: 600;
   color: var(--text-tertiary);
   white-space: nowrap;
@@ -507,7 +514,7 @@ input[type="search"],
 }
 
 .explorer-sort-dir {
-  font-size: 12px !important;
+  font-size: var(--type-secondary) !important;
   font-weight: 600;
 }
 
@@ -662,9 +669,9 @@ button.ctx-menu-item {
 }
 
 .chat-header-icon-btn {
-  width: 28px !important;
-  height: 28px !important;
-  border-radius: var(--radius-full) !important;
+  width: var(--control-height) !important;
+  height: var(--control-height) !important;
+  border-radius: var(--radius-md) !important;
   border: none !important;
   background: transparent !important;
   color: var(--text-secondary) !important;
@@ -709,14 +716,14 @@ button.ctx-menu-item {
 
 .chat-empty-desk .chat-empty-title {
   font-family: var(--font-display);
-  font-size: 19px;
-  font-weight: 700;
+  font-size: var(--type-title);
+  font-weight: 600;
   letter-spacing: -0.01em;
 }
 
 .chat-empty-sub {
   max-width: 260px;
-  font-size: 12px;
+  font-size: var(--type-secondary);
   line-height: 1.55;
   color: var(--text-secondary);
 }
@@ -757,7 +764,7 @@ button.ctx-menu-item {
 }
 
 .chat-empty-template-label {
-  font-size: 12.5px !important;
+  font-size: var(--type-secondary) !important;
   line-height: 1.35;
 }
 
@@ -797,7 +804,7 @@ button.ctx-menu-item {
   align-items: center;
   gap: 6px;
   margin-bottom: 6px;
-  font-size: 11.5px;
+  font-size: var(--type-secondary);
   font-weight: 600;
   color: var(--text-secondary);
 }
@@ -814,7 +821,7 @@ button.ctx-menu-item {
 }
 
 .chat-turn-agent .chat-turn-body {
-  font-size: 13.5px;
+  font-size: var(--type-body);
   line-height: 1.65;
 }
 
@@ -844,7 +851,7 @@ button.ctx-menu-item {
 .chat-panel .panel-footer .chat-preflight-bar {
   order: 3;
   padding: 0 6px;
-  font-size: 11px;
+  font-size: var(--type-secondary);
   color: var(--text-tertiary);
   background: transparent !important;
   border: none !important;
@@ -866,7 +873,7 @@ button.ctx-menu-item {
 }
 
 .chat-input-container .chat-input-textarea {
-  font-size: 13.5px !important;
+  font-size: var(--type-body) !important;
   line-height: 1.55 !important;
   min-height: 40px !important;
   padding: 2px 2px 6px !important;
@@ -895,8 +902,8 @@ button.ctx-menu-item {
 }
 
 .chat-send-btn-v2 {
-  width: 30px !important;
-  height: 30px !important;
+  width: var(--control-height) !important;
+  height: var(--control-height) !important;
 }
 
 /* Working state: a gradient travels around the border while the
@@ -951,21 +958,11 @@ button.ctx-menu-item {
   background: var(--text-tertiary) !important;
 }
 /* Primary actions use the accent, never an ink-black fill */
-.gap-btn-primary {
-  background: var(--accent-primary) !important;
-  border-color: transparent !important;
-  color: #fff !important;
-  border-radius: var(--radius-full) !important;
-}
 
-.gap-btn-primary:hover:not(:disabled) {
-  background: var(--accent-primary-hover) !important;
-  box-shadow: none !important;
-}
 
-.gap-btn-secondary {
-  border-radius: var(--radius-full) !important;
-}
+
+
+
 /* Agent trace: a light collapsible line ("thinking…" shimmer), not a
    framed box — the running state is carried by the shimmer and the
    composer's working ring, not a blue outline. */

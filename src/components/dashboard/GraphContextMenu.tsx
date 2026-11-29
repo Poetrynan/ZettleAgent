@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { activateOnKey } from '../../lib/a11y';
 import { t, tf } from '../../lib/i18n';
 import {
   addNoteRelation,
@@ -8,6 +9,8 @@ import {
 import { getRelationTypes, getRelationLabel } from '../canvas/canvasConstants';
 import { RelationEvidenceDrawer } from '../knowledge/RelationEvidenceDrawer';
 import type { LlmConfig } from '../../contexts/BaseContext';
+import { isLlmConfigured } from '../../lib/backgroundOrganize';
+import { describeError } from '../../lib/userErrors';
 import type { FGNode } from './KnowledgeGraph';
 
 interface GraphContextMenuProps {
@@ -138,9 +141,13 @@ export function GraphContextMenu({
     setEvidenceEdge({ source: a.id, target: b.id, relationType });
   };
 
+  // `llmConfig` is passed even when empty, so its presence says nothing: check
+  // that a model is actually configured.
+  const llmReady = !!llmConfig && isLlmConfigured(llmConfig);
+
   const handleAiExplain = async () => {
-    if (!pairNodes || !llmConfig) {
-      showToast?.(isZh ? '请先配置 LLM' : 'Please configure LLM first', 'error');
+    if (!pairNodes || !llmConfig || !llmReady) {
+      showToast?.(t('common.needsModel'), 'info');
       return;
     }
     const [a, b] = pairNodes;
@@ -156,7 +163,7 @@ export function GraphContextMenu({
       );
       setAiExplanation(result);
     } catch (e) {
-      setAiExplanation(isZh ? `分析失败: ${e}` : `Analysis failed: ${e}`);
+      setAiExplanation((isZh ? '分析失败：' : 'Analysis failed: ') + describeError(e));
     } finally {
       setAiLoading(false);
     }
@@ -170,11 +177,11 @@ export function GraphContextMenu({
       onMouseDown={(e) => e.stopPropagation()}
     >
       {/* Basic operations */}
-      <div className="kg-context-menu-item" onClick={handleOpen}>
+      <div role="button" tabIndex={0} onKeyDown={activateOnKey} className="kg-context-menu-item" onClick={handleOpen}>
         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" style={{ marginRight: 6, verticalAlign: -1 }}><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
         {t('common.open' as any)}
       </div>
-      <div className="kg-context-menu-item" onClick={handleFocus}>
+      <div role="button" tabIndex={0} onKeyDown={activateOnKey} className="kg-context-menu-item" onClick={handleFocus}>
         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" style={{ marginRight: 6, verticalAlign: -1 }}><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
         {isZh ? '聚焦此节点' : 'Focus Here'}
       </div>
@@ -185,7 +192,7 @@ export function GraphContextMenu({
           <div className="kg-context-divider" />
 
           {/* 解释关系 —— 后端证据抽屉：来历、语义、原文、接受/拒绝 */}
-          <div
+          <div role="button" tabIndex={0} onKeyDown={activateOnKey}
             className="kg-context-menu-item"
             onClick={() => setShowExplainPicker(!showExplainPicker)}
           >
@@ -196,7 +203,7 @@ export function GraphContextMenu({
             <div className="kg-context-submenu">
               <div className="kg-context-hint">{t('graph.relation.pickType')}</div>
               {getRelationTypes().map(rel => (
-                <div
+                <div role="button" tabIndex={0} onKeyDown={activateOnKey}
                   key={rel.type}
                   className="kg-context-relation-item"
                   onClick={() => handleExplainRelation(rel.type)}
@@ -209,13 +216,18 @@ export function GraphContextMenu({
           )}
 
           {/* AI Explain Relationship */}
-          <div className="kg-context-menu-item kg-context-menu-ai" onClick={handleAiExplain}>
+          <div role="button" tabIndex={0} onKeyDown={activateOnKey}
+            className={`kg-context-menu-item kg-context-menu-ai${llmReady ? '' : ' is-disabled'}`}
+            onClick={llmReady ? handleAiExplain : undefined}
+            aria-disabled={!llmReady}
+            title={llmReady ? undefined : t('common.needsModel')}
+          >
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" style={{ marginRight: 6, verticalAlign: -1 }}><path d="M9 11H1l8-8 8 8h-8v8"/><path d="M22 19a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2"/></svg>
             {isZh ? 'AI 解释关系' : 'AI Explain Relation'}
           </div>
 
           {/* Add relation submenu */}
-          <div
+          <div role="button" tabIndex={0} onKeyDown={activateOnKey}
             className="kg-context-menu-item"
             onClick={() => setShowRelationPicker(!showRelationPicker)}
           >
@@ -225,7 +237,7 @@ export function GraphContextMenu({
           {showRelationPicker && (
             <div className="kg-context-submenu">
               {getRelationTypes().map(rel => (
-                <div
+                <div role="button" tabIndex={0} onKeyDown={activateOnKey}
                   key={rel.type}
                   className="kg-context-relation-item"
                   onClick={() => handleAddRelation(rel.type)}
@@ -241,7 +253,7 @@ export function GraphContextMenu({
           )}
 
           {/* Delete relation — 必须指定关系类型，两篇笔记之间可能有多条边 */}
-          <div
+          <div role="button" tabIndex={0} onKeyDown={activateOnKey}
             className="kg-context-menu-item"
             onClick={() => setShowDeleteRelation(!showDeleteRelation)}
           >
@@ -252,7 +264,7 @@ export function GraphContextMenu({
             <div className="kg-context-submenu">
               <div className="kg-context-hint">{t('graph.relation.deletePick')}</div>
               {getRelationTypes().map(rel => (
-                <div
+                <div role="button" tabIndex={0} onKeyDown={activateOnKey}
                   key={rel.type}
                   className="kg-context-relation-item kg-context-relation-danger"
                   onClick={() => handleDeleteRelation(rel.type)}
@@ -306,7 +318,7 @@ export function GraphContextMenu({
       )}
 
       <div className="kg-context-divider" />
-      <div className="kg-context-menu-item danger" onClick={handleDeleteNode}>
+      <div role="button" tabIndex={0} onKeyDown={activateOnKey} className="kg-context-menu-item danger" onClick={handleDeleteNode}>
         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" style={{ marginRight: 6, verticalAlign: -1 }}><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
         {t('common.delete' as any)}
       </div>

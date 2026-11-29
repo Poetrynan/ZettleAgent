@@ -90,7 +90,7 @@ function PermissionModeCard({ isZh }: { isZh: boolean }) {
       <h2 style={sectionTitle}>
         <IconKey size={18} /> {isZh ? 'Agent 权限档位' : 'Agent permissions'}
       </h2>
-      <div style={{ fontSize: 'var(--text-xs)', color: 'var(--text-tertiary)', marginBottom: 'var(--space-3)' }}>
+      <div style={{ fontSize: 'var(--type-secondary)', color: 'var(--text-tertiary)', marginBottom: 'var(--space-3)' }}>
         {isZh
           ? '决定 Agent 修改笔记库前是否需要你确认。无论哪个档位，删除类操作都会询问。'
           : 'Controls whether the agent needs your confirmation before changing the vault. Deletion asks in every mode.'}
@@ -120,10 +120,10 @@ function PermissionModeCard({ isZh }: { isZh: boolean }) {
                 {active && <IconCheck size={14} />}
               </span>
               <span style={{ minWidth: 0 }}>
-                <span style={{ display: 'block', fontSize: 'var(--text-sm)', fontWeight: 600 }}>
+                <span style={{ display: 'block', fontSize: 'var(--type-secondary)', fontWeight: 600 }}>
                   {isZh ? m.zh : m.en}
                 </span>
-                <span style={{ display: 'block', fontSize: 'var(--text-xs)', color: 'var(--text-tertiary)', marginTop: 2 }}>
+                <span style={{ display: 'block', fontSize: 'var(--type-secondary)', color: 'var(--text-tertiary)', marginTop: 2 }}>
                   {isZh ? m.zhDesc : m.enDesc}
                 </span>
               </span>
@@ -133,7 +133,7 @@ function PermissionModeCard({ isZh }: { isZh: boolean }) {
       </div>
 
       {error && (
-        <div style={{ fontSize: 'var(--text-xs)', color: 'var(--danger)', marginTop: 'var(--space-2)' }}>{error}</div>
+        <div style={{ fontSize: 'var(--type-secondary)', color: 'var(--danger)', marginTop: 'var(--space-2)' }}>{error}</div>
       )}
     </div>
   );
@@ -180,7 +180,7 @@ function ApprovalRulesCard({ isZh }: { isZh: boolean }) {
       <h2 style={sectionTitle}>
         <IconCheck size={18} /> {isZh ? '允许规则' : 'Allow rules'}
       </h2>
-      <div style={{ fontSize: 'var(--text-xs)', color: 'var(--text-tertiary)', marginBottom: 'var(--space-3)' }}>
+      <div style={{ fontSize: 'var(--type-secondary)', color: 'var(--text-tertiary)', marginBottom: 'var(--space-3)' }}>
         {isZh
           ? '你在审批卡上点过「始终允许此类」的记录。规则只在其风险上限内生效，删除操作永不受规则影响。'
           : 'Everything you approved with "Always allow this kind". A rule only applies up to its risk ceiling, and never covers deletion.'}
@@ -198,7 +198,7 @@ function ApprovalRulesCard({ isZh }: { isZh: boolean }) {
         overflowY: 'auto',
       }}>
         {rules.length === 0 && (
-          <div style={{ fontSize: 'var(--text-sm)', color: 'var(--text-tertiary)', padding: 'var(--space-3) 0', textAlign: 'center' }}>
+          <div style={{ fontSize: 'var(--type-secondary)', color: 'var(--text-tertiary)', padding: 'var(--space-3) 0', textAlign: 'center' }}>
             {isZh ? '暂无规则 — 每次写入都会询问你' : 'No rules — every write will ask'}
           </div>
         )}
@@ -211,7 +211,7 @@ function ApprovalRulesCard({ isZh }: { isZh: boolean }) {
           }}>
             <div style={{ flex: 1, minWidth: 0 }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-2)', flexWrap: 'wrap' }}>
-                <code style={{ fontSize: 'var(--text-xs)', fontWeight: 600 }}>
+                <code style={{ fontSize: 'var(--type-secondary)', fontWeight: 600 }}>
                   {rule.tool_name === '*' ? (isZh ? '所有工具' : 'all tools') : rule.tool_name}
                 </code>
                 <span className="badge" style={{ fontSize: 10 }}>
@@ -224,7 +224,7 @@ function ApprovalRulesCard({ isZh }: { isZh: boolean }) {
                     : (isZh ? '长期' : 'persistent')}
                 </span>
               </div>
-              <div style={{ fontSize: 'var(--text-xs)', color: 'var(--text-tertiary)', marginTop: 2, wordBreak: 'break-all' }}>
+              <div style={{ fontSize: 'var(--type-secondary)', color: 'var(--text-tertiary)', marginTop: 2, wordBreak: 'break-all' }}>
                 {rule.path_prefix
                   ? `${isZh ? '限定路径：' : 'path: '}${rule.path_prefix}`
                   : (isZh ? '整个笔记库' : 'entire vault')}
@@ -251,7 +251,7 @@ function ApprovalRulesCard({ isZh }: { isZh: boolean }) {
       </div>
 
       {error && (
-        <div style={{ fontSize: 'var(--text-xs)', color: 'var(--danger)', marginTop: 'var(--space-2)' }}>{error}</div>
+        <div style={{ fontSize: 'var(--type-secondary)', color: 'var(--danger)', marginTop: 'var(--space-2)' }}>{error}</div>
       )}
     </div>
   );
@@ -302,7 +302,7 @@ function AgentRunsCard({ isZh }: { isZh: boolean }) {
       <h2 style={sectionTitle}>
         <IconSync size={18} /> {isZh ? '最近的 Agent 改动' : 'Recent agent changes'}
       </h2>
-      <div style={{ fontSize: 'var(--text-xs)', color: 'var(--text-tertiary)', marginBottom: 'var(--space-3)' }}>
+      <div style={{ fontSize: 'var(--type-secondary)', color: 'var(--text-tertiary)', marginBottom: 'var(--space-3)' }}>
         {isZh
           ? 'Agent 每轮的文件改动都记了账，可以整轮撤销。撤销只还原文件，不回退对话。'
           : 'Every agent turn that touched files is journaled and can be rolled back as a unit. Files only — the conversation is not rewound.'}
@@ -320,7 +320,7 @@ function AgentRunsCard({ isZh }: { isZh: boolean }) {
         overflowY: 'auto',
       }}>
         {runs.length === 0 && (
-          <div style={{ fontSize: 'var(--text-sm)', color: 'var(--text-tertiary)', padding: 'var(--space-3) 0', textAlign: 'center' }}>
+          <div style={{ fontSize: 'var(--type-secondary)', color: 'var(--text-tertiary)', padding: 'var(--space-3) 0', textAlign: 'center' }}>
             {isZh ? 'Agent 还没有改过任何文件' : 'The agent has not changed any files yet'}
           </div>
         )}
@@ -334,7 +334,7 @@ function AgentRunsCard({ isZh }: { isZh: boolean }) {
           }}>
             <div style={{ flex: 1, minWidth: 0 }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-2)', flexWrap: 'wrap' }}>
-                <span style={{ fontSize: 'var(--text-xs)', fontWeight: 600 }}>
+                <span style={{ fontSize: 'var(--type-secondary)', fontWeight: 600 }}>
                   {new Date(run.started_at_ms).toLocaleString()}
                 </span>
                 <span className="badge" style={{ fontSize: 10 }}>
@@ -373,7 +373,7 @@ function AgentRunsCard({ isZh }: { isZh: boolean }) {
       {report && <UndoReportView report={report} isZh={isZh} />}
 
       {error && (
-        <div style={{ fontSize: 'var(--text-xs)', color: 'var(--danger)', marginTop: 'var(--space-2)' }}>{error}</div>
+        <div style={{ fontSize: 'var(--type-secondary)', color: 'var(--danger)', marginTop: 'var(--space-2)' }}>{error}</div>
       )}
     </div>
   );
@@ -408,7 +408,7 @@ function UndoReportView({ report, isZh }: { report: UndoReport; isZh: boolean })
       borderRadius: 'var(--radius-md)',
       border: '1px solid var(--border)',
       background: 'var(--bg-primary)',
-      fontSize: 'var(--text-xs)',
+      fontSize: 'var(--type-secondary)',
     }}>
       {lines.map((line, i) => (
         <div key={`ok-${i}`} style={{ color: 'var(--text-secondary)' }}>{line}</div>
@@ -532,7 +532,7 @@ function TrashCard({ isZh, vaultPath }: { isZh: boolean; vaultPath: string | nul
       <h2 style={sectionTitle}>
         <IconTrash size={18} /> {isZh ? '回收站' : 'Recycle bin'}
       </h2>
-      <div style={{ fontSize: 'var(--text-xs)', color: 'var(--text-tertiary)', marginBottom: 'var(--space-3)' }}>
+      <div style={{ fontSize: 'var(--type-secondary)', color: 'var(--text-tertiary)', marginBottom: 'var(--space-3)' }}>
         {isZh
           ? '删除的笔记（无论是你还是 Agent 删的）都会先进这里，存放在 .zettelagent/trash/，可随时恢复。'
           : 'Deleted notes — whether you or the agent removed them — land here in .zettelagent/trash/ and can be restored.'}
@@ -550,10 +550,10 @@ function TrashCard({ isZh, vaultPath }: { isZh: boolean; vaultPath: string | nul
         marginBottom: 'var(--space-3)',
       }}>
         <div style={{ flex: 1, minWidth: 0 }}>
-          <label htmlFor="trash-retention-days" style={{ display: 'block', fontSize: 'var(--text-sm)', fontWeight: 600 }}>
+          <label htmlFor="trash-retention-days" style={{ display: 'block', fontSize: 'var(--type-secondary)', fontWeight: 600 }}>
             {isZh ? '自动清理保留期' : 'Automatic cleanup retention'}
           </label>
-          <span style={{ display: 'block', fontSize: 'var(--text-xs)', color: 'var(--text-tertiary)', marginTop: 2, lineHeight: 1.5 }}>
+          <span style={{ display: 'block', fontSize: 'var(--type-secondary)', color: 'var(--text-tertiary)', marginTop: 2, lineHeight: 1.5 }}>
             {isZh
               ? '超过这个天数的回收站批次会在启动时被自动清除。填 0 表示关闭自动清理 —— 是「永不自动删」，不是「立刻全清」。'
               : 'Trash batches older than this many days are swept on launch. 0 disables the sweep entirely — it means "never auto-delete", not "delete everything now".'}
@@ -581,7 +581,7 @@ function TrashCard({ isZh, vaultPath }: { isZh: boolean; vaultPath: string | nul
 
 
       {!vaultPath && (
-        <div style={{ fontSize: 'var(--text-sm)', color: 'var(--text-tertiary)', display: 'flex', alignItems: 'center', gap: 'var(--space-2)' }}>
+        <div style={{ fontSize: 'var(--type-secondary)', color: 'var(--text-tertiary)', display: 'flex', alignItems: 'center', gap: 'var(--space-2)' }}>
           <IconWarning size={14} /> {isZh ? '未打开笔记库' : 'No vault open'}
         </div>
       )}
@@ -600,7 +600,7 @@ function TrashCard({ isZh, vaultPath }: { isZh: boolean; vaultPath: string | nul
             overflowY: 'auto',
           }}>
             {entries.length === 0 && (
-              <div style={{ fontSize: 'var(--text-sm)', color: 'var(--text-tertiary)', padding: 'var(--space-3) 0', textAlign: 'center' }}>
+              <div style={{ fontSize: 'var(--type-secondary)', color: 'var(--text-tertiary)', padding: 'var(--space-3) 0', textAlign: 'center' }}>
                 {isZh ? '回收站是空的' : 'The recycle bin is empty'}
               </div>
             )}
@@ -613,7 +613,7 @@ function TrashCard({ isZh, vaultPath }: { isZh: boolean; vaultPath: string | nul
               }}>
                 <IconFile size={14} />
                 <div style={{ flex: 1, minWidth: 0 }}>
-                  <code style={{ display: 'block', fontSize: 'var(--text-xs)', fontWeight: 600, wordBreak: 'break-all' }}>
+                  <code style={{ display: 'block', fontSize: 'var(--type-secondary)', fontWeight: 600, wordBreak: 'break-all' }}>
                     {entry.original_relative_path}
                   </code>
                   <div style={{ fontSize: 10, color: 'var(--text-tertiary)', marginTop: 2 }}>
@@ -646,10 +646,10 @@ function TrashCard({ isZh, vaultPath }: { isZh: boolean; vaultPath: string | nul
       )}
 
       {notice && (
-        <div style={{ fontSize: 'var(--text-xs)', color: 'var(--success, #22c55e)', marginTop: 'var(--space-2)' }}>{notice}</div>
+        <div style={{ fontSize: 'var(--type-secondary)', color: 'var(--success, #22c55e)', marginTop: 'var(--space-2)' }}>{notice}</div>
       )}
       {error && (
-        <div style={{ fontSize: 'var(--text-xs)', color: 'var(--danger)', marginTop: 'var(--space-2)' }}>{error}</div>
+        <div style={{ fontSize: 'var(--type-secondary)', color: 'var(--danger)', marginTop: 'var(--space-2)' }}>{error}</div>
       )}
     </div>
   );

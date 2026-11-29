@@ -1,4 +1,5 @@
 import { useState, useCallback, useRef, useEffect, useMemo } from 'react';
+import { activateOnKey } from '../../lib/a11y';
 import { useApp } from '../../contexts/AppContext';
 import {
   getKnowledgeGraph,
@@ -25,6 +26,9 @@ import { MarkdownRenderer } from '../editor/MarkdownRenderer';
 import { GraphEvidenceCard } from '../knowledge/RelationEvidenceDrawer';
 import { KcPill } from '../knowledge/states';
 import { listen } from '@tauri-apps/api/event';
+import { isLlmConfigured } from '../../lib/backgroundOrganize';
+import { friendlyLlmError } from '../../lib/llmErrors';
+import { describeError } from '../../lib/userErrors';
 
 /**
  * 修复流程的当前位置 / where the fix loop currently is.
@@ -89,6 +93,10 @@ export interface KnowledgeGapAnalysisProps {
 
 export function KnowledgeGapAnalysis({ initialPlanId }: KnowledgeGapAnalysisProps = {}) {
   const { state, showToast, setCurrentFile, setView } = useApp();
+  // Deep diagnosis is an agent run: without a model it cannot start, so its
+  // buttons are disabled rather than flashing a loading screen and silently
+  // falling back. Quick diagnosis works without one (its AI summary is optional).
+  const llmReady = isLlmConfigured(state.llmConfig);
   const [insights, setInsights] = useState<GapInsight[]>([]);
   const [graphData, setGraphData] = useState<GraphData | null>(null);
   const [aiSummary, setAiSummary] = useState('');
@@ -151,7 +159,7 @@ export function KnowledgeGapAnalysis({ initialPlanId }: KnowledgeGapAnalysisProp
             setFixPhase('awaiting_approval');
           }
         })
-        .catch((err) => setFixError(String(err)));
+        .catch((err) => setFixError(describeError(err)));
     }
   }, [initialPlanId]);
 
@@ -175,7 +183,7 @@ export function KnowledgeGapAnalysis({ initialPlanId }: KnowledgeGapAnalysisProp
               setFixPhase('awaiting_approval');
             }
           })
-          .catch((err) => setFixError(String(err)));
+          .catch((err) => setFixError(describeError(err)));
       }
     };
     window.addEventListener('open-knowledge-center', handleOpenPlan);
@@ -195,6 +203,10 @@ export function KnowledgeGapAnalysis({ initialPlanId }: KnowledgeGapAnalysisProp
   }, [setCurrentFile, setView, showToast, state.lang]);
 
   const analyze = useCallback(async (mode: 'quick' | 'agent') => {
+    if (mode === 'agent' && !isLlmConfigured(state.llmConfig)) {
+      showToast(t('common.needsModel'), 'info');
+      return;
+    }
     setIsAnalyzing(true);
     setAnalysisMode(mode);
     setInsights([]);
@@ -269,7 +281,7 @@ export function KnowledgeGapAnalysis({ initialPlanId }: KnowledgeGapAnalysisProp
         setInsights(localInsights);
 
         setProgress({ step: 4, total: 4, label: t('gap.stepAi') });
-        if (graph.nodes.length > 0 && state.llmConfig.apiUrl) {
+        if (graph.nodes.length > 0 && isLlmConfigured(state.llmConfig)) {
           const topicList = graph.nodes.slice(0, 40).map(n => n.label).join(', ');
           const clusterLabels = graph.clusters.map(c => c.label).filter(Boolean).join(', ');
           const orphanList = orphans.slice(0, 10).map(n => n.label).join(', ');
@@ -410,7 +422,9 @@ Be specific and concise. Use bullet points. Max 200 words. ${langInstruction}`;
         setAiSummary(result);
         setHasAnalyzed(true);
       } catch (e) {
-        console.error('Agent analysis failed:', e);
+        // Say why in plain language, instead of dropping back to the start
+        // screen without a word (the raw error is logged by friendlyLlmError).
+        showToast(friendlyLlmError(e, 'deep diagnosis'), 'error');
       } finally {
         setIsAnalyzing(false);
         unlistenPromise.then(fn => fn());
@@ -461,7 +475,7 @@ Be specific and concise. Use bullet points. Max 200 words. ${langInstruction}`;
       );
       setFixPhase('awaiting_approval');
     } catch (e) {
-      setFixError(String(e));
+      setFixError(describeError(e));
       setFixPhase('failed');
     }
   }, [state.vaultPath, showToast]);
@@ -502,7 +516,7 @@ Be specific and concise. Use bullet points. Max 200 words. ${langInstruction}`;
         setFixPhase('preview_ready');
       }
     } catch (e) {
-      setFixError(String(e));
+      setFixError(describeError(e));
       setFixPhase('failed');
     }
   }, [plan, selectedIds, state.vaultPath, state.vaultPaths]);
@@ -520,7 +534,7 @@ Be specific and concise. Use bullet points. Max 200 words. ${langInstruction}`;
         setVerification(await knowledgeGraphVerifyPlan(plan.id));
       } catch (e) {
         // 回查挂了不代表提交没发生，也不代表提交成功——两件事分开记。
-        setFixError(String(e));
+        setFixError(describeError(e));
       }
       setFixPhase(phaseOfOutcome(outcome));
       if (outcome.applied > 0) {
@@ -532,7 +546,7 @@ Be specific and concise. Use bullet points. Max 200 words. ${langInstruction}`;
         }
       }
     } catch (e) {
-      setFixError(String(e));
+      setFixError(describeError(e));
       setFixPhase('failed');
     }
   }, [plan]);
@@ -551,7 +565,7 @@ Be specific and concise. Use bullet points. Max 200 words. ${langInstruction}`;
         console.warn('Failed to emit graph refresh:', err);
       }
     } catch (e) {
-      setFixError(String(e));
+      setFixError(describeError(e));
       setFixPhase('failed');
     }
   }, [plan]);
@@ -647,7 +661,7 @@ Be specific and concise. Use bullet points. Max 200 words. ${langInstruction}`;
               <p>{!state.vaultPath ? (state.lang === 'zh' ? '打开知识库后，可以检查孤立笔记、重复主题和缺失的关联。' : 'Open a vault to inspect orphan notes, overlapping topics, and missing links.') : t('gap.cta')}</p>
               <div className="gap-cta-buttons">
                 <button
-                  className="gap-btn gap-btn-secondary"
+                  className="btn"
                   onClick={() => analyze('quick')}
                   disabled={isAnalyzing || !state.vaultPath}
                 >
@@ -655,14 +669,23 @@ Be specific and concise. Use bullet points. Max 200 words. ${langInstruction}`;
                   <span>{t('gap.runQuick')}</span>
                 </button>
                 <button
-                  className="gap-btn gap-btn-primary"
+                  className="btn btn-primary"
                   onClick={() => analyze('agent')}
-                  disabled={isAnalyzing || !state.vaultPath}
+                  disabled={isAnalyzing || !state.vaultPath || !llmReady}
+                  title={!llmReady ? t('common.needsModel') : undefined}
                 >
                   <IconBrain size={15} />
                   <span>{t('gap.runAgent')}</span>
                 </button>
               </div>
+              {state.vaultPath && !llmReady && (
+                <p className="gap-cta-hint" data-testid="gap-needs-model">
+                  {t('common.needsModel')}{' '}
+                  <button type="button" className="gap-link-btn" onClick={() => setView('settings')}>
+                    {state.lang === 'zh' ? '去配置' : 'Set up'}
+                  </button>
+                </p>
+              )}
             </div>
           )}
 
@@ -818,21 +841,21 @@ Be specific and concise. Use bullet points. Max 200 words. ${langInstruction}`;
                             <span className="gap-metric-name">{state.lang === 'zh' ? '总笔记数' : 'Total Notes'}</span>
                           </div>
                         </div>
-                        <div className="gap-metric-tile clickable-tile" onClick={() => setActiveTab('diagnostics')}>
+                        <div role="button" tabIndex={0} onKeyDown={activateOnKey} className="gap-metric-tile clickable-tile" onClick={() => setActiveTab('diagnostics')}>
                           <span className="gap-metric-icon" style={{ color: 'var(--warning, #F59E0B)' }}><IconOrphan size={15} /></span>
                           <div className="gap-metric-data">
                             <span className="gap-metric-num">{orphans.length}</span>
                             <span className="gap-metric-name">{state.lang === 'zh' ? '孤立卡片' : 'Orphans'}</span>
                           </div>
                         </div>
-                        <div className="gap-metric-tile clickable-tile" onClick={() => setActiveTab('diagnostics')}>
+                        <div role="button" tabIndex={0} onKeyDown={activateOnKey} className="gap-metric-tile clickable-tile" onClick={() => setActiveTab('diagnostics')}>
                           <span className="gap-metric-icon" style={{ color: 'var(--info, #8B5CF6)' }}><IconIsland size={15} /></span>
                           <div className="gap-metric-data">
                             <span className="gap-metric-num">{smallClusters.length}</span>
                             <span className="gap-metric-name">{state.lang === 'zh' ? '结构孤岛' : 'Islands'}</span>
                           </div>
                         </div>
-                        <div className="gap-metric-tile clickable-tile" onClick={() => setActiveTab('diagnostics')}>
+                        <div role="button" tabIndex={0} onKeyDown={activateOnKey} className="gap-metric-tile clickable-tile" onClick={() => setActiveTab('diagnostics')}>
                           <span className="gap-metric-icon" style={{ color: 'var(--danger, #EF4444)' }}><IconHub size={15} /></span>
                           <div className="gap-metric-data">
                             <span className="gap-metric-num">{hubs.length}</span>
@@ -963,7 +986,7 @@ Be specific and concise. Use bullet points. Max 200 words. ${langInstruction}`;
                         <p className="gap-plan-note">{t('gap.plan.goalNote')}</p>
                       </div>
                       <button
-                        className="gap-fix-btn gap-btn-primary"
+                        className="gap-fix-btn btn-primary"
                         disabled={fixBusy}
                         onClick={handleBuildPlan}
                       >
@@ -1066,7 +1089,7 @@ Be specific and concise. Use bullet points. Max 200 words. ${langInstruction}`;
                     {plan && plan.proposals.length > 0 && (
                       <div className="gap-plan-actions">
                         <button
-                          className="gap-btn gap-btn-secondary gap-btn-sm"
+                          className="btn btn-sm"
                           disabled={fixBusy || selectedIds.length === 0}
                           onClick={handlePreview}
                         >
@@ -1075,7 +1098,7 @@ Be specific and concise. Use bullet points. Max 200 words. ${langInstruction}`;
                         {/* 只有预览确实生成了、且门禁没拒绝，才给「应用」。 */}
                         {canApply && (
                           <button
-                            className="gap-btn gap-btn-primary gap-btn-sm"
+                            className="btn btn-primary btn-sm"
                             disabled={fixBusy}
                             onClick={handleApply}
                           >
@@ -1084,7 +1107,7 @@ Be specific and concise. Use bullet points. Max 200 words. ${langInstruction}`;
                         )}
                         {canRollback && (
                           <button
-                            className="gap-btn gap-btn-secondary gap-btn-sm"
+                            className="btn btn-sm"
                             disabled={fixBusy}
                             onClick={handleRollback}
                           >
@@ -1197,11 +1220,16 @@ Be specific and concise. Use bullet points. Max 200 words. ${langInstruction}`;
               {/* 重新诊断。诊断与修复是两件事，这一行只属于诊断。 */}
               <div className="gap-rerun-section">
                 <span className="gap-plan-label">{t('gap.plan.sectionDiagnose')}</span>
-                <button className="gap-btn gap-btn-secondary gap-btn-sm" onClick={() => analyze('quick')} disabled={isAnalyzing || fixBusy}>
+                <button className="btn btn-sm" onClick={() => analyze('quick')} disabled={isAnalyzing || fixBusy}>
                   <IconTarget size={13} />
                   <span>{state.lang === 'zh' ? '重新快速诊断' : 'Run Quick Scan'}</span>
                 </button>
-                <button className="gap-btn gap-btn-primary gap-btn-sm" onClick={() => analyze('agent')} disabled={isAnalyzing || fixBusy}>
+                <button
+                  className="btn btn-primary btn-sm"
+                  onClick={() => analyze('agent')}
+                  disabled={isAnalyzing || fixBusy || !llmReady}
+                  title={!llmReady ? t('common.needsModel') : undefined}
+                >
                   <IconRobot size={13} />
                   <span>{state.lang === 'zh' ? '重新 Agent 深度诊断' : 'Run Deep Agent Scan'}</span>
                 </button>

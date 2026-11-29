@@ -1,4 +1,5 @@
 import { Fragment, useState, useEffect, useCallback, useRef, useMemo } from 'react';
+import { activateOnKey } from '../../lib/a11y';
 import { useApp } from '../../contexts/AppContext';
 import { readMarkdownFile, writeMarkdownFile } from '../../lib/tauri';
 import { t } from '../../lib/i18n';
@@ -426,7 +427,7 @@ export function MarkdownViewer({ filePath, paneId = 'primary' }: MarkdownViewerP
               const name = parts[parts.length - 1].replace(/\.md$/, '');
               const isDragging = tabDragState?.dragging && tabDragState.fromIndex === tabIdx;
               return (
-                <div
+                <div role="button" tabIndex={0} onKeyDown={activateOnKey}
                   key={tpath}
                   className={`tab-item ${isDragging ? 'dragging' : ''}`}
                   ref={(el) => { tabRefs.current[tabIdx] = el; }}
@@ -438,7 +439,7 @@ export function MarkdownViewer({ filePath, paneId = 'primary' }: MarkdownViewerP
                 >
                   <span style={{ display: 'flex', flexShrink: 0, alignItems: 'center' }}><IconFile size={12} /></span>
                   <span className="tab-item-name">{name}</span>
-                  <span
+                  <span role="button" tabIndex={0} onKeyDown={activateOnKey}
                     className="tab-close-btn"
                     onClick={(e) => {
                       e.stopPropagation();
@@ -588,7 +589,7 @@ export function MarkdownViewer({ filePath, paneId = 'primary' }: MarkdownViewerP
         title={t('viewer.helpTitle')} 
         
       >
-        <span style={{ fontSize: '13px', fontWeight: 600, color: 'var(--text-secondary)' }}>?</span>
+        <span style={{ fontSize: 'var(--type-body)', fontWeight: 600, color: 'var(--text-secondary)' }}>?</span>
       </button>
     </div>
   );
@@ -604,7 +605,7 @@ export function MarkdownViewer({ filePath, paneId = 'primary' }: MarkdownViewerP
             const name = parts[parts.length - 1].replace(/\.md$/, '');
             const isDragging = tabDragState?.dragging && tabDragState.fromIndex === tabIdx;
             return (
-              <div
+              <div role="button" tabIndex={0} onKeyDown={activateOnKey}
                 key={tpath}
                 className={`tab-item ${isActive ? 'active' : ''} ${isDragging ? 'dragging' : ''}`}
                 ref={(el) => { tabRefs.current[tabIdx] = el; }}
@@ -616,7 +617,7 @@ export function MarkdownViewer({ filePath, paneId = 'primary' }: MarkdownViewerP
               >
                 <span style={{ display: 'flex', flexShrink: 0, alignItems: 'center' }}><IconFile size={12} /></span>
                 <span className="tab-item-name">{name}</span>
-                <span
+                <span role="button" tabIndex={0} onKeyDown={activateOnKey}
                   className="tab-close-btn"
                   onClick={(e) => {
                     e.stopPropagation();
@@ -649,11 +650,11 @@ export function MarkdownViewer({ filePath, paneId = 'primary' }: MarkdownViewerP
       ) : (
         <div className="panel-header">
         <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-2)' }}>
-          <span style={{ fontSize: 'var(--text-lg)', fontWeight: 600 }}>{getFileName(activeFile)}</span>
+          <span style={{ fontSize: 'var(--type-section)', fontWeight: 600 }}>{getFileName(activeFile)}</span>
           <span className="badge badge-default">{t('viewer.markdown')}</span>
           {/* Auto-save indicator */}
           <span style={{
-            fontSize: '11px',
+            fontSize: 'var(--type-secondary)',
             color: saveStatus === 'saved' ? 'var(--text-tertiary)' : saveStatus === 'saving' ? 'var(--accent-primary)' : 'var(--warning)',
             fontWeight: 500,
             transition: 'color 0.3s',
@@ -910,7 +911,7 @@ export function MarkdownViewer({ filePath, paneId = 'primary' }: MarkdownViewerP
                     <div className="file-recovery-empty-text">
                       {state.lang === 'zh' ? '暂无快照记录' : 'No snapshots found'}
                     </div>
-                    <div style={{ fontSize: '11px', color: 'var(--text-tertiary)', opacity: 0.7, maxWidth: '180px', lineHeight: '1.5' }}>
+                    <div style={{ fontSize: 'var(--type-secondary)', color: 'var(--text-tertiary)', opacity: 0.7, maxWidth: '180px', lineHeight: '1.5' }}>
                       {state.lang === 'zh' ? '编辑笔记后会自动保存快照' : 'Snapshots are saved automatically when you edit'}
                     </div>
                   </div>
@@ -974,7 +975,7 @@ export function MarkdownViewer({ filePath, paneId = 'primary' }: MarkdownViewerP
                           className={`btn btn-sm ${showChangesOnly ? 'btn-primary' : 'btn-secondary'}`}
                           onClick={() => setShowChangesOnly(!showChangesOnly)}
                           title={state.lang === 'zh' ? '仅显示变更行' : 'Show changes only'}
-                          style={{ gap: '4px', fontSize: '11px' }}
+                          style={{ gap: '4px', fontSize: 'var(--type-secondary)' }}
                         >
                           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                             <path d="M22 3H2l8 9.46V19l4 2v-8.54L22 3z"/>

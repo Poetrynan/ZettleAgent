@@ -9,6 +9,7 @@
  * 4. 大小写敏感切换
  * 5. 点击结果跳转到文件
  */
+import { activateOnKey } from '../../lib/a11y';
 import { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import { useApp } from '../../contexts/AppContext';
 import { getEmbeddingStats, type SearchResult } from '../../lib/tauri';
@@ -256,7 +257,7 @@ export function SearchPanel({ isOpen, onClose }: SearchPanelProps) {
             }}
             title={isZh ? '区分大小写' : 'Match Case'}
           >
-            <span style={{ fontWeight: 700, fontSize: '11px' }}>Aa</span>
+            <span style={{ fontWeight: 600, fontSize: 'var(--type-secondary)' }}>Aa</span>
           </button>
         </div>
 
@@ -298,7 +299,7 @@ export function SearchPanel({ isOpen, onClose }: SearchPanelProps) {
                     style={{
                       marginLeft: 8,
                       opacity: 0.75,
-                      fontSize: 'var(--text-xs)',
+                      fontSize: 'var(--type-secondary)',
                     }}
                   >
                     · {t('search.rerank.tierLabel')}: {t(TIER_KEYS[tier])}
@@ -327,7 +328,7 @@ export function SearchPanel({ isOpen, onClose }: SearchPanelProps) {
                   return (
                     <div key={group.filePath} className="search-group">
                       {/* File header — click to collapse/expand */}
-                      <div
+                      <div role="button" tabIndex={0} onKeyDown={activateOnKey}
                         className="search-group-header"
                         onClick={() => toggleFileCollapse(group.filePath)}
                       >
@@ -338,7 +339,7 @@ export function SearchPanel({ isOpen, onClose }: SearchPanelProps) {
                           <IconChevronRight size={12} />
                         </span>
                         <IconFile size={13} />
-                        <span
+                        <span role="button" tabIndex={0} onKeyDown={activateOnKey}
                           className="search-group-name"
                           title={group.filePath}
                           onClick={(e) => {

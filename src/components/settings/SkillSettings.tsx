@@ -57,7 +57,7 @@ export function SkillDirectoriesSection() {
         <IconTool size={18} /> {t('skill.title')}
       </h2>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-3)' }}>
-        <div style={{ fontSize: 'var(--text-xs)', color: 'var(--text-tertiary)', marginBottom: 'var(--space-1)' }}>
+        <div style={{ fontSize: 'var(--type-secondary)', color: 'var(--text-tertiary)', marginBottom: 'var(--space-1)' }}>
           {t('skill.desc')}
         </div>
 
@@ -73,7 +73,7 @@ export function SkillDirectoriesSection() {
           minHeight: '50px',
         }}>
           {directories.length === 0 && (
-            <div style={{ fontSize: 'var(--text-sm)', color: 'var(--text-tertiary)', padding: 'var(--space-3) 0', textAlign: 'center' }}>
+            <div style={{ fontSize: 'var(--type-secondary)', color: 'var(--text-tertiary)', padding: 'var(--space-3) 0', textAlign: 'center' }}>
               {t('skill.noDirectories')}
             </div>
           )}
@@ -85,7 +85,7 @@ export function SkillDirectoriesSection() {
               border: '1px solid var(--border-subtle)',
             }}>
               <IconFolder size={14} />
-              <code style={{ flex: 1, fontSize: 'var(--text-xs)', wordBreak: 'break-all' }}>{dir}</code>
+              <code style={{ flex: 1, fontSize: 'var(--type-secondary)', wordBreak: 'break-all' }}>{dir}</code>
               <button
                 className="btn btn-sm btn-ghost"
                 onClick={() => handleRemoveDir(dir)}
@@ -112,7 +112,7 @@ export function SkillDirectoriesSection() {
         {/* Scan results */}
         {skills.length > 0 && (
           <div style={{ marginTop: 'var(--space-2)' }}>
-            <div style={{ fontSize: 'var(--text-xs)', fontWeight: 600, color: 'var(--text-secondary)', marginBottom: 'var(--space-2)' }}>
+            <div style={{ fontSize: 'var(--type-secondary)', fontWeight: 600, color: 'var(--text-secondary)', marginBottom: 'var(--space-2)' }}>
               {tf('skill.found', skills.length)}
             </div>
             <div style={{
@@ -134,15 +134,15 @@ export function SkillDirectoriesSection() {
                 }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-2)' }}>
                     <IconTool size={12} />
-                    <span style={{ fontWeight: 600, fontSize: 'var(--text-sm)' }}>{skill.name}</span>
-                    <span className="badge badge-primary" style={{ fontSize: '10px' }}>v{skill.version}</span>
-                    {skill.has_skill_md && <span style={{ fontSize: '10px', color: 'var(--success)' }}>SKILL.md</span>}
+                    <span style={{ fontWeight: 600, fontSize: 'var(--type-secondary)' }}>{skill.name}</span>
+                    <span className="badge badge-primary" style={{ fontSize: 'var(--type-caption)' }}>v{skill.version}</span>
+                    {skill.has_skill_md && <span style={{ fontSize: 'var(--type-caption)', color: 'var(--success)' }}>SKILL.md</span>}
                   </div>
-                  <div style={{ fontSize: 'var(--text-xs)', color: 'var(--text-tertiary)', marginTop: 'var(--space-1)' }}>
+                  <div style={{ fontSize: 'var(--type-secondary)', color: 'var(--text-tertiary)', marginTop: 'var(--space-1)' }}>
                     {skill.description}
                   </div>
                   {skill.tools.length > 0 && (
-                    <div style={{ fontSize: 'var(--text-xs)', color: 'var(--text-tertiary)', marginTop: 'var(--space-1)' }}>
+                    <div style={{ fontSize: 'var(--type-secondary)', color: 'var(--text-tertiary)', marginTop: 'var(--space-1)' }}>
                       {t('skill.tools')}{skill.tools.join(', ')}
                     </div>
                   )}
@@ -153,7 +153,7 @@ export function SkillDirectoriesSection() {
         )}
 
         {error && (
-          <div style={{ fontSize: 'var(--text-xs)', color: 'var(--danger)' }}>⚠️ {error}</div>
+          <div style={{ fontSize: 'var(--type-secondary)', color: 'var(--danger)' }}>⚠️ {error}</div>
         )}
       </div>
     </div>

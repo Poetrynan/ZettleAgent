@@ -6,6 +6,7 @@ import { listMarkdownFiles, syncVault, getSchedulerStatus, stopScheduler, runSch
 import { runEmbeddingBuild as buildIndex, buildStageText, describeBuild, type EmbedConfig } from '../../lib/embeddingIndexer';
 import { getSmartOrganizeConfig, setBackgroundOrganizeEnabled } from '../settings/Settings';
 import { isLlmConfigured, startBackgroundOrganize } from '../../lib/backgroundOrganize';
+import { describeError } from '../../lib/userErrors';
 import { IconNote, IconSync, IconDatabase, IconDownload, IconLink, IconFolder } from '../icons';
 import { CanvasExport } from '../canvas/CanvasExport';
 import { LintModal } from './LintModal';
@@ -141,7 +142,7 @@ export function Dashboard() {
       const message = describeBuild(report, zh);
       setBuildResult(message); showToast(message, report.failed > 0 || report.cancelled ? 'info' : 'success');
     } catch (error) {
-      const message = copy('索引未完成：', 'Index incomplete: ') + String(error);
+      const message = copy('索引未完成：', 'Index incomplete: ') + describeError(error);
       setBuildResult(message); showToast(message, 'error');
     } finally { setBuilding(false); operation.current = false; refresh(); }
   };
@@ -210,7 +211,9 @@ export function Dashboard() {
             <p>{copy('更新索引只处理新增和变化的内容，让语义搜索找到相关笔记。', 'Update new and changed content so semantic search can find related notes.')}</p>
             <div className="dash-task-actions"><button className="btn btn-primary btn-sm" disabled={busy} onClick={() => void runIndex()}>{building ? copy('正在更新…', 'Updating…') : copy('更新索引', 'Update index')}</button>{(embedding?.failed_chunks || embedding?.retrying_chunks) ? <button className="btn btn-sm" disabled={busy} onClick={() => void runIndex(false, true)}>{copy('重试失败项', 'Retry failed passages')}</button> : null}</div>
             {embedding && <div className="dash-index-details"><span>{copy('已索引', 'Indexed')} {embedding.indexed_chunks.toLocaleString()} / {embedding.total_chunks.toLocaleString()}</span><span>{copy('待重试', 'Retrying')} {embedding.retrying_chunks ?? 0}</span><span>{copy('失败', 'Failed')} {embedding.failed_chunks ?? 0}</span><span>{copy('已忽略', 'Ignored')} {embedding.ignored_chunks ?? 0}</span></div>}
-            {embedding?.last_error && <details className="dash-task-error"><summary>{copy('查看最近错误', 'Last index error')}</summary><p>{embedding.last_error}</p></details>}
+            {/* The stored error is backend text: describe it in plain language,
+                and skip it when this run's result line already reports it. */}
+            {embedding?.last_error && !buildResult && <details className="dash-task-error"><summary>{copy('查看最近错误', 'Last index error')}</summary><p>{describeError(embedding.last_error)}</p></details>}
             {buildResult && <p className="dash-task-result" role="status">{buildResult}</p>}
             {building && <ProgressPanel title={copy('更新搜索索引', 'Updating search index')} current={embedding?.indexed_chunks ?? 0} total={embedding?.total_chunks ?? 0} stage={buildStage} indeterminate={!embedding || pending === 0} cancelLabel={cancelling ? copy('正在停止…', 'Stopping…') : copy('停止', 'Stop')} onCancel={() => { cancel.current = true; setCancelling(true); }} />}
           </div>

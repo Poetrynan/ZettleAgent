@@ -34,14 +34,14 @@
   padding: 0 6px;
   border-radius: 10px;
   background: var(--bg-tertiary);
-  font-size: 11px;
+  font-size: var(--type-secondary);
   font-weight: 600;
   color: var(--text-secondary);
 }
 
 .backlinks-chevron {
   margin-left: auto;
-  font-size: 10px;
+  font-size: var(--type-caption);
   color: var(--text-tertiary);
 }
 
@@ -182,7 +182,7 @@
 
 .mentions-terms {
   padding: var(--space-1) var(--space-3);
-  font-size: 11px;
+  font-size: var(--type-secondary);
   color: var(--text-tertiary);
 }
 
@@ -234,14 +234,14 @@
   padding: 0 6px;
   border-radius: 10px;
   background: var(--bg-tertiary);
-  font-size: 11px;
+  font-size: var(--type-secondary);
   font-weight: 600;
   color: var(--text-secondary);
 }
 
 .related-chevron {
   margin-left: auto;
-  font-size: 10px;
+  font-size: var(--type-caption);
   color: var(--text-tertiary);
 }
 
@@ -289,7 +289,7 @@
   align-items: center;
   gap: var(--space-1);
   padding: var(--space-1) var(--space-2);
-  font-size: 11px;
+  font-size: var(--type-secondary);
   font-weight: 600;
   letter-spacing: 0.02em;
   color: var(--text-tertiary);
@@ -330,7 +330,7 @@
   border-radius: 8px;
   background: var(--accent-primary);
   color: var(--bg-primary);
-  font-size: 10px;
+  font-size: var(--type-caption);
   font-weight: 600;
 }
 

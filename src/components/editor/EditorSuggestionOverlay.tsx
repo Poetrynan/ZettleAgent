@@ -300,14 +300,14 @@ export function EditorSuggestionOverlay({
 
       {!isScanning && suggestions.length > 0 && (
         <div className="editor-suggestion-status-badge editor-suggestion-status-badge--conflict">
-          <span style={{ color: 'var(--vermilion)', fontWeight: 700 }}>●</span>
+          <span style={{ color: 'var(--vermilion)', fontWeight: 600 }}>●</span>
           <span>{suggestions.length} {isZh ? '处知识冲突待核验' : 'conflicts detected'}</span>
         </div>
       )}
 
       {!isScanning && hasScanned && suggestions.length === 0 && (
         <div className="editor-suggestion-status-badge editor-suggestion-status-badge--passed">
-          <span style={{ color: 'var(--moss, #10b981)', fontWeight: 700 }}>✓</span>
+          <span style={{ color: 'var(--moss, #10b981)', fontWeight: 600 }}>✓</span>
           <span>{isZh ? '事实核验通过 · 未发现知识冲突' : 'Fact check passed · No conflicts found'}</span>
         </div>
       )}

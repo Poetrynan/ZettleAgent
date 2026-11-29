@@ -235,19 +235,19 @@ function IdentitySection({
 
       <div className="kc-card-actions">
         <button
-          className="kc-btn kc-btn-primary"
+          className="btn btn-primary"
           disabled={running || (gap === 0 && health.pendingJobs === 0 && health.failedJobs === 0)}
           onClick={() => void advance()}
         >
           {running ? t('knowledge.health.action.advancing') : t('knowledge.health.action.advance')}
         </button>
         {running && (
-          <button className="kc-btn" onClick={() => { stop.current = true; }}>
+          <button className="btn" onClick={() => { stop.current = true; }}>
             {t('knowledge.health.action.stop')}
           </button>
         )}
         {vaultPath && (
-          <button className="kc-btn" disabled={scanning || running} onClick={() => void rescan()}>
+          <button className="btn" disabled={scanning || running} onClick={() => void rescan()}>
             {scanning
               ? t('knowledge.health.action.rescanning')
               : t('knowledge.health.action.rescan')}
@@ -317,13 +317,13 @@ function SemanticSection({
       {note && <p className="kc-note" role="status">{note}</p>}
 
       <div className="kc-card-actions">
-        <button className="kc-btn" disabled={busy} onClick={() => void recompute()}>
+        <button className="btn" disabled={busy} onClick={() => void recompute()}>
           {busy
             ? t('knowledge.health.action.recomputing')
             : t('knowledge.health.action.recomputeEdges')}
         </button>
         {onOpenSettings && missing > 0 && (
-          <button className="kc-btn" onClick={onOpenSettings}>
+          <button className="btn" onClick={onOpenSettings}>
             {t('knowledge.health.action.openEmbeddingSettings')}
           </button>
         )}
@@ -413,7 +413,7 @@ function NotesSection({ onOpenFile }: { onOpenFile?: (path: string) => void }) {
           <div className="kc-card-actions">
             {link.suggested_fix ? (
               <button
-                className="kc-btn"
+                className="btn"
                 disabled={acting}
                 onClick={() =>
                   void act(async () => {
@@ -434,7 +434,7 @@ function NotesSection({ onOpenFile }: { onOpenFile?: (path: string) => void }) {
               <span className="kc-muted">{t('knowledge.health.noSuggestion')}</span>
             )}
             <button
-              className="kc-btn"
+              className="btn"
               disabled={acting}
               onClick={() =>
                 void act(async () => {
@@ -446,7 +446,7 @@ function NotesSection({ onOpenFile }: { onOpenFile?: (path: string) => void }) {
               {tf('knowledge.health.action.createTarget', link.target_title)}
             </button>
             {onOpenFile && (
-              <button className="kc-btn-quiet" onClick={() => onOpenFile(link.file_path)}>
+              <button className="btn btn-ghost" onClick={() => onOpenFile(link.file_path)}>
                 {t('knowledge.health.action.open')}
               </button>
             )}
@@ -460,7 +460,7 @@ function NotesSection({ onOpenFile }: { onOpenFile?: (path: string) => void }) {
       )}
 
       <div className="kc-card-actions">
-        <button className="kc-btn" disabled={busy} onClick={() => void lint()}>
+        <button className="btn" disabled={busy} onClick={() => void lint()}>
           {busy ? t('knowledge.health.action.linting') : t('knowledge.health.action.lint')}
         </button>
       </div>
@@ -489,7 +489,7 @@ function QueuesSection({
           <span className="kc-kv-key">{t(row.labelKey as never)}</span>
           <span className="kc-kv-val">{row.value}</span>
           {onOpenPage && row.value > 0 && (
-            <button className="kc-btn-quiet" onClick={() => onOpenPage(row.key)}>
+            <button className="btn btn-ghost" onClick={() => onOpenPage(row.key)}>
               {t('knowledge.health.action.open')}
             </button>
           )}
@@ -539,7 +539,7 @@ export function KnowledgeHealth({
           </ul>
         )}
         <div className="kc-card-actions">
-          <button className="kc-btn" disabled={health.busy} onClick={reload}>
+          <button className="btn" disabled={health.busy} onClick={reload}>
             {t('knowledge.retry')}
           </button>
         </div>
