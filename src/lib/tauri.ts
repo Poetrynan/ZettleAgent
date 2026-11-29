@@ -1974,10 +1974,10 @@ export async function setTrashRetentionDays(days: number): Promise<void> {
 // app calling out to other MCP services, these two commands describe the server
 // *we* expose over stdio when launched with `--mcp-server`.
 //
-// Read-only by construction — `EXPOSED_TOOLS` in
-// `src-tauri/src/tools/mcp_server/mod.rs` contains no writer, and the SQLite
-// connection is opened `SQLITE_OPEN_READ_ONLY`. There is no listener, no port
-// and no token to configure, because stdio has none of those things.
+// No direct writes — `EXPOSED_TOOLS` in `src-tauri/src/tools/mcp_server/mod.rs`
+// contains no writer. External agents may only *propose* changes, which stay
+// staged until the user approves them in Change Review. The stdio transport has
+// no listener, port or token; the optional HTTP endpoint below does.
 
 /** Shape of `mcp_server_capabilities()`'s JSON payload. */
 export interface McpServerCapabilities {
@@ -2000,6 +2000,64 @@ export interface McpServerCapabilities {
  */
 export async function mcpServerClientConfig(dbPath: string): Promise<string> {
   return invoke('mcp_server_client_config', { dbPath });
+}
+
+// ── Local MCP HTTP endpoint (src-tauri/src/tools/mcp_server/http.rs) ──
+//
+// Unlike stdio, this one listens: on 127.0.0.1 only, off by default, and every
+// request needs the bearer token of a registered client. Tokens are shown once
+// at creation; the backend keeps only their hash.
+
+export interface McpHttpStatus {
+  /** What the user chose (persisted, applies at next launch too). */
+  enabled: boolean;
+  /** Whether it is actually listening right now. */
+  running: boolean;
+  port: number;
+  url: string;
+  /** Why it is not running although enabled, e.g. the port is taken. */
+  error: string | null;
+}
+
+export interface McpHttpClient {
+  id: string;
+  name: string;
+  /** Last four characters of the token. */
+  tokenHint: string;
+  /** Read-only clients get no proposal tools. */
+  readOnly: boolean;
+  createdAtMs: number;
+  lastUsedAtMs: number | null;
+  revokedAtMs: number | null;
+}
+
+export interface CreatedMcpHttpClient {
+  client: McpHttpClient;
+  /** The only copy of the token. Not retrievable later. */
+  token: string;
+  url: string;
+  claudeCodeCommand: string;
+  jsonConfig: string;
+}
+
+export async function mcpHttpStatus(): Promise<McpHttpStatus> {
+  return invoke('mcp_http_status');
+}
+
+export async function mcpHttpConfigure(enabled: boolean, port?: number): Promise<McpHttpStatus> {
+  return invoke('mcp_http_configure', { enabled, port: port ?? null });
+}
+
+export async function mcpHttpClients(): Promise<McpHttpClient[]> {
+  return invoke('mcp_http_clients');
+}
+
+export async function mcpHttpCreateClient(name: string, readOnly: boolean): Promise<CreatedMcpHttpClient> {
+  return invoke('mcp_http_create_client', { name, readOnly });
+}
+
+export async function mcpHttpRevokeClient(id: string): Promise<void> {
+  return invoke('mcp_http_revoke_client', { id });
 }
 
 /** Raw JSON string; use `parseMcpServerCapabilities` unless you want the text. */

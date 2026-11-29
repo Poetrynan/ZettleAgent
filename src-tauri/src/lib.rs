@@ -213,6 +213,8 @@ pipeline_log::init(&app_data_dir);
             });
             // Let the approval gate reach `approval_rules` from the agent loop.
             llm::approval::set_active_db(db_arc.clone());
+            // Local MCP HTTP endpoint, if the user turned it on (off by default).
+            tools::mcp_server::http::restore(db_arc.clone());
 
             // Rust-side query embedding (agent search when the WebView cannot
             // answer) reads the bundled model from the embedded frontend assets.
@@ -442,6 +444,11 @@ pipeline_log::init(&app_data_dir);
             // MCP Server side — expose this vault to external agents (read-only, stdio)
             tools::mcp_server::mcp_server_client_config,
             tools::mcp_server::mcp_server_capabilities,
+            tools::mcp_server::http::mcp_http_status,
+            tools::mcp_server::http::mcp_http_configure,
+            tools::mcp_server::http::mcp_http_clients,
+            tools::mcp_server::http::mcp_http_create_client,
+            tools::mcp_server::http::mcp_http_revoke_client,
             // GPU hardware detection
             gpu::get_gpu_info,
             gpu::get_gpu_info_async,

@@ -38,6 +38,9 @@ futures-util = "0.3"
 regex = "1.10"
 url = "2"
 base64 = "0.22"
+# Local MCP Streamable HTTP endpoint (127.0.0.1 only). Small, synchronous, which
+# suits `mcp_server::handle_message` driving its own runtime per worker thread.
+tiny_http = "0.12"
 scraper = "0.22"
 oxidize-pdf = "0.1.4"
 zip = "2.1.0"

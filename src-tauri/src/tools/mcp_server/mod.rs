@@ -36,6 +36,8 @@
 //! would corrupt the JSON-RPC stream — the single most common way an MCP stdio
 //! server breaks — so there are none in the serve loop.
 
+pub mod clients;
+pub mod http;
 pub mod uri;
 
 use rusqlite::{params, Connection, OptionalExtension};
@@ -105,6 +107,19 @@ pub const PROPOSAL_TOOLS: &[&str] = &[
     "get_proposal_status",
 ];
 
+/// ChangeSet actor for proposals from external MCP clients. Proposals from a
+/// registered HTTP client append its name (`mcp:external:<name>`).
+pub const MCP_ACTOR: &str = "mcp:external";
+
+/// Whether a ChangeSet was proposed by an external MCP client (any transport),
+/// i.e. whether approving it in the app should apply it.
+pub fn is_mcp_actor(actor: &str) -> bool {
+    actor == MCP_ACTOR
+        || actor
+            .strip_prefix(MCP_ACTOR)
+            .is_some_and(|rest| rest.starts_with(':'))
+}
+
 /// Shared server state. Mirrors what `execute_tool` receives in-app: a DB handle
 /// plus the vault list that bounds every path.
 pub struct McpServerState {
@@ -114,12 +129,36 @@ pub struct McpServerState {
     pub vault_path: String,
     /// All vault roots a path may legally resolve inside.
     pub all_vault_paths: Vec<String>,
+    /// Recorded as the actor of every proposal this caller stages.
+    pub actor: String,
+    /// `false` for read-only clients: proposal-writing tools are neither listed
+    /// nor callable. Status queries stay available.
+    pub allow_proposals: bool,
 }
 
 impl McpServerState {
     pub fn new(db: Arc<Mutex<Connection>>, vault_path: String, all_vault_paths: Vec<String>) -> Self {
-        Self { db, vault_path, all_vault_paths }
+        Self {
+            db,
+            vault_path,
+            all_vault_paths,
+            actor: MCP_ACTOR.to_string(),
+            allow_proposals: true,
+        }
     }
+
+    /// Scope this state to one registered HTTP client.
+    pub fn for_client(mut self, client: &clients::McpClient) -> Self {
+        self.actor = client.actor();
+        self.allow_proposals = !client.read_only;
+        self
+    }
+}
+
+/// Proposal tools that stage changes (everything in [`PROPOSAL_TOOLS`] except
+/// the status query).
+fn is_proposal_writer(name: &str) -> bool {
+    PROPOSAL_TOOLS.contains(&name) && name != "get_proposal_status"
 }
 
 // ── JSON-RPC envelope ─────────────────────────────────────────────────────
@@ -229,7 +268,7 @@ pub fn handle_message(
         // Removed from 2026-07-28 but harmless to keep answering, and legacy
         // clients still rely on it as a liveness probe.
         "ping" => Ok(json!({})),
-        "tools/list" => Ok(tools_list_result()),
+        "tools/list" => Ok(tools_list_result(state.allow_proposals)),
         "tools/call" => handle_tools_call(state, rt, &params),
         "resources/list" => handle_resources_list(state, &params),
         "resources/read" => handle_resources_read(state, rt, &params),
@@ -395,7 +434,7 @@ fn discover_result() -> Value {
 
 // ── tools/list + tools/call ────────────────────────────────────────────────
 
-fn tools_list_result() -> Value {
+fn tools_list_result(allow_proposals: bool) -> Value {
     // Reuse the in-app tool schemas verbatim so descriptions/params never drift
     // from what the internal agent sees. We only project the exposed subset and
     // rename `parameters` → `inputSchema` (the one field name MCP and the
@@ -416,7 +455,10 @@ fn tools_list_result() -> Value {
         })
         .collect();
 
-    tools.extend(proposal_tool_defs().into_iter().map(|mut t| {
+    let proposal_tools = proposal_tool_defs().into_iter().filter(|t| {
+        allow_proposals || !is_proposal_writer(t["name"].as_str().unwrap_or(""))
+    });
+    tools.extend(proposal_tools.map(|mut t| {
         let read_only = t["name"] == json!("get_proposal_status");
         t["annotations"] = tool_annotations(read_only);
         t
@@ -557,6 +599,12 @@ fn handle_tools_call(
     let args = params.get("arguments").cloned().unwrap_or(json!({}));
 
     if PROPOSAL_TOOLS.contains(&name) {
+        if !state.allow_proposals && is_proposal_writer(name) {
+            return Err((
+                INVALID_PARAMS,
+                format!("Tool '{}' is not available: this client is read-only.", name),
+            ));
+        }
         return match name {
             "propose_create_note" => handle_propose_create_note(state, &args),
             "propose_edit_note" => handle_propose_edit_note(state, &args),
@@ -662,7 +710,7 @@ fn handle_propose_create_note(
         ));
     }
 
-    let mut new_cs = NewChangeSet::new("mcp:external");
+    let mut new_cs = NewChangeSet::new(state.actor.clone());
     new_cs.intent = Some(format!("External MCP proposal: create note '{}'", path));
     new_cs.scopes = state.all_vault_paths.clone();
 
@@ -758,7 +806,7 @@ fn handle_propose_edit_note(
     let target_obj = object_store::find_by_source(&conn, &SourceRef::file(&stored_path)).ok().flatten();
     let target_object_id = target_obj.map(|o| o.id);
 
-    let mut new_cs = NewChangeSet::new("mcp:external");
+    let mut new_cs = NewChangeSet::new(state.actor.clone());
     new_cs.intent = Some(format!("External MCP proposal: edit note '{}'", path));
     new_cs.scopes = state.all_vault_paths.clone();
 
@@ -880,7 +928,7 @@ fn handle_propose_relation(
         Err(e) => return Ok(text_content(format!("Serialization error: {}", e), true)),
     };
 
-    let mut new_cs = NewChangeSet::new("mcp:external");
+    let mut new_cs = NewChangeSet::new(state.actor.clone());
     new_cs.intent = Some(format!("External MCP proposal: relation {} --[{}]--> {}", norm_source, relation_type, norm_target));
     new_cs.scopes = state.all_vault_paths.clone();
 

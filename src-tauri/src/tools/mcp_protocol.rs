@@ -81,6 +81,17 @@ pub fn encode_header_value(value: &str) -> String {
     }
 }
 
+/// Inverse of [`encode_header_value`]. A value that is not an encoded word is
+/// returned as is; a malformed encoded word is `None`.
+pub fn decode_header_value(value: &str) -> Option<String> {
+    let Some(inner) = value.strip_prefix("=?base64?").and_then(|v| v.strip_suffix("?=")) else {
+        return Some(value.to_string());
+    };
+    use base64::Engine;
+    let bytes = base64::engine::general_purpose::STANDARD.decode(inner).ok()?;
+    String::from_utf8(bytes).ok()
+}
+
 /// The `Mcp-Name` header value for a request, if the method has one.
 ///
 /// `tools/call` and `prompts/get` name their target with `params.name`;
@@ -114,6 +125,14 @@ mod tests {
         // A literal value that looks like an encoded word must itself be encoded,
         // or the receiver would decode it.
         assert!(encode_header_value("=?base64?x?=").starts_with("=?base64?"));
+    }
+
+    #[test]
+    fn header_values_round_trip() {
+        for v in ["read_note", "笔记", " x", "=?base64?x?="] {
+            assert_eq!(decode_header_value(&encode_header_value(v)).as_deref(), Some(v));
+        }
+        assert_eq!(decode_header_value("=?base64?!!!?="), None);
     }
 
     #[test]

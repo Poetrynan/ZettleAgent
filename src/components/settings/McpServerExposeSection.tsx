@@ -6,24 +6,26 @@
  * both titles now carry an arrow, because the two have opposite consequences
  * and only one of them shares your notes.
  *
- * ## Why there are no toggles, ports or tokens
+ * ## Two transports
  *
- * The transport is stdio: the client launches this executable as a subprocess
- * with `--mcp-server` and talks over its stdin/stdout. There is nothing
- * listening on a socket, so there is no port to pick, no on/off switch to flip
- * and no token to rotate. Rendering any of those would imply a network surface
- * that does not exist.
+ * - **stdio**: the client launches this executable with `--mcp-server`. Nothing
+ *   listens, so that half has no switch, port or token — only a config to copy.
+ * - **Local HTTP** (`McpHttpEndpointPanel`): off by default; when on, it listens
+ *   on 127.0.0.1 and every client needs its own revocable token. Those controls
+ *   live only in that panel, because only that transport has a listener.
  *
- * ## Why "read-only" is stated everywhere
+ * ## Why "no direct writes" is stated
  *
- * `EXPOSED_TOOLS` in `src-tauri/src/tools/mcp_server/mod.rs` lists only readers,
- * and the SQLite connection is opened `SQLITE_OPEN_READ_ONLY`. The UI must not
- * hint at write access it does not have, so the title, the badge, the note and
- * the capability list all say so.
+ * `EXPOSED_TOOLS` in `src-tauri/src/tools/mcp_server/mod.rs` lists only readers.
+ * External agents can *propose* notes, edits and relations, but a proposal is
+ * staged and changes nothing until the user approves it in Change Review. The
+ * badge and note say exactly that — neither "read-only" (proposals exist) nor
+ * anything that suggests agents can write directly.
  */
 import { useEffect, useState } from 'react';
 import { IconPlug, IconClipboard, IconCheck, IconTool, IconFile, IconSparkle } from '../icons';
 import { sectionTitle } from './settingsStyles';
+import { McpHttpEndpointPanel } from './McpHttpEndpointPanel';
 import { t } from '../../lib/i18n';
 import {
   getDbPath,
@@ -170,6 +172,8 @@ export function McpServerExposeSection() {
               />
             </div>
           )}
+
+          <McpHttpEndpointPanel />
         </>
       )}
     </div>

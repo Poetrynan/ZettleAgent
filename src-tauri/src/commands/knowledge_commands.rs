@@ -489,7 +489,7 @@ pub async fn knowledge_decide_changeset(
 ) -> Result<types::ChangeSet, ZettelError> {
     let conn = state.db.lock()?;
     let cs = changeset::record_decision(&conn, &changeset_id, approved)?;
-    if approved && cs.actor == "mcp:external" {
+    if approved && crate::tools::mcp_server::is_mcp_actor(&cs.actor) {
         if let Err(e) = crate::tools::mcp_server::apply_proposal_changeset(&conn, None, &changeset_id) {
             log::error!("Failed to commit approved MCP changeset {}: {}", changeset_id, e);
             let _ = changeset::mark_failed(&conn, &changeset_id, &e.to_string());
